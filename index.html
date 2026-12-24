@@ -36,7 +36,7 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    .font-royal { font-family: "Be Vietnam Pro", "Cinzel", Georgia, "Times New Roman", serif; letter-spacing: 0.05em; }
+    .font-royal { font-family: "Cinzel", "Be Vietnam Pro", Georgia, "Times New Roman", serif; letter-spacing: 0.05em; }
 
     #app {
       position: relative; width: 100vw; height: 100dvh; overflow: hidden;
@@ -75,7 +75,7 @@
     .btn-sm { min-height: 34px; padding: 6px 11px; border-radius: 9px; font-size: 11px; }
     .btn-active { border-color: var(--gold-light) !important; background: rgba(212, 175, 55, 0.26) !important; color: var(--gold-light) !important; }
 
-    /* Desktop / Tablet layout — giữ hoàn chỉnh như bản gốc */
+    /* Desktop / Tablet layout */
     #screen-menu { padding: 18px; }
     .menu-container { position: relative; z-index: 12; width: 100%; max-width: 940px; height: 100%; max-height: 680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 340px; gap: 26px; align-items: center; }
     .menu-left { padding: 26px; border-radius: 18px; background: var(--glass-bg); backdrop-filter: blur(14px); border: var(--border-gold); box-shadow: var(--shadow-royal); display: flex; flex-direction: column; gap: 14px; }
@@ -84,6 +84,8 @@
     .menu-subtitle { font-size: 14px; color: var(--papyrus); letter-spacing: 0.14em; }
     .menu-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
     .menu-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .menu-center-row { display: flex; justify-content: center; }
+    .menu-settings-btn { min-width: 210px; }
     .menu-right { height: 100%; display: flex; align-items: center; justify-content: center; }
     .pharaoh-arch { position: relative; width: 100%; height: 100%; max-height: 560px; border-radius: 200px 200px 20px 20px; border: var(--border-gold); background: radial-gradient(circle at 50% 35%, rgba(212,175,55,0.22) 0%, rgba(9,12,18,0.86) 72%); box-shadow: var(--shadow-royal); overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .pharaoh-halo { position: absolute; width: 82%; height: 82%; border-radius: 50%; background: radial-gradient(circle, rgba(243,210,122,0.22) 0%, transparent 70%); pointer-events: none; }
@@ -113,23 +115,21 @@
     .hud-more-menu.open { display: flex; }
     .hud-more-title { font-size: 11px; font-weight: 700; color: var(--gold-light); padding: 2px 4px 6px; border-bottom: 1px solid rgba(212, 175, 55, 0.24); }
     .hud-more-menu .btn { width: 100%; justify-content: flex-start; }
-    .heart-on { color: var(--gold-light); }
-    .heart-off { color: rgba(250,243,224,0.22); }
 
     .story-split { position: relative; z-index: 12; flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); align-items: center; justify-items: center; gap: 20px; padding: 16px 20px 10px; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
-    .stage { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 4 / 5; max-height: calc(100dvh - 165px); align-self: center; border-radius: 18px; border: var(--border-gold); background: radial-gradient(circle at 50% 35%, rgba(212,175,55,0.16) 0%, rgba(9,12,18,0.85) 100%); box-shadow: var(--shadow-royal); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .stage { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 4 / 5; max-height: calc(100dvh - 165px); align-self: center; flex-shrink: 0; border-radius: 18px; border: var(--border-gold); background: radial-gradient(circle at 50% 35%, rgba(212,175,55,0.16) 0%, rgba(9,12,18,0.85) 100%); box-shadow: var(--shadow-royal); overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .story-right { min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; overflow-y: auto; }
-    .reaction-banner { display: none; padding: 8px 12px; border-radius: 10px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(243, 210, 122, 0.5); color: var(--gold-light); font-size: 12px; }
+    .reaction-banner { display: none; padding: 8px 12px; border-radius: 10px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(243, 210, 122, 0.5); color: var(--gold-light); font-size: 12px; flex-shrink: 0; }
     .reaction-banner.show { display: block; }
 
     .dialog-panel { flex: 1 1 auto; min-height: 170px; display: flex; flex-direction: column; border-radius: 16px; background: var(--panel-bg); backdrop-filter: blur(14px); border: var(--border-gold); box-shadow: var(--shadow-royal); overflow: hidden; cursor: pointer; }
     .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 15px; background: linear-gradient(90deg, rgba(14,42,71,0.9), rgba(9,12,18,0.55)); border-bottom: 1px solid rgba(212,175,55,0.28); }
     .speaker-name { font-size: 15px; font-weight: 700; color: var(--gold-light); }
     .mood-pill { padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.38); color: var(--papyrus); font-size: 12px; }
-    .dialog-body { flex: 1; padding: 16px 18px; font-size: 14px; line-height: 1.75; color: var(--ivory); overflow-y: auto; }
+    .dialog-body { flex: 1; padding: 16px 18px; font-size: 14px; line-height: 1.75; color: var(--ivory); overflow-y: auto; white-space: pre-line; }
     .dialog-footer { display: flex; align-items: center; justify-content: space-between; padding: 7px 15px 10px; color: var(--papyrus); font-size: 10px; }
 
-    .choices-wrap { display: none; flex-direction: column; gap: 8px; }
+    .choices-wrap { display: none; flex-direction: column; gap: 8px; flex-shrink: 0; }
     .choice-btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; padding: 10px 12px; font-size: 13px; line-height: 1.48; }
     .choice-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: rgba(212,175,55,0.18); border: 1px solid rgba(212,175,55,0.45); color: var(--gold-light); font-weight: 700; font-size: 12px; }
 
@@ -137,6 +137,9 @@
     .controls-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .ending-card { position: relative; z-index: 12; width: 100%; max-width: 640px; padding: 26px; border-radius: 18px; background: var(--glass-bg); border: var(--border-gold); box-shadow: var(--shadow-royal); text-align: center; display: flex; flex-direction: column; gap: 14px; }
+    .ending-badge { align-self: center; }
+    .ending-desc { font-size: 12px; line-height: 1.7; }
+    .ending-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .ending-title { font-size: 26px; color: var(--gold-light); }
     .ending-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .stat-box { padding: 10px; border-radius: 10px; background: rgba(9,12,18,0.68); border: 1px solid rgba(212,175,55,0.28); font-size: 12px; }
@@ -170,7 +173,6 @@
     .act-result-box.ok { border-color:rgba(92,184,92,0.75); }
     .act-result-box.bad { border-color:rgba(217,83,79,0.75); }
 
-    /* === TƯƠNG TÁC CUNG ĐÌNH (NGOẠI TRUYỆN) === */
     .court-shell { display:flex; flex-direction:column; gap:12px; }
     .court-char-bar { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
     .court-char-btn {
@@ -221,6 +223,10 @@
       display:flex; align-items:center; justify-content:space-between; gap:8px;
       padding:8px 10px; border-radius:9px; border:1px solid rgba(212,175,55,0.3); background:rgba(14,42,71,0.42);
     }
+    .court-select {
+      background:#090C12; color:#FAF3E0; border:1px solid rgba(212,175,55,0.45);
+      border-radius:6px; padding:6px 8px; font-size:11px; min-height:36px;
+    }
     .court-result-banner {
       padding:11px 13px; border-radius:10px; border:1px solid rgba(92,184,92,0.75);
       background:rgba(16,56,44,0.38); display:flex; flex-direction:column; gap:5px;
@@ -242,16 +248,18 @@
       100% { opacity: 0; transform: translateY(-16px) scale(0.96); }
     }
 
-    /* === TỐI ƯU RIÊNG CHO ĐIỆN THOẠI (CHỈ SỬA 1 -> 3, GIỮ NGUYÊN DESKTOP) === */
     @media (max-width: 820px) {
-      #screen-menu { padding: 10px 12px; align-items: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-      .menu-container { grid-template-columns: 1fr; max-height: none; height: auto; gap: 12px; overflow-y: visible; }
+      #screen-menu { padding: 10px 12px; align-items: stretch; justify-content: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .menu-container { grid-template-columns: 1fr; max-height: none; height: auto; gap: 12px; overflow-y: visible; align-items: start; }
       .menu-right { display: none; }
-      .menu-left { padding: 16px 14px; border-radius: 14px; gap: 10px; }
-      .menu-title { font-size: clamp(28px, 8.5vw, 38px); }
-      .menu-subtitle { font-size: 12px; letter-spacing: 0.08em; }
-      .menu-actions .btn { min-height: 44px; font-size: 12px; }
-      .menu-actions > div[style*="justify-content:center"] .btn { width: 100%; min-width: 0 !important; }
+      .menu-left { padding: 16px 14px; border-radius: 14px; gap: 10px; align-items: flex-start; text-align: left; }
+      .menu-badge { align-self: flex-start; }
+      .menu-title { font-size: clamp(28px, 8.5vw, 38px); text-align: left; }
+      .menu-subtitle { font-size: 12px; letter-spacing: 0.08em; text-align: left; }
+      .menu-actions { width: 100%; }
+      .menu-actions .btn { min-height: 44px; font-size: 12px; justify-content: flex-start; text-align: left; }
+      .menu-center-row { justify-content: flex-start; width: 100%; }
+      .menu-settings-btn { width: 100%; min-width: 0; }
 
       .hud-top { flex-direction: column; align-items: stretch; gap: 5px; padding: 6px 10px; }
       .hud-brand { flex-direction: row; align-items: baseline; justify-content: space-between; width: 100%; gap: 8px; }
@@ -266,20 +274,21 @@
       .hud-actions .btn-sm { min-height: 36px; padding: 5px 9px; font-size: 11px; }
       .hud-more-menu { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); right: 10px; }
 
-      .story-split { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 10px; padding: 8px 10px 6px; }
-      .stage { width: 100%; max-width: 210px; max-height: 28dvh; margin-inline: auto; border-radius: 14px; }
-      .story-right { gap: 8px; overflow-y: visible; }
-      .dialog-panel { min-height: 130px; border-radius: 13px; }
+      .story-split { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px; padding: 8px 10px 8px; }
+      .stage { width: 100%; max-width: 200px; height: auto; aspect-ratio: 4 / 5; max-height: 24dvh; margin-inline: auto; border-radius: 14px; }
+      .story-right { flex: 1 1 auto; min-height: 0; justify-content: flex-start; gap: 8px; overflow-y: visible; }
+      .dialog-panel { flex: 0 0 auto; min-height: 120px; max-height: 32dvh; border-radius: 13px; }
       .dialog-header { padding: 8px 12px; }
       .speaker-name { font-size: 13px; }
       .dialog-body { padding: 11px 13px; font-size: 13px; line-height: 1.62; }
       .dialog-footer { padding: 5px 12px 8px; }
       .key-hint { display: none; }
+      .choices-wrap { padding-bottom: 4px; }
       .choice-btn { min-height: 44px; padding: 9px 11px; font-size: 12px; }
 
       .controls-bar { padding: 5px 10px 8px; gap: 6px; }
       .controls-group { width: 100%; justify-content: space-between; }
-      .controls-group:last-child { justify-content: center; }
+      .controls-group:last-child { justify-content: flex-start; }
       .controls-group:first-child .btn { flex: 1 1 0; min-height: 38px; padding: 6px 6px; font-size: 11px; }
 
       .modal-backdrop { padding: 8px; align-items: flex-end; }
@@ -297,7 +306,8 @@
       .court-stage-portrait { width: 68px; }
       .court-order-row { flex-wrap: wrap; }
 
-      .ending-card { padding: 18px 14px; gap: 10px; }
+      .ending-card { padding: 18px 14px; gap: 10px; text-align: left; }
+      .ending-badge { align-self: flex-start; }
       .ending-title { font-size: 21px; }
       .ending-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #stat-popups { top: 82px; }
@@ -305,7 +315,7 @@
 
     @media (max-width: 420px) {
       .grid-cards { grid-template-columns: 1fr; }
-      .stage { max-width: 185px; max-height: 25dvh; }
+      .stage { max-width: 175px; max-height: 22dvh; }
     }
   </style>
 </head>
@@ -314,7 +324,6 @@
     <canvas id="dust-canvas"></canvas>
     <div class="egypt-border"></div>
     <div id="stat-popups"></div>
-    <input type="file" id="char-file-input" accept="image/*" style="display:none;" />
 
     <!-- MAIN MENU -->
     <section id="screen-menu" class="screen active">
@@ -337,8 +346,8 @@
               <button type="button" id="btn-menu-activities" class="btn">HOẠT ĐỘNG</button>
               <button type="button" id="btn-menu-img-mgr" class="btn">QUẢN LÝ ẢNH</button>
             </div>
-            <div style="display:flex;justify-content:center;">
-              <button type="button" id="btn-menu-settings" class="btn" style="min-width:210px;">CÀI ĐẶT</button>
+            <div class="menu-center-row">
+              <button type="button" id="btn-menu-settings" class="btn menu-settings-btn">CÀI ĐẶT</button>
             </div>
           </div>
         </div>
@@ -360,7 +369,6 @@
           <span class="stat-pill">Tin tưởng <strong id="hud-tru">25</strong></span>
           <span class="stat-pill">Danh vọng <strong id="hud-pre">20</strong></span>
           <span class="stat-pill">Nghi kỵ <strong id="hud-sus">40</strong></span>
-          <span class="stat-pill" id="hud-hearts"></span>
         </div>
         <div class="hud-actions">
           <button type="button" class="btn btn-sm" id="btn-hud-profile">👤 Nhân vật</button>
@@ -408,7 +416,7 @@
           <button type="button" class="btn btn-sm" id="btn-log">NHẬT KÝ</button>
         </div>
         <div class="controls-group">
-          <span class="stat-pill" id="hud-music">♪ Đàn Hạc &amp; Đàn Lỷ Ai Cập</span>
+          <span class="stat-pill" id="hud-music">♪ Nhạc Cung Hoàng Gia</span>
         </div>
       </footer>
     </section>
@@ -416,11 +424,11 @@
     <!-- ENDING SCREEN -->
     <section id="screen-ending" class="screen">
       <div class="ending-card">
-        <div class="menu-badge" style="align-self:center;" id="ending-badge">KẾT THÚC CHƯƠNG 1</div>
+        <div class="menu-badge ending-badge" id="ending-badge">KẾT THÚC CHƯƠNG 1</div>
         <h2 class="ending-title font-royal" id="ending-title">TRUE PATH</h2>
-        <p id="ending-desc" style="font-size:12px; line-height:1.7;"></p>
+        <p id="ending-desc" class="ending-desc"></p>
         <div class="ending-stats" id="ending-stats"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <div class="ending-actions">
           <button type="button" class="btn" id="btn-ending-load">TẢI LẠI BẢN LƯU</button>
           <button type="button" class="btn btn-primary" id="btn-ending-replay">CHƠI LẠI</button>
           <button type="button" class="btn" id="btn-ending-menu">VỀ MENU</button>
@@ -447,19 +455,16 @@
       autosave: "pharaoh_ce_autosave_v1",
       activityHistory: "pharaoh_ce_activity_history_v1",
       charImages: "pharaoh_ce_char_images_v1",
-      cloudSync: "pharaoh_ce_cloud_sync_v1",
       activityCooldowns: "pharaoh_ce_activity_cooldowns_v1",
       courtSideStory: "pharaoh_ce_court_sidestory_v1",
       interactCooldowns: "pharaoh_ce_interact_cooldowns_v1"
     };
 
     const ACTIVITY_COOLDOWN_MS = 30 * 1000;
+    const INTERACT_COOLDOWN_MS = 60 * 1000;
 
     const IMAGE_CONFIG = {
-      basePath: "./picture/",
-      manifestPath: "./assets/image-manifest.json",
-      characters: { pharaoh: "fharaoh", nefira: "nefira", layla: "layla", kael: "Kael" },
-      extensions: [".jpg", ".jpeg", ".png"]
+      manifestPath: "./assets/image-manifest.json"
     };
 
     const DEFAULT_PICTURE_MAP = {
@@ -494,9 +499,9 @@
       }
     };
 
-    const EMBEDDED_ASSETS = DEFAULT_PICTURE_MAP;
     let IMAGE_MANIFEST = Object.assign({}, DEFAULT_PICTURE_MAP);
     let activityCooldownTimer = null;
+    let interactCooldownTimer = null;
 
     const memoryStorage = {};
     function safeGet(key, fallback) {
@@ -506,6 +511,10 @@
     function safeSet(key, val) {
       try { window.localStorage.setItem(key, val); }
       catch (e) { memoryStorage[key] = val; }
+    }
+    function safeJsonParse(raw, fallback) {
+      try { return JSON.parse(raw); }
+      catch (e) { return fallback; }
     }
     const $ = (id) => document.getElementById(id);
 
@@ -536,7 +545,7 @@
       ctx: null, bgmBus: null, sfxBus: null, limiter: null, dryGain: null, wetGain: null, convolver: null,
       timer: null, activeVoices: 0, maxVoices: 6, currentTheme: null, themeToken: 0,
       enabled: true, bgmVolume: 0.25, sfxVolume: 0.4,
-      labels: { menu: "Đàn Hạc & Đàn Lỷ Ai Cập", throne: "Hạc Cung Hoàng Gia", harem: "Đàn Lỷ Hậu Cung", romance: "Hạc Khúc Tình Ca", intrigue: "Đàn Lỷ Bóng Đêm", danger: "Hạc Dây Căng Thẳng", gameover: "Hạc Tàn Bi Thương" },
+      labels: { menu: "Nhạc Cung Hoàng Gia", throne: "Nhạc Cung Hoàng Gia", harem: "Nhạc Cung Hoàng Gia", romance: "Nhạc Cung Hoàng Gia", intrigue: "Nhạc Cung Hoàng Gia", danger: "Nhạc Cung Hoàng Gia", gameover: "Nhạc Cung Hoàng Gia" },
       themes: {
         menu: { tempo: 1280, harpRate: 0.78, lyreRate: 0.55, notes: [293.66, 329.63, 369.99, 440.00, 587.33] },
         throne: { tempo: 1340, harpRate: 0.74, lyreRate: 0.52, notes: [261.63, 293.66, 329.63, 392.00, 523.25] },
@@ -596,7 +605,7 @@
       },
       updateHUD() {
         const p = $("hud-music"), b = $("btn-hud-bgm");
-        if (p) p.textContent = "♪ " + (this.labels[this.currentTheme] || "Đàn Hạc & Đàn Lỷ Ai Cập");
+        if (p) p.textContent = "♪ " + (this.labels[this.currentTheme] || "Nhạc Cung Hoàng Gia");
         if (b) b.textContent = this.enabled ? "♪ Bật" : "♪ Tắt";
       },
       stopBGM() { this.themeToken++; if (this.timer) { clearInterval(this.timer); this.timer = null; } },
@@ -779,12 +788,12 @@
     const STORY = {
       start: {
         bg: "throne", speaker: "Dẫn chuyện", character: "pharaoh", mood: "Bình thường",
-        text: "Ánh sáng chói lòa từ chiếc nhẫn cổ đại vụt tắt. Khi mở mắt ra, bạn thấy mình đang quỳ trên nền đá cẩm thạch giữa đại điện Ai Cập cổ đại.",
+        text: "Ánh sáng chói lòa từ chiếc nhẫn cổ đại vụt tắt, kéo theo mùi nhang trầm, đá lạnh và tiếng vọng của hàng trăm cột trụ chạm khắc.\n\nKhi mở mắt ra, bạn thấy mình đang quỳ trên nền đá cẩm thạch giữa đại điện Ai Cập cổ đại. Phía trên ngai vàng, ánh nắng xuyên qua khe mái rọi thẳng xuống chiếc nhẫn đang ấm dần trên ngón tay bạn.",
         addItem: { id: "ring", name: "Chiếc Nhẫn Cổ Đại", desc: "Kỷ vật đưa bạn xuyên không." }, next: "n1"
       },
       n1: {
         bg: "throne", speaker: "Pharaoh Amun-Ra", character: "pharaoh", mood: "Lạnh lùng",
-        text: "Pharaoh chống cằm nhìn bạn: \"Một kẻ lạ mặt xuất hiện giữa đại điện. Ngươi có tư cách gì?\"",
+        text: "Pharaoh chậm rãi chống cằm, đôi mắt hổ phách lướt từ vầng sáng quanh cổ tay bạn lên gương mặt đầy lạ lẫm:\n\n\"Một kẻ lạ mặt xuất hiện giữa đại điện vào đúng giờ tế lễ, lại mang theo dấu ấn không thuộc sổ sách triều đình. Ngươi có tư cách gì để đứng trước mặt ta?\"",
         choices: [
           { label: "Cúi đầu giữ lễ nghi cung đình, xin được trình bày sự thật.", effects: { trust: 8, prestige: 4, suspicion: -8 }, mood: "Dịu dàng", next: "n2", reaction: "Amun-Ra gật đầu nhẹ, bớt vài phần đề phòng." },
           { label: "Bình tĩnh đáp lại rằng mình không làm gì sai, chỉ bị cuốn vào đây.", effects: { affection: 8, trust: 6, prestige: 5, suspicion: -4 }, mood: "Lạnh lùng", next: "n2", reaction: "Ngài nhếch môi đầy hứng thú trước sự điềm tĩnh." },
@@ -794,7 +803,7 @@
       },
       n2: {
         bg: "corridor", speaker: "Thị nữ Layla", character: "layla", mood: "Lo lắng",
-        text: "Dọc hành lang đá, Layla bước tới: \"Tiểu thư cẩn thận, trong cung này mỗi ánh mắt đều có thể là lưỡi dao.\"",
+        text: "Rời khỏi đại điện, dọc hành lang đá dài hun hút, Layla vội bước tới ghé sát tai bạn. Tay cô siết chặt khay nước thanh tẩy:\n\n\"Tiểu thư cẩn thận, trong cung này mỗi ánh mắt đều có thể là lưỡi dao. Các đại thần đã bắt đầu ghi chép từng bước chân của cô từ lúc ngài Pharaoh chưa kịp hạ lệnh.\"",
         choices: [
           { label: "Cảm ơn chân thành và nhờ Layla chỉ dẫn quy tắc sinh tồn.", effects: { affection: 5, trust: 12, prestige: 4, suspicion: -4 }, mood: "Vui vẻ", next: "n3", reaction: "Layla trở thành đồng minh đáng tin cậy." },
           { label: "Tặng Layla lời trấn an rồi hỏi thăm tin đồn về triều đình.", effects: { affection: 4, trust: 8, prestige: 6 }, mood: "Bình thường", next: "n3", reaction: "Layla hạ giọng kể vài chi tiết hữu ích." },
@@ -804,7 +813,7 @@
       },
       n3: {
         bg: "garden", speaker: "Công chúa Nefira", character: "nefira", mood: "Kiêu ngạo",
-        text: "Công chúa Nefira xuất hiện: \"Ồ, đây là kẻ ngoại lai được huynh trưởng ta giữ lại sao?\"",
+        text: "Giữa vườn ngự uyển ngập sắc sen vàng, tiếng quạt lông đà điểu khẽ khép lại. Công chúa Nefira bước ra từ giàn hoa, ánh mắt sắc lẻm quét qua trang phục của bạn:\n\n\"Ồ, đây là kẻ ngoại lai được huynh trưởng ta giữ lại sau buổi thiết triều sao? Đừng vội nghĩ một chiếc nhẫn cũ có thể đổi lấy chỗ đứng trong vương tộc.\"",
         choices: [
           { label: "Khiêm tốn hành lễ và khen ngợi khu vườn ngự uyển.", effects: { prestige: 10, trust: 5, suspicion: -8 }, mood: "Thân thiện", next: "n4", reaction: "Nefira hài lòng trước sự khéo léo của bạn." },
           { label: "Đáp trả sắc sảo nhưng vẫn giữ khuôn phép hoàng tộc.", effects: { affection: 6, prestige: 14, suspicion: 6 }, mood: "Kiêu ngạo", next: "n4", reaction: "Nefira nheo mắt đánh giá bạn lại từ đầu." },
@@ -814,7 +823,7 @@
       },
       n4: {
         bg: "corridor", speaker: "Tể tướng Kael", character: "kael", mood: "Bí ẩn",
-        text: "Kael chặn bạn lại: \"Ta có thể giúp cô rời cung… đổi lại, hãy nói bí mật của chiếc nhẫn.\"",
+        text: "Khi bóng chiều đổ dài trên nền đá, Tể tướng Kael xuất hiện ở ngã rẽ thư khố, cuộn giấy niêm phong sáp đen kẹp trong tay áo:\n\n\"Ta có thể giúp cô rời cung an toàn trước khi bình minh lên… đổi lại, hãy nói cho ta biết bí mật thực sự của chiếc nhẫn mà ngay cả đền thờ cũng chưa giải mã được.\"",
         choices: [
           { label: "Từ chối dứt khoát và khẳng định lòng trung thành với Pharaoh.", effects: { affection: 14, trust: 14, suspicion: -8 }, mood: "Nghiêm túc", next: "n5", reaction: "Kael cúi đầu lịch thiệp, ghi nhận khí phách của bạn." },
           { label: "Dùng lời lẽ nước đôi để câu giờ mà không hé lộ gì.", effects: { prestige: 10, trust: 4, suspicion: 4 }, mood: "Mỉm cười", next: "n5", reaction: "Kael mỉm cười ẩn ý, chưa vội ép thêm." },
@@ -824,7 +833,7 @@
       },
       n5: {
         bg: "throne", speaker: "Pharaoh Amun-Ra", character: "pharaoh", mood: "Dịu dàng",
-        text: "Bình minh lên tại Đại Điện. Thời khắc định đoạt số phận của bạn đã tới!",
+        text: "Bình minh rực rỡ dội qua cổng Đại Điện, đánh thức toàn bộ kinh thành. Mọi phe phái trong triều đình đều nín thở chờ đợi lời phán quyết cuối cùng.\n\nPharaoh bước xuống bậc thềm ngọc, dừng lại ngay trước mặt bạn: \"Đêm dài đã qua. Thời khắc định đoạt số phận của ngươi tại vương triều này đã tới!\"",
         choices: [
           { label: "Tuyên thệ ở lại bên Pharaoh, cùng gánh vác vương quyền.", effects: { affection: 16, trust: 14, prestige: 12, suspicion: -6 }, mood: "Dịu dàng", isEndingCheck: true, reaction: "Lời tuyên thệ vang vọng khắp đại điện!" },
           { label: "Xin giữ chức cố vấn độc lập để bảo toàn danh dự.", effects: { affection: 6, trust: 12, prestige: 16, suspicion: -4 }, mood: "Mỉm cười", isEndingCheck: true, reaction: "Pharaoh chấp thuận vị thế đặc biệt của bạn." },
@@ -834,7 +843,8 @@
       }
     };
 
-    const ENDINGS = {
+    
+const ENDINGS = {
       true_queen: { badge: "TRUE PATH", title: "PHARAOH'S CHOSEN", desc: "Pharaoh nắm tay bạn trước triều đình, mở ra con đường trở thành Nữ hoàng Ai Cập." },
       happy_side: { badge: "HAPPY ENDING", title: "DƯỚI BÓNG KIM TỰ THÁP", desc: "Bạn giữ vững mạng sống và tạo dựng mối liên kết bền chặt trong hoàng cung." },
       exile: { badge: "EXILE", title: "BẾN BỜ SA MẠC", desc: "Bạn rời kinh thành trong im lặng, chiếc nhẫn vẫn ấm trên tay." },
@@ -860,33 +870,26 @@
       return out;
     }
 
+    const parsedSaves = safeJsonParse(safeGet(KEYS.saves, "[]"), []);
+    const parsedAutosave = safeJsonParse(safeGet(KEYS.autosave, "null"), null);
+    const parsedActivityHistory = safeJsonParse(safeGet(KEYS.activityHistory, "{}"), {});
+    const parsedCharImages = safeJsonParse(safeGet(KEYS.charImages, "{}"), {});
+
     const state = {
-      screen: "menu", nodeId: "start", mood: "Bình thường", typing: false, typeTimer: null,
+      screen: "menu", nodeId: "start", mood: "Bình thường",
       auto: false, autoTimer: null,
-      settings: JSON.parse(safeGet(KEYS.settings, '{"textSpeed":26,"audioEnabled":true,"bgmVolume":0.25,"sfxVolume":0.4}')),
-      saves: (() => { try { const a = JSON.parse(safeGet(KEYS.saves, "[]")); return Array.isArray(a) ? [a[0]||null,a[1]||null,a[2]||null] : [null,null,null]; } catch(e){ return [null,null,null]; } })(),
-      charImages: Object.assign({}, DEFAULT_PICTURE_MAP, pruneEmptyCharMaps(JSON.parse(safeGet(KEYS.charImages, "{}") || "{}"))),
+      settings: safeJsonParse(safeGet(KEYS.settings, "{}"), { textSpeed: 26, audioEnabled: true, bgmVolume: 0.25, sfxVolume: 0.4 }),
+      saves: Array.isArray(parsedSaves) ? [parsedSaves[0] || null, parsedSaves[1] || null, parsedSaves[2] || null] : [null, null, null],
+      charImages: Object.assign({}, DEFAULT_PICTURE_MAP, pruneEmptyCharMaps(parsedCharImages)),
       imgLoadError: {},
       stats: { affection: 30, trust: 25, prestige: 20, suspicion: 40, survival: 3 },
-      inventory: [], journal: [], secrets: {}, logs: [], flags: {},
-      activityScore: (() => {
-        try {
-          const auto = JSON.parse(safeGet(KEYS.autosave, "null") || "null");
-          return auto && typeof auto.activityScore === "number" ? auto.activityScore : 0;
-        } catch (e) { return 0; }
-      })(),
-      activityHistory: (() => {
-        try {
-          const h = JSON.parse(safeGet(KEYS.activityHistory, "{}") || "{}");
-          return h && typeof h === "object" ? h : {};
-        } catch (e) { return {}; }
-      })(),
-      activityCooldowns: (() => { try { return JSON.parse(safeGet(KEYS.activityCooldowns, "{}") || "{}"); } catch(e) { return {}; } })(),
-      interactCooldowns: (() => { try { return JSON.parse(safeGet(KEYS.interactCooldowns, "{}") || "{}"); } catch(e) { return {}; } })()
+      inventory: [], logs: [],
+      activityScore: parsedAutosave && typeof parsedAutosave.activityScore === "number" ? parsedAutosave.activityScore : 0,
+      activityHistory: parsedActivityHistory && typeof parsedActivityHistory === "object" ? parsedActivityHistory : {},
+      activityCooldowns: safeJsonParse(safeGet(KEYS.activityCooldowns, "{}"), {}),
+      interactCooldowns: safeJsonParse(safeGet(KEYS.interactCooldowns, "{}"), {}),
+      courtSide: { tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null }
     };
-
-    const INTERACT_COOLDOWN_MS = 60 * 1000;
-    let interactCooldownTimer = null;
 
     function getInteractCooldownKey(charId, actKey) { return `${charId}__${actKey}`; }
     function getInteractRemainingMs(charId, actKey) {
@@ -941,12 +944,8 @@
       safeSet(KEYS.activityCooldowns, JSON.stringify(state.activityCooldowns));
     }
     function hasAutosave() {
-      try {
-        const raw = safeGet(KEYS.autosave, "");
-        if (!raw) return false;
-        const d = JSON.parse(raw);
-        return Boolean(d && d.nodeId && d.stats);
-      } catch (e) { return false; }
+      const d = safeJsonParse(safeGet(KEYS.autosave, ""), null);
+      return Boolean(d && d.nodeId && d.stats);
     }
     function syncContinueButton() {
       const btn = $("btn-continue");
@@ -974,12 +973,8 @@
       syncContinueButton();
     }
     function loadAutosave() {
-      try {
-        const raw = safeGet(KEYS.autosave, "");
-        if (!raw) return null;
-        const d = JSON.parse(raw);
-        return (d && d.nodeId && d.stats) ? d : null;
-      } catch (e) { return null; }
+      const d = safeJsonParse(safeGet(KEYS.autosave, ""), null);
+      return (d && d.nodeId && d.stats) ? d : null;
     }
     function resumeGame() {
       AudioEngine.playClick();
@@ -1016,11 +1011,9 @@
       const expr = MOOD_TO_EXPR[mood] || "default";
       const custom = state.charImages[charId] || {};
       const manifest = IMAGE_MANIFEST[charId] || {};
-      const embedded = EMBEDDED_ASSETS[charId] || {};
       const keyErr = charId + "_" + expr;
       if (custom[expr] && !state.imgLoadError[keyErr]) return encodeAssetPath(custom[expr]);
       if (manifest[expr] && !state.imgLoadError[keyErr]) return encodeAssetPath(manifest[expr]);
-      if (embedded[expr] && !state.imgLoadError[keyErr]) return encodeAssetPath(embedded[expr]);
       if (custom.default && !state.imgLoadError[charId]) return encodeAssetPath(custom.default);
       if (manifest.default && !state.imgLoadError[charId]) return encodeAssetPath(manifest.default);
       return encodeAssetPath(DEFAULT_PICTURE_MAP.pharaoh.default);
@@ -1075,9 +1068,6 @@
       $("hud-tru").textContent = state.stats.trust;
       $("hud-pre").textContent = state.stats.prestige;
       $("hud-sus").textContent = state.stats.suspicion;
-      let h = "";
-      for (let i = 0; i < 3; i++) h += i < state.stats.survival ? '<span class="heart-on">♥</span>' : '<span class="heart-off">♥</span>';
-      $("hud-hearts").innerHTML = h;
     }
 
     function applyEffects(effects) {
@@ -1216,7 +1206,13 @@
       (c.expressions || ["default"]).forEach((expr) => {
         const card = document.createElement("div"); card.className = "card";
         const src = encodeAssetPath((state.charImages[charId] && state.charImages[charId][expr]) || (IMAGE_MANIFEST[charId] && IMAGE_MANIFEST[charId][expr]) || "");
-        card.innerHTML = `<div class="card-thumb"><img src="${src}" alt="${c.name} - ${expr}" onerror="this.outerHTML=buildBuiltInPortraitSVG('${charId}')" /></div><strong style="color:var(--gold-light);">${(c.exprLabels && c.exprLabels[expr]) || expr}</strong><span style="font-size:10px;color:var(--papyrus);word-break:break-all;">${decodeURIComponent(src)}</span>`;
+        const thumb = document.createElement("div"); thumb.className = "card-thumb";
+        const img = document.createElement("img"); img.src = src; img.alt = `${c.name} - ${expr}`;
+        img.onerror = () => { thumb.innerHTML = buildBuiltInPortraitSVG(charId); };
+        thumb.appendChild(img);
+        const titleEl = document.createElement("strong"); titleEl.style.color = "var(--gold-light)"; titleEl.textContent = (c.exprLabels && c.exprLabels[expr]) || expr;
+        const pathEl = document.createElement("span"); pathEl.style.cssText = "font-size:10px;color:var(--papyrus);word-break:break-all;"; pathEl.textContent = decodeURIComponent(src);
+        card.appendChild(thumb); card.appendChild(titleEl); card.appendChild(pathEl);
         grid.appendChild(card);
       });
       wrap.appendChild(grid);
@@ -1373,16 +1369,9 @@
     };
 
     function loadCourtSideState() {
-      try {
-        const raw = safeGet(KEYS.courtSideStory, "");
-        if (!raw) return { tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null };
-        const d = JSON.parse(raw);
-        return Object.assign({ tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null }, d || {});
-      } catch (e) {
-        return { tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null };
-      }
+      const d = safeJsonParse(safeGet(KEYS.courtSideStory, ""), null);
+      return Object.assign({ tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null }, d || {});
     }
-
     state.courtSide = loadCourtSideState();
 
     function saveCourtSideState() {
@@ -1471,13 +1460,13 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "court-char-btn" + (id === charId ? " active" : "");
-        btn.innerHTML = `
-          <div class="court-char-avatar"><img src="${getCharImgSrc(id, "Bình thường")}" alt="${chInfo.name}" onerror="this.outerHTML=buildBuiltInPortraitSVG('${id}')" /></div>
-          <div class="court-char-meta">
-            <span class="court-char-name">${chInfo.name.replace(/^(Pharaoh|Công chúa|Tể tướng|Thị nữ)\s+/i, "")}</span>
-            <span class="court-char-sub">${chInfo.role}</span>
-          </div>
-        `;
+        const av = document.createElement("div"); av.className = "court-char-avatar";
+        const avImg = document.createElement("img"); avImg.src = getCharImgSrc(id, "Bình thường"); avImg.alt = chInfo.name;
+        avImg.onerror = () => { av.innerHTML = buildBuiltInPortraitSVG(id); };
+        av.appendChild(avImg);
+        const meta = document.createElement("div"); meta.className = "court-char-meta";
+        meta.innerHTML = `<span class="court-char-name">${chInfo.name.replace(/^(Pharaoh|Công chúa|Tể tướng|Thị nữ)\s+/i, "")}</span><span class="court-char-sub">${chInfo.role}</span>`;
+        btn.appendChild(av); btn.appendChild(meta);
         btn.addEventListener("click", () => { AudioEngine.playClick(); state.courtSide.lastFeedback = null; openCourtSideModal(id, null); });
         charBar.appendChild(btn);
       });
@@ -1485,16 +1474,19 @@
 
       const banner = document.createElement("div");
       banner.className = "court-stage-banner";
-      banner.innerHTML = `
-        <div class="court-stage-portrait"><img src="${getCharImgSrc(charId, "Bình thường")}" alt="${c.name}" onerror="this.outerHTML=buildBuiltInPortraitSVG('${charId}')" /></div>
-        <div>
-          <div class="act-summary" style="justify-content:space-between;">
-            <strong style="color:var(--gold-light);font-size:14px;">${c.name}</strong>
-            <span class="stat-pill">Điểm ngoại truyện: <strong>${state.courtSide.totalBonusScore || 0}</strong></span>
-          </div>
-          <div class="court-quote">"${cfg.greeting}"</div>
+      const pBox = document.createElement("div"); pBox.className = "court-stage-portrait";
+      const pImg = document.createElement("img"); pImg.src = getCharImgSrc(charId, "Bình thường"); pImg.alt = c.name;
+      pImg.onerror = () => { pBox.innerHTML = buildBuiltInPortraitSVG(charId); };
+      pBox.appendChild(pImg);
+      const bRight = document.createElement("div");
+      bRight.innerHTML = `
+        <div class="act-summary" style="justify-content:space-between;">
+          <strong style="color:var(--gold-light);font-size:14px;">${c.name}</strong>
+          <span class="stat-pill">Điểm ngoại truyện: <strong>${state.courtSide.totalBonusScore || 0}</strong></span>
         </div>
+        <div class="court-quote">"${cfg.greeting}"</div>
       `;
+      banner.appendChild(pBox); banner.appendChild(bRight);
       shell.appendChild(banner);
 
       if (state.courtSide.lastFeedback) {
@@ -1597,7 +1589,9 @@
           panel.appendChild(gGrid);
         } else if (activeAct === "cipher") {
           const t = cfg.cipherTask;
-          panel.innerHTML += `<p style="font-size:12px;">${t.desc}</p><div class="court-cipher-box">${t.glyphs}</div>`;
+          const descP = document.createElement("p"); descP.style.fontSize = "12px"; descP.textContent = t.desc;
+          const glyphBox = document.createElement("div"); glyphBox.className = "court-cipher-box"; glyphBox.textContent = t.glyphs;
+          panel.appendChild(descP); panel.appendChild(glyphBox);
           const hintBox = document.createElement("div"); hintBox.style.display = "none"; hintBox.className = "mini-tag"; hintBox.textContent = "Gợi ý: " + t.clue;
           const hintBtn = document.createElement("button"); hintBtn.type = "button"; hintBtn.className = "btn btn-sm"; hintBtn.style.alignSelf = "flex-start"; hintBtn.textContent = "💡 Xem gợi ý";
           hintBtn.addEventListener("click", () => { hintBox.style.display = "inline-flex"; });
@@ -1621,16 +1615,16 @@
           });
         } else if (activeAct === "investigation") {
           const t = cfg.investigationTask;
-          panel.innerHTML += `<p style="font-size:12px;">${t.desc}</p>`;
+          const descP = document.createElement("p"); descP.style.fontSize = "12px"; descP.textContent = t.desc;
+          panel.appendChild(descP);
           const picks = {};
           t.rumors.forEach((r) => {
             const row = document.createElement("div"); row.className = "court-order-row";
-            const sel = document.createElement("select");
-            sel.style.cssText = "background:#090C12;color:#FAF3E0;border:1px solid rgba(212,175,55,0.45);border-radius:6px;padding:6px 8px;font-size:11px;min-height:36px;";
+            const sel = document.createElement("select"); sel.className = "court-select";
             sel.innerHTML = `<option value="">-- Phân loại --</option><option value="true">Tin thật</option><option value="false">Tin giả</option><option value="unverified">Chưa xác thực</option>`;
             sel.addEventListener("change", () => { picks[r.id] = sel.value; });
-            row.innerHTML = `<span style="font-size:11px;flex:1;">${r.text}</span>`;
-            row.appendChild(sel); panel.appendChild(row);
+            const span = document.createElement("span"); span.style.cssText = "font-size:11px;flex:1;"; span.textContent = r.text;
+            row.appendChild(span); row.appendChild(sel); panel.appendChild(row);
           });
           const sub = document.createElement("button"); sub.type = "button"; sub.className = "btn btn-sm btn-primary"; sub.style.alignSelf = "flex-start"; sub.textContent = "Nộp kết quả điều tra";
           const syncInv = () => {
@@ -1650,15 +1644,16 @@
           panel.appendChild(sub);
         } else if (activeAct === "sorting") {
           const t = cfg.sortingTask;
-          panel.innerHTML += `<p style="font-size:12px;">${t.desc}</p>`;
-          let order = t.items.slice();
+          const descP = document.createElement("p"); descP.style.fontSize = "12px"; descP.textContent = t.desc;
+          panel.appendChild(descP);
+          const order = t.items.slice();
           const listEl = document.createElement("div"); listEl.className = "court-order-list";
           const renderList = () => {
             listEl.innerHTML = "";
             order.forEach((it, idx) => {
               const row = document.createElement("div"); row.className = "court-order-row";
               row.innerHTML = `<span style="font-size:11px;flex:1;"><strong>#${idx + 1}</strong> ${it.label}</span>`;
-              const ctrl = document.createElement("div"); ctrl.style.display = "flex"; ctrl.style.gap = "4px";
+              const ctrl = document.createElement("div"); ctrl.style.cssText = "display:flex;gap:4px;";
               const up = document.createElement("button"); up.type = "button"; up.className = "btn btn-sm"; up.textContent = "▲"; up.disabled = idx === 0;
               up.addEventListener("click", () => { [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]]; renderList(); });
               const dn = document.createElement("button"); dn.type = "button"; dn.className = "btn btn-sm"; dn.textContent = "▼"; dn.disabled = idx === order.length - 1;
@@ -1857,7 +1852,7 @@
     function openSettingsModal() {
       const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:12px;";
       wrap.innerHTML = `
-        <div class="card"><label style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span>Âm thanh nền &amp; hiệu ứng (Đàn Hạc &amp; Đàn Lỷ)</span><input type="checkbox" id="cfg-audio" ${state.settings.audioEnabled ? "checked" : ""} /></label></div>
+        <div class="card"><label style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span>Âm thanh nền &amp; hiệu ứng (Nhạc Cung Hoàng Gia)</span><input type="checkbox" id="cfg-audio" ${state.settings.audioEnabled ? "checked" : ""} /></label></div>
         <div class="card"><label style="display:flex;flex-direction:column;gap:6px;"><span>Âm lượng nhạc nền: <strong id="cfg-bgm-val">${Math.round((state.settings.bgmVolume || 0.25) * 100)}%</strong></span><input type="range" id="cfg-bgm" min="0" max="100" value="${Math.round((state.settings.bgmVolume || 0.25) * 100)}" /></label></div>
         <div class="card"><label style="display:flex;flex-direction:column;gap:6px;"><span>Âm lượng hiệu ứng: <strong id="cfg-sfx-val">${Math.round((state.settings.sfxVolume || 0.4) * 100)}%</strong></span><input type="range" id="cfg-sfx" min="0" max="100" value="${Math.round((state.settings.sfxVolume || 0.4) * 100)}" /></label></div>
       `;
@@ -1967,7 +1962,7 @@
       strip.addEventListener("pointercancel", endDrag, { passive: true });
     })();
 
-    bootGame();
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', bootGame); } else { bootGame(); }
   </script>
 </body>
 </html>
