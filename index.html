@@ -106,6 +106,8 @@
     .hud-loc { font-size: 10px; color: var(--papyrus); white-space: nowrap; }
     .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .hud-actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .hud-actions-grid { display: contents; }
+    .hud-top-row-audio { display: contents; }
     .hud-actions::-webkit-scrollbar { display: none; }
     .hud-more-wrap { position: relative; flex-shrink: 0; }
     .hud-more-menu { position: fixed; top: 56px; right: 14px; z-index: 95; width: min(252px, calc(100vw - 28px)); padding: 10px; border-radius: 14px; background: rgba(9, 12, 18, 0.98); border: var(--border-gold); box-shadow: var(--shadow-royal); display: none; flex-direction: column; gap: 6px; }
@@ -232,22 +234,163 @@
       .menu-container { grid-template-columns: 1fr; max-height: none; overflow-y: auto; gap: 14px; }
       .menu-right { display: none; }
       .hud-stats { display: none; }
-      .hud-top { padding: 6px 10px; gap: 6px; }
-      .hud-chapter { font-size: 13px; }
-      .hud-actions { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
-      .hud-actions .btn-sm { min-height: 36px; padding: 6px 8px; font-size: 11px; flex: 1 1 auto; }
-      .hud-more-wrap { flex: 0 0 auto; }
-      .story-split { grid-template-columns: 1fr; gap: 10px; padding: 10px 12px 8px; align-content: start; }
-      .stage { width: 100%; max-width: 210px; max-height: 28dvh; aspect-ratio: 4 / 5; flex-shrink: 0; }
-      .stage .portrait-img { object-fit: contain; object-position: center top; }
-      .dialog-panel { min-height: 140px; max-height: 36dvh; }
-      .dialog-body { padding: 12px 14px; font-size: 13px; line-height: 1.65; }
-      .controls-bar { justify-content: center; flex-direction: column; align-items: center; gap: 8px; padding: 6px 12px 12px; }
-      .controls-group { justify-content: center; width: 100%; }
-      .controls-group .btn-sm { min-height: 40px; padding: 8px 12px; }
+
+      /* 1 & 2: HUD Top – 2 hàng cho 4 nút chính, thanh nhạc + nút "..." gọn gàng & luôn hiển thị */
+      .hud-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "brand audio"
+          "actions actions";
+        align-items: center;
+        padding: 6px 10px;
+        gap: 6px 8px;
+      }
+      .hud-brand { grid-area: brand; min-width: 0; }
+      .hud-chapter { font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+      .hud-loc { font-size: 10px; overflow: hidden; text-overflow: ellipsis; }
+
+      .hud-actions {
+        display: contents;
+      }
+      #btn-hud-bgm {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 34px;
+        padding: 4px 10px;
+        font-size: 11px;
+        width: auto;
+        flex: none;
+      }
+      .hud-more-wrap {
+        grid-column: 2;
+        grid-row: 1;
+        display: none;
+      }
+      /* Nhóm 4 nút điều khiển thành lưới 2x2 đều nhau, chừa chỗ cho cụm nhạc + "..." ở hàng trên */
+      .hud-top-row-audio {
+        grid-area: audio;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .hud-actions-grid {
+        grid-area: actions;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .hud-actions-grid .btn-sm {
+        width: 100%;
+        min-height: 40px;
+        padding: 6px 8px;
+        font-size: 12px;
+        justify-content: center;
+      }
+
+      /* 3: Khung hình nhân vật – căn giữa, bỏ khoảng trống thừa, khớp tỷ lệ ảnh, không đè lời thoại/lựa chọn */
+      .story-split {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 10px 6px;
+        overflow-y: auto;
+        min-height: 0;
+      }
+      .stage {
+        width: auto;
+        max-width: 100%;
+        height: min(27dvh, 230px);
+        max-height: 27dvh;
+        aspect-ratio: 4 / 5;
+        margin: 0 auto;
+        align-self: center;
+        flex-shrink: 0;
+        border-radius: 14px;
+      }
+      .stage .portrait-img,
+      .stage .portrait-svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center top;
+        aspect-ratio: auto;
+      }
+
+      .story-right {
+        flex: 1 1 auto;
+        min-height: 0;
+        gap: 8px;
+        overflow-y: auto;
+      }
+      .dialog-panel {
+        flex: 0 1 auto;
+        min-height: 108px;
+        max-height: 28dvh;
+      }
+      .dialog-header { padding: 7px 12px; }
+      .speaker-name { font-size: 13px; }
+      .mood-pill { font-size: 10px; padding: 2px 7px; }
+      .dialog-body { padding: 10px 12px; font-size: 12.5px; line-height: 1.58; }
+      .dialog-footer { padding: 5px 12px 7px; font-size: 10px; }
+
+      /* 4: Ô lựa chọn – gọn gàng, căn số thứ tự & nội dung cân đối, giữ viền vàng */
+      .choices-wrap { gap: 6px; }
+      .choice-btn {
+        padding: 8px 10px;
+        min-height: 40px;
+        font-size: 12px;
+        line-height: 1.4;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .choice-num {
+        width: 20px;
+        height: 20px;
+        font-size: 11px;
+        margin-top: 1px;
+      }
+
+      /* 5: Khu vực điều khiển phía dưới – không tràn ngang, không bị che khuất */
+      .controls-bar {
+        flex-shrink: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px 10px;
+      }
+      .controls-group:first-child {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+        width: 100%;
+      }
+      .controls-group:first-child .btn-sm {
+        width: 100%;
+        min-height: 38px;
+        padding: 6px 4px;
+        font-size: 11px;
+        justify-content: center;
+      }
+      .controls-group:last-child {
+        display: none;
+      }
+
       .ending-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .modal-backdrop { padding: 8px; }
       .modal-card { max-height: 92dvh; border-radius: 14px; }
+      .hud-more-menu { top: 52px; right: 10px; }
+    }
+
+    @media (max-width: 380px) {
+      .hud-chapter { font-size: 12px; }
+      .stage { height: min(24dvh, 195px); max-height: 24dvh; }
+      .dialog-body { font-size: 12px; line-height: 1.5; }
+      .controls-group:first-child .btn-sm { font-size: 10.5px; padding: 6px 2px; }
     }
   </style>
 </head>
@@ -304,26 +447,30 @@
           <span class="stat-pill">Nghi kỵ <strong id="hud-sus">40</strong></span>
         </div>
         <div class="hud-actions">
-          <button type="button" class="btn btn-sm" id="btn-hud-profile">👤 Nhân vật</button>
-          <button type="button" class="btn btn-sm" id="btn-hud-interact">💬 Tương tác</button>
-          <button type="button" class="btn btn-sm" id="btn-hud-activities">🏛 Hoạt động</button>
-          <button type="button" class="btn btn-sm" id="btn-hud-bag">🎒 Túi đồ</button>
-          <button type="button" class="btn btn-sm" id="btn-hud-bgm">♪ Bật</button>
-          <div class="hud-more-wrap">
-            <button type="button" class="btn btn-sm" id="btn-hud-more" aria-expanded="false" aria-label="Thêm tùy chọn">⋯</button>
-            <div class="hud-more-menu" id="hud-more-menu" role="dialog">
-              <div class="hud-more-title font-royal">TÙY CHỌN MỞ RỘNG</div>
-              <div class="hud-music-box" onclick="event.stopPropagation()">
-                <div class="hud-music-row">
-                  <span>♪ Nhạc Cung Hoàng Gia</span>
-                  <strong id="hud-bgm-vol-label">25%</strong>
+          <div class="hud-actions-grid">
+            <button type="button" class="btn btn-sm" id="btn-hud-profile">👤 Nhân vật</button>
+            <button type="button" class="btn btn-sm" id="btn-hud-interact">💬 Tương tác</button>
+            <button type="button" class="btn btn-sm" id="btn-hud-activities">🏛 Hoạt động</button>
+            <button type="button" class="btn btn-sm" id="btn-hud-bag">🎒 Túi đồ</button>
+          </div>
+          <div class="hud-top-row-audio">
+            <button type="button" class="btn btn-sm" id="btn-hud-bgm">♪ Bật</button>
+            <div class="hud-more-wrap" style="display:block;">
+              <button type="button" class="btn btn-sm" id="btn-hud-more" aria-expanded="false" aria-label="Thêm tùy chọn">⋯</button>
+              <div class="hud-more-menu" id="hud-more-menu" role="dialog">
+                <div class="hud-more-title font-royal">TÙY CHỌN MỞ RỘNG</div>
+                <div class="hud-music-box" onclick="event.stopPropagation()">
+                  <div class="hud-music-row">
+                    <span>♪ Nhạc Cung Hoàng Gia</span>
+                    <strong id="hud-bgm-vol-label">25%</strong>
+                  </div>
+                  <input type="range" id="hud-bgm-volume" min="0" max="100" value="25" aria-label="Âm lượng Nhạc Cung Hoàng Gia" />
                 </div>
-                <input type="range" id="hud-bgm-volume" min="0" max="100" value="25" aria-label="Âm lượng Nhạc Cung Hoàng Gia" />
+                <button type="button" class="btn btn-sm" id="btn-hud-img">🖼 Quản lý ảnh</button>
+                <button type="button" class="btn btn-sm" id="btn-hud-save">💾 Lưu / Tải</button>
+                <button type="button" class="btn btn-sm" id="btn-hud-settings">⚙ Cài đặt</button>
+                <button type="button" class="btn btn-sm" id="btn-hud-menu">⌂ Về Menu</button>
               </div>
-              <button type="button" class="btn btn-sm" id="btn-hud-img">🖼 Quản lý ảnh</button>
-              <button type="button" class="btn btn-sm" id="btn-hud-save">💾 Lưu / Tải</button>
-              <button type="button" class="btn btn-sm" id="btn-hud-settings">⚙ Cài đặt</button>
-              <button type="button" class="btn btn-sm" id="btn-hud-menu">⌂ Về Menu</button>
             </div>
           </div>
         </div>
