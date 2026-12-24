@@ -75,6 +75,7 @@
     .btn-sm { min-height: 34px; padding: 6px 11px; border-radius: 9px; font-size: 11px; }
     .btn-active { border-color: var(--gold-light) !important; background: rgba(212, 175, 55, 0.26) !important; color: var(--gold-light) !important; }
 
+    /* Desktop / Tablet layout — giữ hoàn chỉnh như bản gốc */
     #screen-menu { padding: 18px; }
     .menu-container { position: relative; z-index: 12; width: 100%; max-width: 940px; height: 100%; max-height: 680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 340px; gap: 26px; align-items: center; }
     .menu-left { padding: 26px; border-radius: 18px; background: var(--glass-bg); backdrop-filter: blur(14px); border: var(--border-gold); box-shadow: var(--shadow-royal); display: flex; flex-direction: column; gap: 14px; }
@@ -146,8 +147,8 @@
     .modal-card { position: relative; z-index: 101; width: 100%; max-width: 860px; max-height: 85vh; display: flex; flex-direction: column; border-radius: 16px; background: linear-gradient(180deg, rgba(14, 42, 71, 0.96), rgba(9, 12, 18, 0.98)); border: var(--border-gold); box-shadow: var(--shadow-royal); overflow: hidden; }
     .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(212,175,55,0.28); }
     .modal-title { font-size: 16px; color: var(--gold-light); }
-    .modal-close { width: 30px; height: 30px; border-radius: 8px; border: var(--border-gold); background: rgba(9,12,18,0.72); color: var(--ivory); cursor: pointer; font-size: 13px; }
-    .modal-body { padding: 14px 16px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-close { width: 34px; height: 34px; border-radius: 8px; border: var(--border-gold); background: rgba(9,12,18,0.72); color: var(--ivory); cursor: pointer; font-size: 13px; flex-shrink: 0; }
+    .modal-body { padding: 14px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; font-size: 12px; display: flex; flex-direction: column; gap: 12px; }
     .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
     .card { padding: 11px; border-radius: 10px; background: rgba(9,12,18,0.68); border: 1px solid rgba(212,175,55,0.28); display: flex; flex-direction: column; gap: 6px; }
@@ -168,7 +169,6 @@
     .act-result-box { padding:12px; border-radius:10px; border:1px solid rgba(212,175,55,0.4); background:rgba(9,12,18,0.78); display:flex; flex-direction:column; gap:6px; }
     .act-result-box.ok { border-color:rgba(92,184,92,0.75); }
     .act-result-box.bad { border-color:rgba(217,83,79,0.75); }
-
 
     /* === TƯƠNG TÁC CUNG ĐÌNH (NGOẠI TRUYỆN) === */
     .court-shell { display:flex; flex-direction:column; gap:12px; }
@@ -229,13 +229,6 @@
     .court-result-banner.warn { border-color:rgba(217,83,79,0.75); background:rgba(78,22,26,0.42); }
     @keyframes courtFadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
 
-    @media (max-width: 720px) {
-      .court-char-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .court-act-grid { grid-template-columns:1fr; }
-      .court-stage-banner { grid-template-columns:72px minmax(0, 1fr); }
-      .court-stage-portrait { width:72px; }
-    }
-
     .mini-tag.neg { border-color: rgba(255,130,124,0.55); color: #FFE0DE; background: rgba(78,22,26,0.55); }
 
     #stat-popups { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 90; width: min(560px, calc(100vw - 24px)); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; pointer-events: none !important; }
@@ -249,19 +242,70 @@
       100% { opacity: 0; transform: translateY(-16px) scale(0.96); }
     }
 
+    /* === TỐI ƯU RIÊNG CHO ĐIỆN THOẠI (CHỈ SỬA 1 -> 3, GIỮ NGUYÊN DESKTOP) === */
     @media (max-width: 820px) {
-      .menu-container { grid-template-columns: 1fr; max-height: none; overflow-y: auto; }
+      #screen-menu { padding: 10px 12px; align-items: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .menu-container { grid-template-columns: 1fr; max-height: none; height: auto; gap: 12px; overflow-y: visible; }
       .menu-right { display: none; }
-      .hud-top { flex-direction: column; align-items: stretch; gap: 6px; padding: 6px 10px; }
-      .hud-brand { flex-direction: row; align-items: baseline; justify-content: space-between; width: 100%; }
-      .hud-chapter { font-size: 14px; }
-      .hud-stats { display: none; }
+      .menu-left { padding: 16px 14px; border-radius: 14px; gap: 10px; }
+      .menu-title { font-size: clamp(28px, 8.5vw, 38px); }
+      .menu-subtitle { font-size: 12px; letter-spacing: 0.08em; }
+      .menu-actions .btn { min-height: 44px; font-size: 12px; }
+      .menu-actions > div[style*="justify-content:center"] .btn { width: 100%; min-width: 0 !important; }
+
+      .hud-top { flex-direction: column; align-items: stretch; gap: 5px; padding: 6px 10px; }
+      .hud-brand { flex-direction: row; align-items: baseline; justify-content: space-between; width: 100%; gap: 8px; }
+      .hud-chapter { font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+      .hud-loc { font-size: 10px; flex-shrink: 0; }
+      .hud-stats { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 4px; padding-bottom: 1px; }
+      .hud-stats::-webkit-scrollbar { display: none; }
+      .hud-stats .stat-pill { padding: 3px 7px; font-size: 10px; flex-shrink: 0; }
       .hud-actions { width: 100%; justify-content: flex-start; gap: 5px; padding-bottom: 2px; scroll-snap-type: x proximity; }
       .hud-actions > .btn,
       .hud-actions > .hud-more-wrap { flex: 0 0 auto; scroll-snap-align: start; }
-      .story-split { grid-template-columns: 1fr; justify-items: center; gap: 10px; padding: 10px 12px; }
-      .stage { width: 100%; max-width: 220px; max-height: 34vh; margin-inline: auto; }
+      .hud-actions .btn-sm { min-height: 36px; padding: 5px 9px; font-size: 11px; }
+      .hud-more-menu { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); right: 10px; }
+
+      .story-split { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 10px; padding: 8px 10px 6px; }
+      .stage { width: 100%; max-width: 210px; max-height: 28dvh; margin-inline: auto; border-radius: 14px; }
+      .story-right { gap: 8px; overflow-y: visible; }
+      .dialog-panel { min-height: 130px; border-radius: 13px; }
+      .dialog-header { padding: 8px 12px; }
+      .speaker-name { font-size: 13px; }
+      .dialog-body { padding: 11px 13px; font-size: 13px; line-height: 1.62; }
+      .dialog-footer { padding: 5px 12px 8px; }
+      .key-hint { display: none; }
+      .choice-btn { min-height: 44px; padding: 9px 11px; font-size: 12px; }
+
+      .controls-bar { padding: 5px 10px 8px; gap: 6px; }
+      .controls-group { width: 100%; justify-content: space-between; }
+      .controls-group:last-child { justify-content: center; }
+      .controls-group:first-child .btn { flex: 1 1 0; min-height: 38px; padding: 6px 6px; font-size: 11px; }
+
+      .modal-backdrop { padding: 8px; align-items: flex-end; }
+      .modal-card { max-height: 90dvh; border-radius: 16px 16px 12px 12px; }
+      .modal-header { padding: 10px 14px; }
+      .modal-title { font-size: 14px; }
+      .modal-body { padding: 11px 12px; }
+      .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+      .court-char-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .court-char-btn { padding: 6px 8px; gap: 6px; }
+      .court-char-avatar { width: 34px; height: 42px; }
+      .court-act-grid { grid-template-columns: 1fr; gap: 8px; }
+      .court-stage-banner { grid-template-columns: 68px minmax(0, 1fr); gap: 10px; padding: 10px; }
+      .court-stage-portrait { width: 68px; }
+      .court-order-row { flex-wrap: wrap; }
+
+      .ending-card { padding: 18px 14px; gap: 10px; }
+      .ending-title { font-size: 21px; }
       .ending-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #stat-popups { top: 82px; }
+    }
+
+    @media (max-width: 420px) {
+      .grid-cards { grid-template-columns: 1fr; }
+      .stage { max-width: 185px; max-height: 25dvh; }
     }
   </style>
 </head>
@@ -409,18 +453,12 @@
       interactCooldowns: "pharaoh_ce_interact_cooldowns_v1"
     };
 
-    // Thời gian reset mỗi hoạt động hoàng cung (60 giây)
     const ACTIVITY_COOLDOWN_MS = 30 * 1000;
 
     const IMAGE_CONFIG = {
       basePath: "./picture/",
       manifestPath: "./assets/image-manifest.json",
-      characters: {
-        pharaoh: "fharaoh",
-        nefira: "nefira",
-        layla: "layla",
-        kael: "Kael"
-      },
+      characters: { pharaoh: "fharaoh", nefira: "nefira", layla: "layla", kael: "Kael" },
       extensions: [".jpg", ".jpeg", ".png"]
     };
 
@@ -494,7 +532,6 @@
       return IMAGE_MANIFEST;
     }
 
-    /* ============ AUDIO ============ */
     const AudioEngine = {
       ctx: null, bgmBus: null, sfxBus: null, limiter: null, dryGain: null, wetGain: null, convolver: null,
       timer: null, activeVoices: 0, maxVoices: 6, currentTheme: null, themeToken: 0,
@@ -652,7 +689,6 @@
     };
     const LOCATIONS = { throne: "Đại Điện Hoàng Gia", corridor: "Hành Lang Hoàng Cung", garden: "Vườn Ngự Uyển", chamber: "Phòng Ngủ Hoàng Gia", desert: "Sa Mạc Hoàng Hôn" };
 
-    /* ============ HOẠT ĐỘNG HOÀNG CUNG (CÓ 2 CÂU TRẢ LỜI + RESET 10s) ============ */
     const PALACE_ACTIVITIES = [
       {
         id: "garden_walk",
@@ -662,52 +698,22 @@
           {
             question: "Khi đang tỉa sen bên hồ, một quan viên vô tình làm rơi thẻ bài lục giác có khắc dấu của đền Karnak. Bạn xử lý thế nào?",
             options: [
-              {
-                label: "Nhặt lên, lau sạch bụi cát và âm thầm gửi lại cho thị nữ thân cận kiểm tra.",
-                correct: true,
-                effects: { affection: 6, suspicion: -7, trust: 4 },
-                reply: "Bạn giữ được manh mối quan trọng mà không gây náo loạn khu vườn."
-              },
-              {
-                label: "Cầm thẻ bài chạy thẳng tới cổng Đại Điện để hô lớn tìm chủ nhân.",
-                correct: false,
-                effects: { affection: -4, suspicion: 8, prestige: -3 },
-                reply: "Sự ồn ào khiến cận vệ bao vây và đặt bạn vào diện tình nghi!"
-              }
+              { label: "Nhặt lên, lau sạch bụi cát và âm thầm gửi lại cho thị nữ thân cận kiểm tra.", correct: true, effects: { affection: 6, suspicion: -7, trust: 4 }, reply: "Bạn giữ được manh mối quan trọng mà không gây náo loạn khu vườn." },
+              { label: "Cầm thẻ bài chạy thẳng tới cổng Đại Điện để hô lớn tìm chủ nhân.", correct: false, effects: { affection: -4, suspicion: 8, prestige: -3 }, reply: "Sự ồn ào khiến cận vệ bao vây và đặt bạn vào diện tình nghi!" }
             ]
           },
           {
             question: "Giữa luống sen đêm, tiếng mái chèo khẽ chạm bến kèm hiệu lệnh bằng tiếng chim cú. Bạn làm gì?",
             options: [
-              {
-                label: "Lùi vào bóng cột đá, ghi nhớ hướng thuyền rồi báo cáo kín cho Tể tướng.",
-                correct: true,
-                effects: { trust: 7, suspicion: -6, prestige: 4 },
-                reply: "Phản ứng điềm tĩnh giúp bạn nắm được đầu mối mà không lộ diện."
-              },
-              {
-                label: "Thắp đuốc soi thẳng xuống mặt nước và quát hỏi ai đang lảng vảng.",
-                correct: false,
-                effects: { suspicion: 9, affection: -3, trust: -4 },
-                reply: "Ánh đuốc làm kẻ lạ cao chạy xa bay, còn bạn bị quy trách nhiệm làm lộ mật."
-              }
+              { label: "Lùi vào bóng cột đá, ghi nhớ hướng thuyền rồi báo cáo kín cho Tể tướng.", correct: true, effects: { trust: 7, suspicion: -6, prestige: 4 }, reply: "Phản ứng điềm tĩnh giúp bạn nắm được đầu mối mà không lộ diện." },
+              { label: "Thắp đuốc soi thẳng xuống mặt nước và quát hỏi ai đang lảng vảng.", correct: false, effects: { suspicion: 9, affection: -3, trust: -4 }, reply: "Ánh đuốc làm kẻ lạ cao chạy xa bay, còn bạn bị quy trách nhiệm làm lộ mật." }
             ]
           },
           {
             question: "Một đóa sen vàng bị cắt ngang cuống đặt ngay trước bậc thềm của Công chúa. Lựa chọn của bạn?",
             options: [
-              {
-                label: "Dùng lụa sạch bọc lại và giải thích do gió thổi gãy cành khi dâng lễ.",
-                correct: true,
-                effects: { affection: 5, prestige: 6, suspicion: -5 },
-                reply: "Cách chữa cháy khéo léo giữ trọn thể diện cho cả vườn ngự uyển."
-              },
-              {
-                label: "Chỉ ngay về phía thị nữ đứng gần nhất để tránh liên lụy.",
-                correct: false,
-                effects: { trust: -8, suspicion: 7, affection: -5 },
-                reply: "Đổ lỗi vội vàng khiến lòng tin của mọi người dành cho bạn rạn nứt."
-              }
+              { label: "Dùng lụa sạch bọc lại và giải thích do gió thổi gãy cành khi dâng lễ.", correct: true, effects: { affection: 5, prestige: 6, suspicion: -5 }, reply: "Cách chữa cháy khéo léo giữ trọn thể diện cho cả vườn ngự uyển." },
+              { label: "Chỉ ngay về phía thị nữ đứng gần nhất để tránh liên lụy.", correct: false, effects: { trust: -8, suspicion: 7, affection: -5 }, reply: "Đổ lỗi vội vàng khiến lòng tin của mọi người dành cho bạn rạn nứt." }
             ]
           }
         ]
@@ -720,52 +726,22 @@
           {
             question: "Trong thư khố, một bản chép tay có hai vệt mực đỏ gạch chéo dưới tên triều thần. Ý nghĩa chuẩn xác nhất là gì?",
             options: [
-              {
-                label: "Bản ghi chép đang bị đình chỉ xét duyệt và chờ Pharaoh đối chất.",
-                correct: true,
-                effects: { trust: 8, prestige: 6, suspicion: -4 },
-                reply: "Nhận định sắc sảo của bạn giúp tránh được một cái bẫy văn thư."
-              },
-              {
-                label: "Đó là dấu hiệu khen thưởng đặc biệt dành cho người nộp thuế sớm.",
-                correct: false,
-                effects: { trust: -6, prestige: -4, suspicion: 5 },
-                reply: "Hiểu sai ký hiệu khiến bạn bị đánh giá là thiếu kinh nghiệm cung đình."
-              }
+              { label: "Bản ghi chép đang bị đình chỉ xét duyệt và chờ Pharaoh đối chất.", correct: true, effects: { trust: 8, prestige: 6, suspicion: -4 }, reply: "Nhận định sắc sảo của bạn giúp tránh được một cái bẫy văn thư." },
+              { label: "Đó là dấu hiệu khen thưởng đặc biệt dành cho người nộp thuế sớm.", correct: false, effects: { trust: -6, prestige: -4, suspicion: 5 }, reply: "Hiểu sai ký hiệu khiến bạn bị đánh giá là thiếu kinh nghiệm cung đình." }
             ]
           },
           {
             question: "Dấu sáp ong bị nứt nhẹ ở mép cuộn mật thư nhưng chữ ký vẫn nguyên vẹn. Bạn kết luận ra sao?",
             options: [
-              {
-                label: "Có thể bị mở trộm bằng hơi nóng; cần đối chiếu bản lưu tại đền thờ.",
-                correct: true,
-                effects: { trust: 9, suspicion: -5, prestige: 4 },
-                reply: "Sự cẩn trọng của bạn phát hiện kịp thời dấu hiệu giả mạo."
-              },
-              {
-                label: "Cuộn thư hoàn toàn hợp lệ vì chữ ký không bị lem mực.",
-                correct: false,
-                effects: { trust: -7, suspicion: 6, prestige: -3 },
-                reply: "Bỏ qua vết nứt sáp khiến triều đình suýt tin vào một mệnh lệnh giả."
-              }
+              { label: "Có thể bị mở trộm bằng hơi nóng; cần đối chiếu bản lưu tại đền thờ.", correct: true, effects: { trust: 9, suspicion: -5, prestige: 4 }, reply: "Sự cẩn trọng của bạn phát hiện kịp thời dấu hiệu giả mạo." },
+              { label: "Cuộn thư hoàn toàn hợp lệ vì chữ ký không bị lem mực.", correct: false, effects: { trust: -7, suspicion: 6, prestige: -3 }, reply: "Bỏ qua vết nứt sáp khiến triều đình suýt tin vào một mệnh lệnh giả." }
             ]
           },
           {
             question: "Ký hiệu con bọ hung quay ngược đầu trên sổ kho lương báo hiệu điều gì?",
             options: [
-              {
-                label: "Cảnh báo thiếu hụt kiểm kê hoặc sai lệch số lượng xuất nhập.",
-                correct: true,
-                effects: { prestige: 8, trust: 6, suspicion: -4 },
-                reply: "Bạn đọc chuẩn quy ước kế toán cổ, ghi điểm lớn trước triều thần."
-              },
-              {
-                label: "Đánh dấu lô hàng đã được miễn thuế vĩnh viễn.",
-                correct: false,
-                effects: { prestige: -6, trust: -5, suspicion: 5 },
-                reply: "Nhận định sai lệch làm dấy lên nghi vấn về năng lực của bạn."
-              }
+              { label: "Cảnh báo thiếu hụt kiểm kê hoặc sai lệch số lượng xuất nhập.", correct: true, effects: { prestige: 8, trust: 6, suspicion: -4 }, reply: "Bạn đọc chuẩn quy ước kế toán cổ, ghi điểm lớn trước triều thần." },
+              { label: "Đánh dấu lô hàng đã được miễn thuế vĩnh viễn.", correct: false, effects: { prestige: -6, trust: -5, suspicion: 5 }, reply: "Nhận định sai lệch làm dấy lên nghi vấn về năng lực của bạn." }
             ]
           }
         ]
@@ -778,157 +754,36 @@
           {
             question: "Trước mặt các đại thần, một vị quan hỏi khéo rằng bạn đến từ phương nào. Câu trả lời khôn ngoan nhất là gì?",
             options: [
-              {
-                label: "Khẳng định mọi bước chân hôm nay đều do ý chỉ và sự che chở của Vương triều.",
-                correct: true,
-                effects: { prestige: 9, trust: 5, suspicion: -6 },
-                reply: "Lời đáp khéo léo khép lại mọi suy đoán bất lợi ngay tại chỗ."
-              },
-              {
-                label: "Kể chi tiết chuyện xuyên không và chiếc nhẫn cổ để chứng minh mình vô hại.",
-                correct: false,
-                effects: { prestige: -7, trust: -4, suspicion: 9 },
-                reply: "Lời giải thích khó tin làm dấy lên làn sóng nghi kỵ mới."
-              }
+              { label: "Khẳng định mọi bước chân hôm nay đều do ý chỉ và sự che chở của Vương triều.", correct: true, effects: { prestige: 9, trust: 5, suspicion: -6 }, reply: "Lời đáp khéo léo khép lại mọi suy đoán bất lợi ngay tại chỗ." },
+              { label: "Kể chi tiết chuyện xuyên không và chiếc nhẫn cổ để chứng minh mình vô hại.", correct: false, effects: { prestige: -7, trust: -4, suspicion: 9 }, reply: "Lời giải thích khó tin làm dấy lên làn sóng nghi kỵ mới." }
             ]
           },
           {
             question: "Khi dâng chén rượu nghi lễ, vị quan trưởng lão cố tình buông tay sớm. Bạn xử trí thế nào?",
             options: [
-              {
-                label: "Đỡ chén bằng hai tay, giữ thăng bằng và cúi chào cảm tạ sự thử thách.",
-                correct: true,
-                effects: { prestige: 8, affection: 5, suspicion: -5 },
-                reply: "Phong thái đĩnh đạc khiến cả đại điện phải nể trọng."
-              },
-              {
-                label: "Để chén rơi vỡ rồi lớn tiếng trách móc sự bất cẩn của lão thần.",
-                correct: false,
-                effects: { prestige: -9, suspicion: 8, trust: -4 },
-                reply: "Mất bình tĩnh trước triều đình khiến bạn tự đẩy mình vào thế cô lập."
-              }
+              { label: "Đỡ chén bằng hai tay, giữ thăng bằng và cúi chào cảm tạ sự thử thách.", correct: true, effects: { prestige: 8, affection: 5, suspicion: -5 }, reply: "Phong thái đĩnh đạc khiến cả đại điện phải nể trọng." },
+              { label: "Để chén rơi vỡ rồi lớn tiếng trách móc sự bất cẩn của lão thần.", correct: false, effects: { prestige: -9, suspicion: 8, trust: -4 }, reply: "Mất bình tĩnh trước triều đình khiến bạn tự đẩy mình vào thế cô lập." }
             ]
           },
           {
             question: "Nếu bị hỏi về lập trường giữa phe bảo thủ và phe cải cách, bạn chọn cách đáp nào?",
             options: [
-              {
-                label: "Nhấn mạnh mọi cải cách đều phải đặt nền móng trên trật tự và phúc lợi dân sinh.",
-                correct: true,
-                effects: { trust: 9, prestige: 7, suspicion: -5 },
-                reply: "Quan điểm cân bằng giúp bạn giữ được sự tôn trọng từ hai phía."
-              },
-              {
-                label: "Công kích trực diện phe đối lập ngay trong buổi thiết triều.",
-                correct: false,
-                effects: { prestige: -6, suspicion: 10, trust: -5 },
-                reply: "Phát ngôn quá khích biến bạn thành mục tiêu công kích chung."
-              }
+              { label: "Nhấn mạnh mọi cải cách đều phải đặt nền móng trên trật tự và phúc lợi dân sinh.", correct: true, effects: { trust: 9, prestige: 7, suspicion: -5 }, reply: "Quan điểm cân bằng giúp bạn giữ được sự tôn trọng từ hai phía." },
+              { label: "Công kích trực diện phe đối lập ngay trong buổi thiết triều.", correct: false, effects: { prestige: -6, suspicion: 10, trust: -5 }, reply: "Phát ngôn quá khích biến bạn thành mục tiêu công kích chung." }
             ]
           }
         ]
       }
     ];
 
-    /* ============ TƯƠNG TÁC CUNG ĐÌNH RIÊNG THEO TỪNG NHÂN VẬT ============ */
-    const CHARACTER_INTERACTIONS = {
-      pharaoh: [
-        {
-          label: "Dâng trà hoa sen & thăm hỏi",
-          mood: "Dịu dàng",
-          effects: { affection: 6, trust: 4, suspicion: -3 },
-          reply: "Amun-Ra đón chén trà ấm, ánh mắt dịu lại: \"Ngươi biết rõ thứ ta thích.\""
-        },
-        {
-          label: "Bàn luận về luật lệ hoàng cung",
-          mood: "Lạnh lùng",
-          effects: { trust: 6, prestige: 5, suspicion: -2 },
-          reply: "Pharaoh gật đầu hài lòng trước sự am hiểu thấu đáo của bạn."
-        },
-        {
-          label: "Thử dò xét ý kiến của triều thần",
-          mood: "Trêu chọc",
-          effects: { affection: 3, prestige: 6, suspicion: 4 },
-          reply: "Ngài nhếch môi: \"Dám hỏi thẳng chuyện triều chính trước mặt ta? Khá gan đấy.\""
-        }
-      ],
-      nefira: [
-        {
-          label: "Dâng trà hoa sen & thăm hỏi",
-          mood: "Thân thiện",
-          effects: { prestige: 5, trust: 4, suspicion: -4 },
-          reply: "Nefira nhấp một ngụm trà, giọng bớt gai góc: \"Hương sen này không tệ.\""
-        },
-        {
-          label: "Bàn luận về luật lệ hoàng cung",
-          mood: "Kiêu ngạo",
-          effects: { prestige: 7, trust: 2, suspicion: 2 },
-          reply: "Công chúa nheo mắt: \"Ít ra ngươi không chỉ biết im lặng như mấy kẻ khác.\""
-        },
-        {
-          label: "Thử dò xét ý kiến của triều thần",
-          mood: "Nghi ngờ",
-          effects: { prestige: 5, suspicion: 6, trust: -2 },
-          reply: "Nefira đặt chén xuống: \"Chuyện phe phái hậu cung không phải thứ ngươi nên chạm vào.\""
-        }
-      ],
-      kael: [
-        {
-          label: "Dâng trà hoa sen & thăm hỏi",
-          mood: "Mỉm cười",
-          effects: { trust: 5, suspicion: -2, affection: 2 },
-          reply: "Kael khẽ cúi đầu: \"Một chén trà yên bình giữa cơn gió lớn, cảm tạ tiểu thư.\""
-        },
-        {
-          label: "Bàn luận về luật lệ hoàng cung",
-          mood: "Nghiêm túc",
-          effects: { trust: 7, prestige: 6, suspicion: -2 },
-          reply: "Ánh mắt Kael sâu lại: \"Hiểu luật là bước đầu để sống sót trong Đại Điện.\""
-        },
-        {
-          label: "Thử dò xét ý kiến của triều thần",
-          mood: "Bí ẩn",
-          effects: { prestige: 8, suspicion: 5, trust: -3 },
-          reply: "Tể tướng cười khẽ: \"Muốn dò lòng người, trước tiên hãy giấu ánh mắt của mình.\""
-        }
-      ],
-      layla: [
-        {
-          label: "Dâng trà hoa sen & thăm hỏi",
-          mood: "Vui vẻ",
-          effects: { affection: 5, trust: 6, suspicion: -4 },
-          reply: "Layla xúc động: \"Tiểu thư tốt với em quá, em sẽ luôn đứng về phía người!\""
-        },
-        {
-          label: "Bàn luận về luật lệ hoàng cung",
-          mood: "Bình thường",
-          effects: { trust: 5, prestige: 3, suspicion: -2 },
-          reply: "Layla nhỏ giọng ghi nhớ từng lời dặn để giúp bạn tránh phiền phức."
-        },
-        {
-          label: "Thử dò xét ý kiến của triều thần",
-          mood: "Lo lắng",
-          effects: { prestige: 3, suspicion: 3, trust: -2 },
-          reply: "Layla rụt rè liếc quanh: \"Tiểu thư hỏi nhỏ thôi... em sợ có người nghe thấy mất.\""
-        }
-      ]
-    };
-
     const STORY = {
       start: {
-        bg: "throne",
-        speaker: "Dẫn chuyện",
-        character: "pharaoh",
-        mood: "Bình thường",
+        bg: "throne", speaker: "Dẫn chuyện", character: "pharaoh", mood: "Bình thường",
         text: "Ánh sáng chói lòa từ chiếc nhẫn cổ đại vụt tắt. Khi mở mắt ra, bạn thấy mình đang quỳ trên nền đá cẩm thạch giữa đại điện Ai Cập cổ đại.",
-        addItem: { id: "ring", name: "Chiếc Nhẫn Cổ Đại", desc: "Kỷ vật đưa bạn xuyên không." },
-        next: "n1"
+        addItem: { id: "ring", name: "Chiếc Nhẫn Cổ Đại", desc: "Kỷ vật đưa bạn xuyên không." }, next: "n1"
       },
       n1: {
-        bg: "throne",
-        speaker: "Pharaoh Amun-Ra",
-        character: "pharaoh",
-        mood: "Lạnh lùng",
+        bg: "throne", speaker: "Pharaoh Amun-Ra", character: "pharaoh", mood: "Lạnh lùng",
         text: "Pharaoh chống cằm nhìn bạn: \"Một kẻ lạ mặt xuất hiện giữa đại điện. Ngươi có tư cách gì?\"",
         choices: [
           { label: "Cúi đầu giữ lễ nghi cung đình, xin được trình bày sự thật.", effects: { trust: 8, prestige: 4, suspicion: -8 }, mood: "Dịu dàng", next: "n2", reaction: "Amun-Ra gật đầu nhẹ, bớt vài phần đề phòng." },
@@ -938,10 +793,7 @@
         ]
       },
       n2: {
-        bg: "corridor",
-        speaker: "Thị nữ Layla",
-        character: "layla",
-        mood: "Lo lắng",
+        bg: "corridor", speaker: "Thị nữ Layla", character: "layla", mood: "Lo lắng",
         text: "Dọc hành lang đá, Layla bước tới: \"Tiểu thư cẩn thận, trong cung này mỗi ánh mắt đều có thể là lưỡi dao.\"",
         choices: [
           { label: "Cảm ơn chân thành và nhờ Layla chỉ dẫn quy tắc sinh tồn.", effects: { affection: 5, trust: 12, prestige: 4, suspicion: -4 }, mood: "Vui vẻ", next: "n3", reaction: "Layla trở thành đồng minh đáng tin cậy." },
@@ -951,10 +803,7 @@
         ]
       },
       n3: {
-        bg: "garden",
-        speaker: "Công chúa Nefira",
-        character: "nefira",
-        mood: "Kiêu ngạo",
+        bg: "garden", speaker: "Công chúa Nefira", character: "nefira", mood: "Kiêu ngạo",
         text: "Công chúa Nefira xuất hiện: \"Ồ, đây là kẻ ngoại lai được huynh trưởng ta giữ lại sao?\"",
         choices: [
           { label: "Khiêm tốn hành lễ và khen ngợi khu vườn ngự uyển.", effects: { prestige: 10, trust: 5, suspicion: -8 }, mood: "Thân thiện", next: "n4", reaction: "Nefira hài lòng trước sự khéo léo của bạn." },
@@ -964,10 +813,7 @@
         ]
       },
       n4: {
-        bg: "corridor",
-        speaker: "Tể tướng Kael",
-        character: "kael",
-        mood: "Bí ẩn",
+        bg: "corridor", speaker: "Tể tướng Kael", character: "kael", mood: "Bí ẩn",
         text: "Kael chặn bạn lại: \"Ta có thể giúp cô rời cung… đổi lại, hãy nói bí mật của chiếc nhẫn.\"",
         choices: [
           { label: "Từ chối dứt khoát và khẳng định lòng trung thành với Pharaoh.", effects: { affection: 14, trust: 14, suspicion: -8 }, mood: "Nghiêm túc", next: "n5", reaction: "Kael cúi đầu lịch thiệp, ghi nhận khí phách của bạn." },
@@ -977,10 +823,7 @@
         ]
       },
       n5: {
-        bg: "throne",
-        speaker: "Pharaoh Amun-Ra",
-        character: "pharaoh",
-        mood: "Dịu dàng",
+        bg: "throne", speaker: "Pharaoh Amun-Ra", character: "pharaoh", mood: "Dịu dàng",
         text: "Bình minh lên tại Đại Điện. Thời khắc định đoạt số phận của bạn đã tới!",
         choices: [
           { label: "Tuyên thệ ở lại bên Pharaoh, cùng gánh vác vương quyền.", effects: { affection: 16, trust: 14, prestige: 12, suspicion: -6 }, mood: "Dịu dàng", isEndingCheck: true, reaction: "Lời tuyên thệ vang vọng khắp đại điện!" },
@@ -1045,9 +888,7 @@
     const INTERACT_COOLDOWN_MS = 60 * 1000;
     let interactCooldownTimer = null;
 
-    function getInteractCooldownKey(charId, actKey) {
-      return `${charId}__${actKey}`;
-    }
+    function getInteractCooldownKey(charId, actKey) { return `${charId}__${actKey}`; }
     function getInteractRemainingMs(charId, actKey) {
       const endAt = Number((state.interactCooldowns && state.interactCooldowns[getInteractCooldownKey(charId, actKey)]) || 0);
       return Math.max(0, endAt - Date.now());
@@ -1058,10 +899,7 @@
       safeSet(KEYS.interactCooldowns, JSON.stringify(state.interactCooldowns));
     }
     function stopInteractTimer() {
-      if (interactCooldownTimer) {
-        clearInterval(interactCooldownTimer);
-        interactCooldownTimer = null;
-      }
+      if (interactCooldownTimer) { clearInterval(interactCooldownTimer); interactCooldownTimer = null; }
     }
 
     function formatEffectsTags(effects) {
@@ -1088,24 +926,20 @@
       const cur = Number(hist.variantIndex || 0);
       return (cur + 1) % variants.length;
     }
-
     function getActivityRemainingMs(actId) {
       const endAt = Number(state.activityCooldowns[actId] || 0);
       return Math.max(0, endAt - Date.now());
     }
-
     function formatCountdown(ms) {
       const totalSec = Math.ceil(ms / 1000);
       const m = Math.floor(totalSec / 60);
       const s = totalSec % 60;
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
-
     function setActivityCooldown(actId) {
       state.activityCooldowns[actId] = Date.now() + ACTIVITY_COOLDOWN_MS;
       safeSet(KEYS.activityCooldowns, JSON.stringify(state.activityCooldowns));
     }
-
     function hasAutosave() {
       try {
         const raw = safeGet(KEYS.autosave, "");
@@ -1177,7 +1011,6 @@
         openSaveModal();
       }
     }
-
 
     function getCharImgSrc(charId, mood) {
       const expr = MOOD_TO_EXPR[mood] || "default";
@@ -1286,17 +1119,12 @@
       const node = STORY[id] || STORY.start;
       const charId = node.character || "pharaoh";
       const list = ALLOWED_MOODS[charId] || ["Bình thường"];
-      if (!options.preserveMood) {
-        state.mood = list.includes(node.mood) ? node.mood : list[0];
-      } else if (!list.includes(state.mood)) {
-        state.mood = list[0];
-      }
+      if (!options.preserveMood) state.mood = list.includes(node.mood) ? node.mood : list[0];
+      else if (!list.includes(state.mood)) state.mood = list[0];
       if (node.addItem && !state.inventory.some((i) => i.id === node.addItem.id)) state.inventory.push(node.addItem);
       if (!options.skipLogDup) {
         const last = state.logs[state.logs.length - 1];
-        if (!last || last.speaker !== node.speaker || last.text !== node.text) {
-          state.logs.push({ speaker: node.speaker, text: node.text });
-        }
+        if (!last || last.speaker !== node.speaker || last.text !== node.text) state.logs.push({ speaker: node.speaker, text: node.text });
       }
       renderHUD(); renderStoryStage();
       saveAutosave("story");
@@ -1328,10 +1156,7 @@
         $("ending-stats").innerHTML = `<div class="stat-box">Thiện cảm<strong>${state.stats.affection}%</strong></div><div class="stat-box">Tin tưởng<strong>${state.stats.trust}%</strong></div><div class="stat-box">Danh vọng<strong>${state.stats.prestige}%</strong></div><div class="stat-box">Nghi kỵ<strong>${state.stats.suspicion}%</strong></div>`;
         switchScreen("ending");
       };
-      if (state.stats.survival <= 0 || state.stats.suspicion >= 95) {
-        triggerEnding("game_over");
-        return;
-      }
+      if (state.stats.survival <= 0 || state.stats.suspicion >= 95) { triggerEnding("game_over"); return; }
       if (ch.isEndingCheck) {
         const key = state.stats.suspicion >= 80 ? "game_over"
           : state.stats.affection >= 60 ? "true_queen"
@@ -1357,10 +1182,7 @@
     }
 
     function stopActivityTimer() {
-      if (activityCooldownTimer) {
-        clearInterval(activityCooldownTimer);
-        activityCooldownTimer = null;
-      }
+      if (activityCooldownTimer) { clearInterval(activityCooldownTimer); activityCooldownTimer = null; }
       stopInteractTimer();
     }
 
@@ -1417,16 +1239,16 @@
       wrap.appendChild(tabs);
 
       const card = document.createElement("div"); card.className = "card";
-      card.style.flexDirection = "row"; card.style.gap = "14px"; card.style.alignItems = "center";
+      card.style.flexDirection = "row"; card.style.flexWrap = "wrap"; card.style.gap = "14px"; card.style.alignItems = "center";
       const thumb = document.createElement("div"); thumb.className = "card-thumb";
-      thumb.style.width = "140px"; thumb.style.flexShrink = "0";
+      thumb.style.width = "132px"; thumb.style.flexShrink = "0";
       const img = document.createElement("img");
       img.src = getCharImgSrc(charId, "Bình thường");
       img.alt = c.name;
       img.onerror = () => { thumb.innerHTML = buildBuiltInPortraitSVG(charId); };
       thumb.appendChild(img);
 
-      const info = document.createElement("div"); info.style.display = "flex"; info.style.flexDirection = "column"; info.style.gap = "6px";
+      const info = document.createElement("div"); info.style.cssText = "display:flex;flex-direction:column;gap:6px;flex:1;min-width:190px;";
       info.innerHTML = `
         <h4 style="color:var(--gold-light);font-size:16px;">${c.name}</h4>
         <div><strong>Vai trò:</strong> ${c.role} • <strong>Tuổi:</strong> ${c.age}</div>
@@ -1443,8 +1265,6 @@
       openModal("HỒ SƠ NHÂN VẬT", wrap);
     }
 
-
-    /* ============ HỆ THỐNG TƯƠNG TÁC CUNG ĐÌNH (NGOẠI TRUYỆN) ============ */
     const COURT_SIDE_CONFIG = {
       maxPlaysPerTask: 2,
       characters: {
@@ -1457,18 +1277,16 @@
             { id: "gift_sun_amulet", name: "Ấn Mặt Trời Ra-Horakhty", tier: "special", tierLabel: "Đặc biệt", desc: "Kỷ vật vàng ròng khắc vầng hào quang vương quyền.", score: 20, effects: { affection: 14, trust: 8, prestige: 8, suspicion: -5 }, rewardItem: { id: "relic_sun_amulet", name: "Ấn Mặt Trời Ra-Horakhty", desc: "Vật phẩm đặc biệt được Pharaoh ban thưởng." } }
           ],
           sortingTask: {
-            id: "pharaoh_sorting",
-            title: "Sắp Xếp Triều Chính",
-            desc: "Phân định thứ tự ưu tiên 3 tấu chương khẩn cấp trước buổi thiết triều.",
+            id: "pharaoh_sorting", title: "Sắp Xếp Triều Chính", desc: "Phân định thứ tự ưu tiên 3 tấu chương khẩn cấp trước buổi thiết triều.",
             items: [
               { id: "s_flood", label: "Cấp cứu đê điều sông Nile mùa nước nổi", priority: 1 },
               { id: "s_border", label: "Triển khai đồn trú biên giới phía Nam", priority: 2 },
               { id: "s_banquet", label: "Chọn thực đơn yến tiệc mừng thu hoạch", priority: 3 }
             ],
-            rewardScore: 15,
-            effects: { trust: 8, prestige: 9, suspicion: -4 },
+            rewardScore: 15, effects: { trust: 8, prestige: 9, suspicion: -4 },
             rewardItem: { id: "edict_nile_seal", name: "Chiếu Chỉ Dòng Nile", desc: "Chứng nhận năng lực điều hành triều chính của Pharaoh." },
-            secretLine: "Pharaoh hạ giọng: 'Nếu một ngày ngai vàng lung lay, ta sẽ để ngươi đứng bên cạnh.'"          }
+            secretLine: "Pharaoh hạ giọng: 'Nếu một ngày ngai vàng lung lay, ta sẽ để ngươi đứng bên cạnh.'"
+          }
         },
         nefira: {
           greeting: "Đừng tưởng một vài lời nịnh nọt có thể làm mờ mắt ta. Chứng minh giá trị của ngươi đi.",
@@ -1479,82 +1297,70 @@
             { id: "gift_moon_mirror", name: "Gương Bạc Hathor", tier: "special", tierLabel: "Đặc biệt", desc: "Chiếc gương cổ phản chiếu ánh trăng không tì vết.", score: 20, effects: { prestige: 13, affection: 9, trust: 6, suspicion: -6 }, rewardItem: { id: "relic_moon_mirror", name: "Gương Bạc Hathor", desc: "Vật phẩm đặc biệt từ Công chúa Nefira." } }
           ],
           cipherTask: {
-            id: "nefira_cipher",
-            title: "Giải Mật Thư",
-            desc: "Giải mã thông điệp hoàng tộc giấu trong thư viện phía Tây.",
-            glyphs: "𓂀  +  𓇳  =  ?",
-            clue: "Mắt Horus (bảo hộ) kết hợp Mặt Trời (vĩnh cửu) tượng trưng cho triều đại bất diệt.",
+            id: "nefira_cipher", title: "Giải Mật Thư", desc: "Giải mã thông điệp hoàng tộc giấu trong thư viện phía Tây.",
+            glyphs: "𓂀  +  𓇳  =  ?", clue: "Mắt Horus (bảo hộ) kết hợp Mặt Trời (vĩnh cửu) tượng trưng cho triều đại bất diệt.",
             options: [
               { id: "a", label: "Vương quyền vĩnh cửu", correct: true },
               { id: "b", label: "Mùa hạn hán phương Nam", correct: false },
               { id: "c", label: "Lời nguyền lăng mộ", correct: false }
             ],
-            rewardScore: 14,
-            effects: { prestige: 8, trust: 6, suspicion: -4 },
+            rewardScore: 14, effects: { prestige: 8, trust: 6, suspicion: -4 },
             rewardItem: { id: "clue_royal_cartouche", name: "Thẻ Tên Hoàng Tộc", desc: "Manh mối mật thư do Công chúa Nefira xác nhận." },
-            secretLine: "Nefira khẽ cười: 'Có lẽ... ta đã đánh giá ngươi quá thấp rồi.'"          }
+            secretLine: "Nefira khẽ cười: 'Có lẽ... ta đã đánh giá ngươi quá thấp rồi.'"
+          }
         },
         kael: {
           greeting: "Mỗi tờ tấu chương đều ẩn chứa một cái bẫy. Ngươi đọc được bao nhiêu dòng giữa các con chữ?",
           activities: ["sorting", "investigation"],
           sortingTask: {
-            id: "kael_sorting",
-            title: "Sắp Xếp Triều Chính",
-            desc: "Sắp xếp 3 hồ sơ mật theo mức độ rủi ro chính trị từ cao đến thấp.",
+            id: "kael_sorting", title: "Sắp Xếp Triều Chính", desc: "Sắp xếp 3 hồ sơ mật theo mức độ rủi ro chính trị từ cao đến thấp.",
             items: [
               { id: "k_treason", label: "Danh sách sứ thần tiếp xúc bí mật", priority: 1 },
               { id: "k_tax", label: "Báo cáo thất thu thuế hạt ngũ cốc", priority: 2 },
               { id: "k_repair", label: "Đơn xin tu sửa cổng đền phụ", priority: 3 }
             ],
-            rewardScore: 15,
-            effects: { trust: 9, prestige: 6, suspicion: -3 },
+            rewardScore: 15, effects: { trust: 9, prestige: 6, suspicion: -3 },
             rewardItem: { id: "dossier_vizier_key", name: "Chìa Khóa Lưu Trữ", desc: "Tín vật của Tể tướng Kael." },
-            secretLine: "Kael thì thầm: 'Đừng tin bất kỳ ai ký tên bằng mực đỏ.'"          },
+            secretLine: "Kael thì thầm: 'Đừng tin bất kỳ ai ký tên bằng mực đỏ.'"
+          },
           investigationTask: {
-            id: "kael_investigation",
-            title: "Điều Tra Tin Tức",
-            desc: "Đối chiếu lời đồn về kho lương thực hoàng gia trước khi lập báo cáo.",
+            id: "kael_investigation", title: "Điều Tra Tin Tức", desc: "Đối chiếu lời đồn về kho lương thực hoàng gia trước khi lập báo cáo.",
             rumors: [
-              { id: "r1", text: "Kho ngũ cốc phía Đông bị rút bớt 30% vào ban đêm.", verdict: "true", label: "Tin thật (có dấu chân & sổ đối chiếu)" },
-              { id: "r2", text: "Pharaoh đã bí mật rời kinh thành trong đêm.", verdict: "false", label: "Tin giả (bị bác bỏ bởi thị vệ gác cổng)" },
-              { id: "r3", text: "Một thương nhân ngoại quốc đang mua chuộc quan coi đê.", verdict: "unverified", label: "Chưa xác thực (mới chỉ có lời đồn chợ)" }
+              { id: "r1", text: "Kho ngũ cốc phía Đông bị rút bớt 30% vào ban đêm.", verdict: "true" },
+              { id: "r2", text: "Pharaoh đã bí mật rời kinh thành trong đêm.", verdict: "false" },
+              { id: "r3", text: "Một thương nhân ngoại quốc đang mua chuộc quan coi đê.", verdict: "unverified" }
             ],
-            rewardScore: 16,
-            effects: { trust: 10, prestige: 7, suspicion: -5 },
+            rewardScore: 16, effects: { trust: 10, prestige: 7, suspicion: -5 },
             rewardItem: { id: "clue_granary_ledger", name: "Sổ Cái Kho Lương", desc: "Bằng chứng điều tra được Tể tướng Kael ghi nhận." },
-            secretLine: "Kael gật đầu: 'Ngươi có đôi mắt của một nhà chiến lược.'"          }
+            secretLine: "Kael gật đầu: 'Ngươi có đôi mắt của một nhà chiến lược.'"
+          }
         },
         layla: {
           greeting: "Suỵt... em vừa nhặt được vài mảnh giấy ký hiệu ở hành lang, chị giúp em kiểm tra nhé!",
           activities: ["investigation", "cipher"],
           investigationTask: {
-            id: "layla_investigation",
-            title: "Điều Tra Tin Tức",
-            desc: "Phân loại 3 lời xì xào trong khu nhà bếp hậu cung.",
+            id: "layla_investigation", title: "Điều Tra Tin Tức", desc: "Phân loại 3 lời xì xào trong khu nhà bếp hậu cung.",
             rumors: [
-              { id: "l1", text: "Bình hương trầm dâng lên đại điện có mùi thảo dược lạ.", verdict: "unverified", label: "Chưa xác thực (cần kiểm nghiệm thêm)" },
-              { id: "l2", text: "Nước giếng sân trong bị cạn do rò rỉ ống dẫn.", verdict: "true", label: "Tin thật (thợ sửa đã xác nhận)" },
-              { id: "l3", text: "Bức tượng Anubis tự di chuyển lúc nửa đêm.", verdict: "false", label: "Tin giả (do bóng đèn dầu hắt qua rèm)" }
+              { id: "l1", text: "Bình hương trầm dâng lên đại điện có mùi thảo dược lạ.", verdict: "unverified" },
+              { id: "l2", text: "Nước giếng sân trong bị cạn do rò rỉ ống dẫn.", verdict: "true" },
+              { id: "l3", text: "Bức tượng Anubis tự di chuyển lúc nửa đêm.", verdict: "false" }
             ],
-            rewardScore: 13,
-            effects: { affection: 8, trust: 7, suspicion: -4 },
+            rewardScore: 13, effects: { affection: 8, trust: 7, suspicion: -4 },
             rewardItem: { id: "clue_servant_note", name: "Mảnh Vải Thêu Mật Mã", desc: "Manh mối nhỏ nhưng cứu nguy cho Layla." },
-            secretLine: "Layla nắm tay bạn: 'Nhờ có chị, em không còn sợ những bóng đen trong cung nữa.'"          },
+            secretLine: "Layla nắm tay bạn: 'Nhờ có chị, em không còn sợ những bóng đen trong cung nữa.'"
+          },
           cipherTask: {
-            id: "layla_cipher",
-            title: "Giải Mật Thư",
-            desc: "Dịch dòng chữ tượng hình khắc trên chiếc hộp gỗ của các thị nữ.",
-            glyphs: "𓆣  →  𓇋  →  𓏠",
-            clue: "Bọ hung (khởi đầu) dẫn tới sậy (bình an) và bến nước (nơi gặp mặt).",
+            id: "layla_cipher", title: "Giải Mật Thư", desc: "Dịch dòng chữ tượng hình khắc trên chiếc hộp gỗ của các thị nữ.",
+            glyphs: "𓆣  →  𓇋  →  𓏠", clue: "Bọ hung (khởi đầu) dẫn tới sậy (bình an) và bến nước (nơi gặp mặt).",
             options: [
               { id: "a", label: "Hẹn gặp tại bến sông bình yên", correct: true },
               { id: "b", label: "Lệnh phong tỏa cổng thành", correct: false },
               { id: "c", label: "Thu hồi toàn bộ lễ vật", correct: false }
             ],
-            rewardScore: 12,
-            effects: { affection: 7, trust: 8, suspicion: -3 },
+            rewardScore: 12, effects: { affection: 7, trust: 8, suspicion: -3 },
             rewardItem: { id: "charm_reed_token", name: "Thẻ Sậy Hậu Cung", desc: "Kỷ vật bí mật của Thị nữ Layla." },
-            secretLine: "Layla cười rạng rỡ: 'Bí mật này chỉ có hai chị em mình biết thôi nhé!'"          }
+            secretLine: "Layla cười rạng rỡ: 'Bí mật này chỉ có hai chị em mình biết thôi nhé!'"
+          }
         }
       }
     };
@@ -1606,12 +1412,7 @@
       const status = getCourtTaskStatus(charId, actKey);
 
       if (status.code === "done") {
-        state.courtSide.lastFeedback = {
-          ok: false,
-          title: "Đã đạt giới hạn lượt",
-          text: "Nhiệm vụ này đã hoàn thành tối đa lượt cho phép để tránh lặp thưởng.",
-          rewardsText: "Không cộng thêm điểm/vật phẩm."
-        };
+        state.courtSide.lastFeedback = { ok: false, title: "Đã đạt giới hạn lượt", text: "Nhiệm vụ này đã hoàn thành tối đa lượt cho phép để tránh lặp thưởng.", rewardsText: "Không cộng thêm điểm/vật phẩm." };
         saveCourtSideState();
         return;
       }
@@ -1620,12 +1421,8 @@
       const firstTimeReward = !prev.rewardedOnce && isSuccess;
       const earnedScore = isSuccess ? (firstTimeReward ? baseScore : Math.max(3, Math.round(baseScore * 0.35))) : 0;
 
-      if (firstTimeReward && effects) {
-        applyEffects(effects);
-      } else if (isSuccess && effects) {
-        // Lượt lặp lại chỉ cộng nhẹ thiện cảm/tin tưởng, không cộng trùng vật phẩm
-        applyEffects({ affection: 1, trust: 1 });
-      }
+      if (firstTimeReward && effects) applyEffects(effects);
+      else if (isSuccess && effects) applyEffects({ affection: 1, trust: 1 });
 
       let itemMsg = "";
       if (firstTimeReward && rewardItem) {
@@ -1639,13 +1436,7 @@
       }
 
       state.courtSide.totalBonusScore = Number(state.courtSide.totalBonusScore || 0) + earnedScore;
-      state.courtSide.tasks[tk] = {
-        completedCount: nextCount,
-        rewardedOnce: prev.rewardedOnce || isSuccess,
-        lastScore: earnedScore,
-        lastSuccess: isSuccess,
-        updatedAt: Date.now()
-      };
+      state.courtSide.tasks[tk] = { completedCount: nextCount, rewardedOnce: prev.rewardedOnce || isSuccess, lastScore: earnedScore, lastSuccess: isSuccess, updatedAt: Date.now() };
 
       state.courtSide.lastFeedback = {
         ok: isSuccess,
@@ -1673,7 +1464,6 @@
       const shell = document.createElement("div");
       shell.className = "court-shell";
 
-      // Thanh chuyển đổi 4 nhân vật ngay trong giao diện
       const charBar = document.createElement("div");
       charBar.className = "court-char-bar";
       Object.keys(COURT_SIDE_CONFIG.characters).forEach((id) => {
@@ -1688,16 +1478,11 @@
             <span class="court-char-sub">${chInfo.role}</span>
           </div>
         `;
-        btn.addEventListener("click", () => {
-          AudioEngine.playClick();
-          state.courtSide.lastFeedback = null;
-          openCourtSideModal(id, null);
-        });
+        btn.addEventListener("click", () => { AudioEngine.playClick(); state.courtSide.lastFeedback = null; openCourtSideModal(id, null); });
         charBar.appendChild(btn);
       });
       shell.appendChild(charBar);
 
-      // Banner nhân vật đang tương tác + điểm ngoại truyện
       const banner = document.createElement("div");
       banner.className = "court-stage-banner";
       banner.innerHTML = `
@@ -1712,20 +1497,14 @@
       `;
       shell.appendChild(banner);
 
-      // Phản hồi kết quả sau khi hoàn thành (không tự thoát modal)
       if (state.courtSide.lastFeedback) {
         const fb = state.courtSide.lastFeedback;
         const rb = document.createElement("div");
         rb.className = "court-result-banner" + (fb.ok ? "" : " warn");
-        rb.innerHTML = `
-          <strong style="color:${fb.ok ? "#c8f7c8" : "#ffd2d0"};">${fb.ok ? "✓ " : "✕ "}${fb.title}</strong>
-          <span style="font-size:12px;">${fb.text}</span>
-          <span class="mini-tag ${fb.ok ? "pos" : "neg"}">${fb.rewardsText}</span>
-        `;
+        rb.innerHTML = `<strong style="color:${fb.ok ? "#c8f7c8" : "#ffd2d0"};">${fb.ok ? "✓ " : "✕ "}${fb.title}</strong><span style="font-size:12px;">${fb.text}</span><span class="mini-tag ${fb.ok ? "pos" : "neg"}">${fb.rewardsText}</span>`;
         shell.appendChild(rb);
       }
 
-      // Danh sách 2 thẻ hoạt động riêng của nhân vật
       const grid = document.createElement("div");
       grid.className = "court-act-grid";
       cfg.activities.forEach((actKey) => {
@@ -1745,16 +1524,12 @@
         openBtn.type = "button";
         openBtn.className = "btn btn-sm" + (activeAct === actKey ? " btn-active" : " btn-primary");
         openBtn.textContent = activeAct === actKey ? "Đang mở" : "Mở hoạt động";
-        openBtn.addEventListener("click", () => {
-          AudioEngine.playClick();
-          openCourtSideModal(charId, actKey);
-        });
+        openBtn.addEventListener("click", () => { AudioEngine.playClick(); openCourtSideModal(charId, actKey); });
         card.appendChild(openBtn);
         grid.appendChild(card);
       });
       shell.appendChild(grid);
 
-      // Khu vực thực hiện chi tiết hoạt động được chọn
       const interactSyncList = [];
       if (activeAct && cfg.activities.includes(activeAct)) {
         const panel = document.createElement("div");
@@ -1776,35 +1551,24 @@
           cdBanner.className = "cooldown-note";
           const syncOfferingBanner = () => {
             const rem = getInteractRemainingMs(charId, "offering");
-            cdBanner.textContent = rem > 0
-              ? `⏳ Dâng lễ vật đang hồi: ${formatCountdown(rem)} / 01:00`
-              : "✦ Thời gian hồi sau khi dâng lễ vật: 60s (01:00)";
+            cdBanner.textContent = rem > 0 ? `⏳ Dâng lễ vật đang hồi: ${formatCountdown(rem)} / 01:00` : "✦ Thời gian hồi sau khi dâng lễ vật: 60s (01:00)";
           };
           syncOfferingBanner();
           interactSyncList.push(syncOfferingBanner);
           panel.appendChild(cdBanner);
 
-          const gGrid = document.createElement("div");
-          gGrid.className = "grid-cards";
+          const gGrid = document.createElement("div"); gGrid.className = "grid-cards";
           (cfg.gifts || []).forEach((g) => {
             const gCard = document.createElement("div"); gCard.className = "card";
-            gCard.innerHTML = `
-              <span class="court-tier-badge tier-${g.tier}">${g.tierLabel}</span>
-              <strong style="color:var(--gold-light);">${g.name}</strong>
-              <span style="color:var(--papyrus);font-size:11px;">${g.desc}</span>
-            `;
-            const btn = document.createElement("button");
-            btn.type = "button"; btn.className = "btn btn-sm btn-primary";
-            btn.textContent = "Dâng lễ vật";
-            const giftCdSpan = document.createElement("span");
-            giftCdSpan.className = "cooldown-note";
+            gCard.innerHTML = `<span class="court-tier-badge tier-${g.tier}">${g.tierLabel}</span><strong style="color:var(--gold-light);">${g.name}</strong><span style="color:var(--papyrus);font-size:11px;">${g.desc}</span>`;
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-sm btn-primary"; btn.textContent = "Dâng lễ vật";
+            const giftCdSpan = document.createElement("span"); giftCdSpan.className = "cooldown-note";
             const syncGiftBtn = () => {
               const rem = getInteractRemainingMs(charId, "offering");
               const stOffer = getCourtTaskStatus(charId, "offering");
               const done = stOffer.code === "done";
               if (rem > 0) {
-                btn.disabled = true;
-                btn.textContent = `Hồi ${formatCountdown(rem)}`;
+                btn.disabled = true; btn.textContent = `Hồi ${formatCountdown(rem)}`;
                 giftCdSpan.textContent = `Đã dâng ${stOffer.count}/2 • Hồi: ${formatCountdown(rem)}`;
               } else {
                 if (done && state.courtSide.tasks[getTaskKey(charId, "offering")]) {
@@ -1812,67 +1576,45 @@
                   state.courtSide.tasks[getTaskKey(charId, "offering")].rewardedOnce = false;
                   saveCourtSideState();
                 }
-                btn.disabled = false;
-                btn.textContent = "Dâng lễ vật";
+                btn.disabled = false; btn.textContent = "Dâng lễ vật";
                 giftCdSpan.textContent = `Đã dâng ${getCourtTaskStatus(charId, "offering").count}/2 • Hồi 60s sau 2 lễ`;
               }
             };
-            syncGiftBtn();
-            interactSyncList.push(syncGiftBtn);
+            syncGiftBtn(); interactSyncList.push(syncGiftBtn);
             btn.addEventListener("click", () => {
               if (getInteractRemainingMs(charId, "offering") > 0) return;
               AudioEngine.playClick();
-              commitCourtReward(
-                charId, "offering", g.id, true, g.score, g.effects, g.rewardItem,
-                g.tier === "special" ? `${c.name} đón nhận ${g.name} với ánh mắt trân trọng hiếm thấy.` : "",
-                `Dâng "${g.name}" (${g.tierLabel}) thành công.`
-              );
-              const offerStatusAfter = getCourtTaskStatus(charId, "offering");
-              if (offerStatusAfter.code === "done") {
+              commitCourtReward(charId, "offering", g.id, true, g.score, g.effects, g.rewardItem, g.tier === "special" ? `${c.name} đón nhận ${g.name} với ánh mắt trân trọng hiếm thấy.` : "", `Dâng "${g.name}" (${g.tierLabel}) thành công.`);
+              if (getCourtTaskStatus(charId, "offering").code === "done") {
                 setInteractCooldown(charId, "offering");
                 state.courtSide.lastFeedback.rewardsText += " • Đã đạt giới hạn 2 lễ vật, bắt đầu hồi 60s.";
                 saveCourtSideState();
               }
               openCourtSideModal(charId, "offering");
             });
-            gCard.appendChild(giftCdSpan);
-            gCard.appendChild(btn);
-            gGrid.appendChild(gCard);
+            gCard.appendChild(giftCdSpan); gCard.appendChild(btn); gGrid.appendChild(gCard);
           });
           panel.appendChild(gGrid);
         } else if (activeAct === "cipher") {
           const t = cfg.cipherTask;
           panel.innerHTML += `<p style="font-size:12px;">${t.desc}</p><div class="court-cipher-box">${t.glyphs}</div>`;
-          const hintBox = document.createElement("div");
-          hintBox.style.display = "none";
-          hintBox.className = "mini-tag";
-          hintBox.textContent = "Gợi ý: " + t.clue;
-          const hintBtn = document.createElement("button");
-          hintBtn.type = "button"; hintBtn.className = "btn btn-sm"; hintBtn.style.alignSelf = "flex-start";
-          hintBtn.textContent = "💡 Xem gợi ý";
+          const hintBox = document.createElement("div"); hintBox.style.display = "none"; hintBox.className = "mini-tag"; hintBox.textContent = "Gợi ý: " + t.clue;
+          const hintBtn = document.createElement("button"); hintBtn.type = "button"; hintBtn.className = "btn btn-sm"; hintBtn.style.alignSelf = "flex-start"; hintBtn.textContent = "💡 Xem gợi ý";
           hintBtn.addEventListener("click", () => { hintBox.style.display = "inline-flex"; });
-          panel.appendChild(hintBtn);
-          panel.appendChild(hintBox);
-
+          panel.appendChild(hintBtn); panel.appendChild(hintBox);
           t.options.forEach((opt) => {
-            const b = document.createElement("button");
-            b.type = "button"; b.className = "btn choice-btn";
+            const b = document.createElement("button"); b.type = "button"; b.className = "btn choice-btn";
             const syncCipher = () => {
               const rem = getInteractRemainingMs(charId, "cipher");
               const done = getCourtTaskStatus(charId, "cipher").code === "done";
               b.disabled = done || rem > 0;
               b.textContent = rem > 0 ? `${opt.label} • Hồi ${formatCountdown(rem)}` : opt.label;
             };
-            syncCipher();
-            interactSyncList.push(syncCipher);
+            syncCipher(); interactSyncList.push(syncCipher);
             b.addEventListener("click", () => {
               if (getInteractRemainingMs(charId, "cipher") > 0) return;
-              AudioEngine.playClick();
-              setInteractCooldown(charId, "cipher");
-              commitCourtReward(
-                charId, "cipher", t.id, opt.correct, t.rewardScore, t.effects, t.rewardItem, t.secretLine,
-                opt.correct ? `Giải mã chính xác: "${opt.label}".` : `Đáp án "${opt.label}" chưa khớp ký hiệu cổ.`
-              );
+              AudioEngine.playClick(); setInteractCooldown(charId, "cipher");
+              commitCourtReward(charId, "cipher", t.id, opt.correct, t.rewardScore, t.effects, t.rewardItem, t.secretLine, opt.correct ? `Giải mã chính xác: "${opt.label}".` : `Đáp án "${opt.label}" chưa khớp ký hiệu cổ.`);
               openCourtSideModal(charId, "cipher");
             });
             panel.appendChild(b);
@@ -1884,33 +1626,25 @@
           t.rumors.forEach((r) => {
             const row = document.createElement("div"); row.className = "court-order-row";
             const sel = document.createElement("select");
-            sel.style.cssText = "background:#090C12;color:#FAF3E0;border:1px solid rgba(212,175,55,0.45);border-radius:6px;padding:4px 8px;font-size:11px;";
+            sel.style.cssText = "background:#090C12;color:#FAF3E0;border:1px solid rgba(212,175,55,0.45);border-radius:6px;padding:6px 8px;font-size:11px;min-height:36px;";
             sel.innerHTML = `<option value="">-- Phân loại --</option><option value="true">Tin thật</option><option value="false">Tin giả</option><option value="unverified">Chưa xác thực</option>`;
             sel.addEventListener("change", () => { picks[r.id] = sel.value; });
             row.innerHTML = `<span style="font-size:11px;flex:1;">${r.text}</span>`;
-            row.appendChild(sel);
-            panel.appendChild(row);
+            row.appendChild(sel); panel.appendChild(row);
           });
-          const sub = document.createElement("button");
-          sub.type = "button"; sub.className = "btn btn-sm btn-primary"; sub.style.alignSelf = "flex-start";
-          sub.textContent = "Nộp kết quả điều tra";
+          const sub = document.createElement("button"); sub.type = "button"; sub.className = "btn btn-sm btn-primary"; sub.style.alignSelf = "flex-start"; sub.textContent = "Nộp kết quả điều tra";
           const syncInv = () => {
             const rem = getInteractRemainingMs(charId, "investigation");
             const done = getCourtTaskStatus(charId, "investigation").code === "done";
             sub.disabled = done || rem > 0;
             sub.textContent = rem > 0 ? `Chờ hồi ${formatCountdown(rem)}` : "Nộp kết quả điều tra";
           };
-          syncInv();
-          interactSyncList.push(syncInv);
+          syncInv(); interactSyncList.push(syncInv);
           sub.addEventListener("click", () => {
             if (getInteractRemainingMs(charId, "investigation") > 0) return;
-            AudioEngine.playClick();
-            setInteractCooldown(charId, "investigation");
+            AudioEngine.playClick(); setInteractCooldown(charId, "investigation");
             const ok = t.rumors.every((r) => picks[r.id] === r.verdict);
-            commitCourtReward(
-              charId, "investigation", t.id, ok, t.rewardScore, t.effects, t.rewardItem, t.secretLine,
-              ok ? "Phân loại chính xác toàn bộ tin tức trong cung." : "Vẫn còn tin đồn phân loại sai, hãy đối chiếu lại."
-            );
+            commitCourtReward(charId, "investigation", t.id, ok, t.rewardScore, t.effects, t.rewardItem, t.secretLine, ok ? "Phân loại chính xác toàn bộ tin tức trong cung." : "Vẫn còn tin đồn phân loại sai, hãy đối chiếu lại.");
             openCourtSideModal(charId, "investigation");
           });
           panel.appendChild(sub);
@@ -1923,45 +1657,34 @@
             listEl.innerHTML = "";
             order.forEach((it, idx) => {
               const row = document.createElement("div"); row.className = "court-order-row";
-              row.innerHTML = `<span style="font-size:11px;"><strong>#${idx + 1}</strong> ${it.label}</span>`;
+              row.innerHTML = `<span style="font-size:11px;flex:1;"><strong>#${idx + 1}</strong> ${it.label}</span>`;
               const ctrl = document.createElement("div"); ctrl.style.display = "flex"; ctrl.style.gap = "4px";
               const up = document.createElement("button"); up.type = "button"; up.className = "btn btn-sm"; up.textContent = "▲"; up.disabled = idx === 0;
               up.addEventListener("click", () => { [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]]; renderList(); });
               const dn = document.createElement("button"); dn.type = "button"; dn.className = "btn btn-sm"; dn.textContent = "▼"; dn.disabled = idx === order.length - 1;
               dn.addEventListener("click", () => { [order[idx + 1], order[idx]] = [order[idx], order[idx + 1]]; renderList(); });
-              ctrl.appendChild(up); ctrl.appendChild(dn);
-              row.appendChild(ctrl);
-              listEl.appendChild(row);
+              ctrl.appendChild(up); ctrl.appendChild(dn); row.appendChild(ctrl); listEl.appendChild(row);
             });
           };
-          renderList();
-          panel.appendChild(listEl);
+          renderList(); panel.appendChild(listEl);
 
-          const sub = document.createElement("button");
-          sub.type = "button"; sub.className = "btn btn-sm btn-primary"; sub.style.alignSelf = "flex-start";
-          sub.textContent = "Xác nhận thứ tự tấu chương";
+          const sub = document.createElement("button"); sub.type = "button"; sub.className = "btn btn-sm btn-primary"; sub.style.alignSelf = "flex-start"; sub.textContent = "Xác nhận thứ tự tấu chương";
           const syncSort = () => {
             const rem = getInteractRemainingMs(charId, "sorting");
             const done = getCourtTaskStatus(charId, "sorting").code === "done";
             sub.disabled = done || rem > 0;
             sub.textContent = rem > 0 ? `Chờ hồi ${formatCountdown(rem)}` : "Xác nhận thứ tự tấu chương";
           };
-          syncSort();
-          interactSyncList.push(syncSort);
+          syncSort(); interactSyncList.push(syncSort);
           sub.addEventListener("click", () => {
             if (getInteractRemainingMs(charId, "sorting") > 0) return;
-            AudioEngine.playClick();
-            setInteractCooldown(charId, "sorting");
+            AudioEngine.playClick(); setInteractCooldown(charId, "sorting");
             const ok = order.every((it, idx) => it.priority === idx + 1);
-            commitCourtReward(
-              charId, "sorting", t.id, ok, t.rewardScore, t.effects, t.rewardItem, t.secretLine,
-              ok ? "Thứ tự xử lý triều chính chuẩn xác." : "Thứ tự ưu tiên chưa tối ưu, thử đổi lại."
-            );
+            commitCourtReward(charId, "sorting", t.id, ok, t.rewardScore, t.effects, t.rewardItem, t.secretLine, ok ? "Thứ tự xử lý triều chính chuẩn xác." : "Thứ tự ưu tiên chưa tối ưu, thử đổi lại.");
             openCourtSideModal(charId, "sorting");
           });
           panel.appendChild(sub);
         }
-
         shell.appendChild(panel);
       }
 
@@ -1978,75 +1701,7 @@
       }
     }
 
-    function openInteractModal(activeId) {
-      openCourtSideModal(activeId, null);
-    }
-    function _legacyOpenInteractModal(activeId) {
-      const charId = activeId || (STORY[state.nodeId] && STORY[state.nodeId].character) || "pharaoh";
-      const c = CHARACTERS[charId] || CHARACTERS.pharaoh;
-      const actions = CHARACTER_INTERACTIONS[charId] || CHARACTER_INTERACTIONS.pharaoh;
-
-      const wrap = document.createElement("div");
-      wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px";
-
-      const tabs = document.createElement("div"); tabs.className = "tab-bar";
-      Object.keys(CHARACTERS).forEach((id) => {
-        const b = document.createElement("button"); b.type = "button";
-        b.className = "btn btn-sm" + (id === charId ? " btn-active" : "");
-        b.textContent = CHARACTERS[id].name;
-        b.addEventListener("click", () => openInteractModal(id));
-        tabs.appendChild(b);
-      });
-      wrap.appendChild(tabs);
-
-      const headerCard = document.createElement("div");
-      headerCard.className = "card";
-      headerCard.style.flexDirection = "row"; headerCard.style.gap = "12px"; headerCard.style.alignItems = "center";
-      const thumb = document.createElement("div");
-      thumb.className = "card-thumb"; thumb.style.width = "64px"; thumb.style.flexShrink = "0";
-      const img = document.createElement("img");
-      img.src = getCharImgSrc(charId, "Bình thường");
-      img.alt = c.name;
-      img.onerror = () => { thumb.innerHTML = buildBuiltInPortraitSVG(charId); };
-      thumb.appendChild(img);
-
-      const meta = document.createElement("div");
-      meta.style.display = "flex"; meta.style.flexDirection = "column"; meta.style.gap = "3px";
-      meta.innerHTML = `<strong style="color:var(--gold-light);font-size:14px;">${c.name}</strong><span style="color:var(--papyrus);font-size:11px;">${c.role} • Chọn hạng mục tương tác riêng để cải thiện điểm</span>`;
-      headerCard.appendChild(thumb); headerCard.appendChild(meta);
-      wrap.appendChild(headerCard);
-
-      const listWrap = document.createElement("div");
-      listWrap.style.display = "flex"; listWrap.style.flexDirection = "column"; listWrap.style.gap = "8px";
-      actions.forEach((a) => {
-        const card = document.createElement("div"); card.className = "card";
-        card.innerHTML = `<strong style="color:var(--gold-light);">${a.label}</strong><div class="interact-meta">${formatEffectsTags(a.effects)}</div>`;
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "btn btn-sm btn-primary";
-        btn.style.alignSelf = "flex-start"; btn.style.marginTop = "4px";
-        btn.textContent = "Thực hiện với " + c.name.split(" ").pop();
-        btn.addEventListener("click", () => {
-          AudioEngine.playClick();
-          applyEffects(a.effects);
-          if (state.screen === "story") {
-            const currentNodeChar = (STORY[state.nodeId] && STORY[state.nodeId].character) || "pharaoh";
-            if (currentNodeChar === charId) {
-              state.mood = a.mood;
-              $("mood-pill").textContent = a.mood;
-              renderStoryStage();
-            }
-            const b = $("reaction-banner");
-            b.textContent = `✦ [${c.name}] ${a.reply}`;
-            b.classList.add("show");
-          }
-          closeModal();
-        });
-        card.appendChild(btn);
-        listWrap.appendChild(card);
-      });
-      wrap.appendChild(listWrap);
-      openModal("TƯƠNG TÁC CUNG ĐÌNH THEO NHÂN VẬT", wrap);
-    }
+    function openInteractModal(activeId) { openCourtSideModal(activeId, null); }
 
     function calcActivityPoints(opt) {
       if (typeof opt.points === "number") return opt.points;
@@ -2087,23 +1742,13 @@
       variant.options.forEach((opt, idx) => {
         const pts = calcActivityPoints(opt);
         const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "btn choice-btn";
-        btn.disabled = locked;
+        btn.type = "button"; btn.className = "btn choice-btn"; btn.disabled = locked;
         btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${opt.label} <em style="opacity:0.75;font-style:normal;">(${pts >= 0 ? "+" : ""}${pts}đ)</em></span>`;
         btn.addEventListener("click", () => {
           if (getActivityRemainingMs(act.id) > 0) return;
-          AudioEngine.playClick();
-          setActivityCooldown(act.id);
-          applyEffects(opt.effects);
+          AudioEngine.playClick(); setActivityCooldown(act.id); applyEffects(opt.effects);
           const nextVariantIdx = advanceActivityVariant(act);
-          const result = {
-            correct: Boolean(opt.correct),
-            points: pts,
-            reply: opt.reply,
-            effects: opt.effects,
-            variantIndex: nextVariantIdx,
-            answeredAt: Date.now()
-          };
+          const result = { correct: Boolean(opt.correct), points: pts, reply: opt.reply, effects: opt.effects, variantIndex: nextVariantIdx, answeredAt: Date.now() };
           state.activityScore = Number(state.activityScore || 0) + pts;
           state.activityHistory[act.id] = result;
           saveAutosave(state.screen === "menu" ? "story" : state.screen);
@@ -2119,9 +1764,7 @@
       wrap.appendChild(optsWrap);
 
       const backBtn = document.createElement("button");
-      backBtn.type = "button"; backBtn.className = "btn btn-sm";
-      backBtn.style.alignSelf = "flex-start";
-      backBtn.textContent = "← Quay lại danh sách hoạt động";
+      backBtn.type = "button"; backBtn.className = "btn btn-sm"; backBtn.style.alignSelf = "flex-start"; backBtn.textContent = "← Quay lại danh sách hoạt động";
       backBtn.addEventListener("click", () => openActivitiesModal());
       wrap.appendChild(backBtn);
 
@@ -2131,77 +1774,41 @@
     function openActivitiesModal() {
       const wrap = document.createElement("div");
       wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "10px";
-
       const histVals = Object.values(state.activityHistory || {});
       const okCount = histVals.filter((x) => x && x.correct).length;
-      const summary = document.createElement("div");
-      summary.className = "act-summary";
-      summary.innerHTML = `
-        <span class="stat-pill">Tổng điểm hoạt động: <strong>${state.activityScore || 0}</strong></span>
-        <span class="stat-pill">Đúng: <strong>${okCount}/${histVals.length}</strong></span>
-      `;
+      const summary = document.createElement("div"); summary.className = "act-summary";
+      summary.innerHTML = `<span class="stat-pill">Tổng điểm hoạt động: <strong>${state.activityScore || 0}</strong></span><span class="stat-pill">Đúng: <strong>${okCount}/${histVals.length}</strong></span>`;
       wrap.appendChild(summary);
 
-      const note = document.createElement("div");
-      note.style.color = "var(--papyrus)";
-      note.style.fontSize = "11px";
+      const note = document.createElement("div"); note.style.cssText = "color:var(--papyrus);font-size:11px;";
       note.textContent = `Mỗi hoạt động có 1 tình huống gồm 2 lựa chọn (trả lời đúng +10đ, sai -5đ) và tự reset sau ${Math.round(ACTIVITY_COOLDOWN_MS / 1000)} giây.`;
       wrap.appendChild(note);
 
-      const grid = document.createElement("div");
-      grid.className = "grid-cards";
+      const grid = document.createElement("div"); grid.className = "grid-cards";
       const btnRefs = [];
-
       PALACE_ACTIVITIES.forEach((act) => {
         const card = document.createElement("div"); card.className = "card";
         const last = state.activityHistory && state.activityHistory[act.id];
-        const badgeHtml = last
-          ? `<div class="act-summary"><span class="act-badge ${last.correct ? "ok" : "bad"}">${last.correct ? "✓ Đúng" : "✕ Sai"}</span><span class="mini-tag ${last.points >= 0 ? "pos" : "neg"}">${last.points >= 0 ? "+" : ""}${last.points}đ</span></div>`
-          : `<div class="act-summary"><span class="mini-tag">Chưa làm</span></div>`;
+        const badgeHtml = last ? `<div class="act-summary"><span class="act-badge ${last.correct ? "ok" : "bad"}">${last.correct ? "✓ Đúng" : "✕ Sai"}</span><span class="mini-tag ${last.points >= 0 ? "pos" : "neg"}">${last.points >= 0 ? "+" : ""}${last.points}đ</span></div>` : `<div class="act-summary"><span class="mini-tag">Chưa làm</span></div>`;
         card.innerHTML = `<strong style="color:var(--gold-light);">${act.title}</strong><span style="color:var(--papyrus);">${act.desc}</span>${badgeHtml}`;
-        const b = document.createElement("button");
-        b.type = "button";
-        const cdSpan = document.createElement("span");
-        cdSpan.className = "cooldown-note";
-
+        const b = document.createElement("button"); b.type = "button";
+        const cdSpan = document.createElement("span"); cdSpan.className = "cooldown-note";
         const syncBtn = () => {
           const remain = getActivityRemainingMs(act.id);
-          if (remain > 0) {
-            b.disabled = true;
-            b.className = "btn btn-sm";
-            b.textContent = `Chờ reset (${formatCountdown(remain)})`;
-            cdSpan.textContent = "Đang hồi lại...";
-          } else {
-            b.disabled = false;
-            b.className = "btn btn-sm btn-primary";
-            b.textContent = "Tham gia";
-            cdSpan.textContent = "Sẵn sàng";
-          }
+          if (remain > 0) { b.disabled = true; b.className = "btn btn-sm"; b.textContent = `Chờ reset (${formatCountdown(remain)})`; cdSpan.textContent = "Đang hồi lại..."; }
+          else { b.disabled = false; b.className = "btn btn-sm btn-primary"; b.textContent = "Tham gia"; cdSpan.textContent = "Sẵn sàng"; }
         };
-        syncBtn();
-        btnRefs.push(syncBtn);
-
-        b.addEventListener("click", () => {
-          if (getActivityRemainingMs(act.id) > 0) return;
-          AudioEngine.playClick();
-          openActivityQuestionModal(act, last || null);
-        });
-        card.appendChild(cdSpan);
-        card.appendChild(b);
-        grid.appendChild(card);
+        syncBtn(); btnRefs.push(syncBtn);
+        b.addEventListener("click", () => { if (getActivityRemainingMs(act.id) > 0) return; AudioEngine.playClick(); openActivityQuestionModal(act, last || null); });
+        card.appendChild(cdSpan); card.appendChild(b); grid.appendChild(card);
       });
-
       wrap.appendChild(grid);
       openModal("HOẠT ĐỘNG HOÀNG CUNG", wrap);
-
-      activityCooldownTimer = setInterval(() => {
-        btnRefs.forEach((fn) => fn());
-      }, 1000);
+      activityCooldownTimer = setInterval(() => btnRefs.forEach((fn) => fn()), 1000);
     }
 
     function openBagModal() {
-      const wrap = document.createElement("div");
-      wrap.className = "grid-cards";
+      const wrap = document.createElement("div"); wrap.className = "grid-cards";
       const items = state.inventory.length ? state.inventory : [{ id: "empty", name: "Túi đồ trống", desc: "Bắt đầu cốt truyện để nhận kỷ vật." }];
       items.forEach((it) => {
         const card = document.createElement("div"); card.className = "card";
@@ -2212,28 +1819,23 @@
     }
 
     function openLogModal() {
-      const wrap = document.createElement("div");
-      wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "8px";
-      if (!state.logs.length) {
-        wrap.innerHTML = `<div class="card">Chưa có nhật ký hội thoại.</div>`;
-      } else {
-        state.logs.forEach((l) => {
-          const card = document.createElement("div"); card.className = "card";
-          card.innerHTML = `<strong style="color:var(--gold-light);">${l.speaker}</strong><span>${l.text}</span>`;
-          wrap.appendChild(card);
-        });
-      }
+      const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+      if (!state.logs.length) wrap.innerHTML = `<div class="card">Chưa có nhật ký hội thoại.</div>`;
+      else state.logs.forEach((l) => {
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `<strong style="color:var(--gold-light);">${l.speaker}</strong><span>${l.text}</span>`;
+        wrap.appendChild(card);
+      });
       openModal("NHẬT KÝ HỘI THOẠI", wrap);
     }
 
     function openSaveModal() {
-      const wrap = document.createElement("div");
-      wrap.className = "grid-cards";
+      const wrap = document.createElement("div"); wrap.className = "grid-cards";
       for (let i = 0; i < 3; i++) {
         const sv = state.saves[i];
         const card = document.createElement("div"); card.className = "card";
         card.innerHTML = `<strong style="color:var(--gold-light);">Ô lưu #${i + 1}</strong><span style="color:var(--papyrus);">${sv ? `Chặng: ${sv.nodeId} • Thiện cảm ${sv.stats.affection}%` : "Trống"}</span>`;
-        const row = document.createElement("div"); row.style.display = "flex"; row.style.gap = "6px";
+        const row = document.createElement("div"); row.style.cssText = "display:flex;gap:6px;";
         const bSave = document.createElement("button"); bSave.type = "button"; bSave.className = "btn btn-sm btn-primary"; bSave.textContent = "Lưu";
         bSave.addEventListener("click", () => {
           state.saves[i] = { nodeId: state.nodeId, stats: Object.assign({}, state.stats), inventory: state.inventory.slice(), logs: state.logs.slice() };
@@ -2244,42 +1846,20 @@
         const bLoad = document.createElement("button"); bLoad.type = "button"; bLoad.className = "btn btn-sm"; bLoad.textContent = "Tải"; bLoad.disabled = !sv;
         bLoad.addEventListener("click", () => {
           if (!sv) return;
-          state.stats = Object.assign({}, sv.stats);
-          state.inventory = (sv.inventory || []).slice();
-          state.logs = (sv.logs || []).slice();
-          closeModal();
-          switchScreen("story");
-          showNode(sv.nodeId || "start");
+          state.stats = Object.assign({}, sv.stats); state.inventory = (sv.inventory || []).slice(); state.logs = (sv.logs || []).slice();
+          closeModal(); switchScreen("story"); showNode(sv.nodeId || "start");
         });
-        row.appendChild(bSave); row.appendChild(bLoad);
-        card.appendChild(row);
-        wrap.appendChild(card);
+        row.appendChild(bSave); row.appendChild(bLoad); card.appendChild(row); wrap.appendChild(card);
       }
       openModal("LƯU / TẢI TIẾN TRÌNH", wrap);
     }
 
     function openSettingsModal() {
-      const wrap = document.createElement("div");
-      wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px";
+      const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:12px;";
       wrap.innerHTML = `
-        <div class="card">
-          <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-            <span>Âm thanh nền &amp; hiệu ứng (Đàn Hạc &amp; Đàn Lỷ)</span>
-            <input type="checkbox" id="cfg-audio" ${state.settings.audioEnabled ? "checked" : ""} />
-          </label>
-        </div>
-        <div class="card">
-          <label style="display:flex;flex-direction:column;gap:6px;">
-            <span>Âm lượng nhạc nền: <strong id="cfg-bgm-val">${Math.round((state.settings.bgmVolume || 0.25) * 100)}%</strong></span>
-            <input type="range" id="cfg-bgm" min="0" max="100" value="${Math.round((state.settings.bgmVolume || 0.25) * 100)}" />
-          </label>
-        </div>
-        <div class="card">
-          <label style="display:flex;flex-direction:column;gap:6px;">
-            <span>Âm lượng hiệu ứng: <strong id="cfg-sfx-val">${Math.round((state.settings.sfxVolume || 0.4) * 100)}%</strong></span>
-            <input type="range" id="cfg-sfx" min="0" max="100" value="${Math.round((state.settings.sfxVolume || 0.4) * 100)}" />
-          </label>
-        </div>
+        <div class="card"><label style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span>Âm thanh nền &amp; hiệu ứng (Đàn Hạc &amp; Đàn Lỷ)</span><input type="checkbox" id="cfg-audio" ${state.settings.audioEnabled ? "checked" : ""} /></label></div>
+        <div class="card"><label style="display:flex;flex-direction:column;gap:6px;"><span>Âm lượng nhạc nền: <strong id="cfg-bgm-val">${Math.round((state.settings.bgmVolume || 0.25) * 100)}%</strong></span><input type="range" id="cfg-bgm" min="0" max="100" value="${Math.round((state.settings.bgmVolume || 0.25) * 100)}" /></label></div>
+        <div class="card"><label style="display:flex;flex-direction:column;gap:6px;"><span>Âm lượng hiệu ứng: <strong id="cfg-sfx-val">${Math.round((state.settings.sfxVolume || 0.4) * 100)}%</strong></span><input type="range" id="cfg-sfx" min="0" max="100" value="${Math.round((state.settings.sfxVolume || 0.4) * 100)}" /></label></div>
       `;
       const bSave = document.createElement("button"); bSave.type = "button"; bSave.className = "btn btn-primary"; bSave.textContent = "Lưu cài đặt";
       bSave.addEventListener("click", () => {
@@ -2362,37 +1942,25 @@
       const node = STORY[state.nodeId];
       if (node && Array.isArray(node.choices) && node.choices.length) {
         const idx = Number(e.key) - 1;
-        if (idx >= 0 && idx < node.choices.length) {
-          e.preventDefault();
-          handleChoice(node.choices[idx]);
-          return;
-        }
+        if (idx >= 0 && idx < node.choices.length) { e.preventDefault(); handleChoice(node.choices[idx]); return; }
       }
       if (e.key === " " || e.key === "Enter") {
-        if (node && node.next && !node.choices) {
-          e.preventDefault();
-          showNode(node.next);
-        }
+        if (node && node.next && !node.choices) { e.preventDefault(); showNode(node.next); }
       }
     });
 
-    // Unified pointer/touch scroll guard for HUD action strip (iPhone & Samsung Android)
     (function initHudActionTouchGuard() {
       const strip = document.querySelector(".hud-actions");
       if (!strip) return;
       let startX = 0, startScroll = 0, dragging = false;
       strip.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse") return;
-        startX = e.clientX;
-        startScroll = strip.scrollLeft;
-        dragging = true;
+        startX = e.clientX; startScroll = strip.scrollLeft; dragging = true;
       }, { passive: true });
       strip.addEventListener("pointermove", (e) => {
         if (!dragging || e.pointerType === "mouse") return;
         const dx = e.clientX - startX;
-        if (Math.abs(dx) > 4) {
-          strip.scrollLeft = startScroll - dx;
-        }
+        if (Math.abs(dx) > 4) strip.scrollLeft = startScroll - dx;
       }, { passive: true });
       const endDrag = () => { dragging = false; };
       strip.addEventListener("pointerup", endDrag, { passive: true });
