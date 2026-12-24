@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PHARAOH – THE CROWN OF ETERNITY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lapis: #0E2A47;
+      --lapis-deep: #08182A;
+      --gold: #D4AF37;
+      --gold-light: #F3D27A;
+      --gold-dark: #8C6E19;
+      --ivory: #FAF3E0;
+      --obsidian: #090C12;
+      --papyrus: #C8B18A;
+      --danger: #D9534F;
+      --success: #5CB85C;
+      --panel-bg: rgba(9, 12, 18, 0.88);
+      --glass-bg: rgba(14, 42, 71, 0.78);
+      --border-gold: 1px solid rgba(212, 175, 55, 0.48);
+      --shadow-royal: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100%; min-height: 100dvh; overflow: hidden;
+      background-color: var(--obsidian); color: var(--ivory);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 12px; line-height: 1.55;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .font-royal { font-family: "Be Vietnam Pro", "Cinzel", Georgia, "Times New Roman", serif; letter-spacing: 0.05em; }
+
+    #app {
+      position: relative; width: 100vw; height: 100dvh; overflow: hidden;
+      background: radial-gradient(circle at 50% 18%, #163a5f 0%, var(--lapis-deep) 48%, var(--obsidian) 100%);
+      transition: background 0.6s ease;
+    }
+    #app.bg-throne   { background: radial-gradient(circle at 50% 18%, rgba(212,175,55,0.22) 0%, #0E2A47 46%, #090C12 100%); }
+    #app.bg-corridor { background: linear-gradient(135deg, #122336 0%, #08182A 52%, #241910 100%); }
+    #app.bg-garden   { background: radial-gradient(circle at 75% 20%, rgba(243,210,122,0.18) 0%, #0d2f2b 48%, #090C12 100%); }
+    #app.bg-chamber  { background: radial-gradient(circle at 30% 28%, rgba(212,175,55,0.18) 0%, #261622 50%, #090C12 100%); }
+    #app.bg-desert   { background: linear-gradient(180deg, #4A3520 0%, #6b4523 42%, #090C12 100%); }
+
+    #dust-canvas, .egypt-border { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none !important; z-index: 0; }
+    .egypt-border {
+      inset: max(8px, env(safe-area-inset-top, 8px)) max(8px, env(safe-area-inset-right, 8px)) max(8px, env(safe-area-inset-bottom, 8px)) max(8px, env(safe-area-inset-left, 8px));
+      width: auto; height: auto; border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 16px;
+      box-shadow: inset 0 0 0 1px rgba(250, 243, 224, 0.04);
+    }
+
+    .screen { position: relative; z-index: 10; width: 100%; height: 100%; display: none; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .screen.active { display: flex; opacity: 1; pointer-events: auto; align-items: center; justify-content: center; }
+
+    .btn {
+      position: relative; z-index: 15; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(180deg, rgba(19, 49, 82, 0.94), rgba(9, 13, 20, 0.98)); color: var(--ivory);
+      font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; touch-action: manipulation;
+      box-shadow: inset 0 1px 0 rgba(255, 243, 196, 0.12), 0 4px 12px rgba(0, 0, 0, 0.32);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--gold-light); box-shadow: inset 0 1px 0 rgba(255, 243, 196, 0.22), 0 0 14px rgba(243, 210, 122, 0.28); transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 58%, var(--gold-dark) 100%); color: var(--obsidian); border-color: rgba(255, 244, 200, 0.95); font-weight: 700; }
+    .btn-sm { min-height: 34px; padding: 6px 11px; border-radius: 9px; font-size: 11px; }
+    .btn-active { border-color: var(--gold-light) !important; background: rgba(212, 175, 55, 0.26) !important; color: var(--gold-light) !important; }
+
+    #screen-menu { padding: 18px; }
+    .menu-container { position: relative; z-index: 12; width: 100%; max-width: 940px; height: 100%; max-height: 680px; margin: 0 auto; display: grid; grid-template-columns: 1fr 340px; gap: 26px; align-items: center; }
+    .menu-left { padding: 26px; border-radius: 18px; background: var(--glass-bg); backdrop-filter: blur(14px); border: var(--border-gold); box-shadow: var(--shadow-royal); display: flex; flex-direction: column; gap: 14px; }
+    .menu-badge { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(9, 12, 18, 0.7); border: 1px solid rgba(212, 175, 55, 0.42); color: var(--gold-light); font-size: 12px; }
+    .menu-title { font-size: clamp(32px, 4.4vw, 48px); font-weight: 900; line-height: 1.06; background: linear-gradient(180deg, #FFF3C4 0%, var(--gold) 65%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .menu-subtitle { font-size: 14px; color: var(--papyrus); letter-spacing: 0.14em; }
+    .menu-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+    .menu-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .menu-right { height: 100%; display: flex; align-items: center; justify-content: center; }
+    .pharaoh-arch { position: relative; width: 100%; height: 100%; max-height: 560px; border-radius: 200px 200px 20px 20px; border: var(--border-gold); background: radial-gradient(circle at 50% 35%, rgba(212,175,55,0.22) 0%, rgba(9,12,18,0.86) 72%); box-shadow: var(--shadow-royal); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .pharaoh-halo { position: absolute; width: 82%; height: 82%; border-radius: 50%; background: radial-gradient(circle, rgba(243,210,122,0.22) 0%, transparent 70%); pointer-events: none; }
+    .portrait-img, .portrait-svg { position: relative; z-index: 2; width: 100%; height: 100%; display: block; transition: filter 0.35s ease; }
+    .portrait-img { object-fit: cover; object-position: center top; aspect-ratio: 4 / 5; }
+    .portrait-svg { object-fit: contain; aspect-ratio: 4 / 5; }
+
+    .mood-cold { filter: contrast(1.04) saturate(0.92); }
+    .mood-angry { filter: contrast(1.1) saturate(1.1) sepia(0.08); }
+    .mood-suspicious { filter: brightness(0.95) contrast(1.08); }
+    .mood-smile { filter: brightness(1.06) saturate(1.08); }
+    .mood-jealous { filter: contrast(1.08) hue-rotate(-6deg) saturate(1.06); }
+    .mood-gentle { filter: brightness(1.05) sepia(0.1) saturate(1.05); }
+    .mood-tease { filter: brightness(1.04) contrast(1.05) saturate(1.1); }
+    .mood-childish { filter: brightness(1.08) saturate(1.12); }
+
+    #screen-story { flex-direction: column; justify-content: space-between; align-items: center; }
+    .hud-top { position: relative; z-index: 20; width: 100%; min-height: 46px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; background: rgba(9, 12, 18, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212, 175, 55, 0.28); }
+    .hud-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+    .hud-chapter { font-size: 16px; font-weight: 700; color: var(--gold-light); white-space: nowrap; }
+    .hud-loc { font-size: 10px; color: var(--papyrus); white-space: nowrap; }
+    .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .hud-actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .hud-actions::-webkit-scrollbar { display: none; }
+    .hud-more-wrap { position: relative; flex-shrink: 0; }
+    .hud-more-menu { position: fixed; top: 56px; right: 14px; z-index: 95; width: min(252px, calc(100vw - 28px)); padding: 10px; border-radius: 14px; background: rgba(9, 12, 18, 0.98); border: var(--border-gold); box-shadow: var(--shadow-royal); display: none; flex-direction: column; gap: 6px; }
+    .hud-more-menu.open { display: flex; }
+    .hud-more-title { font-size: 11px; font-weight: 700; color: var(--gold-light); padding: 2px 4px 6px; border-bottom: 1px solid rgba(212, 175, 55, 0.24); }
+    .hud-more-menu .btn { width: 100%; justify-content: flex-start; }
+
+    .hud-music-box { padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.32); background: rgba(14,42,71,0.58); display: flex; flex-direction: column; gap: 6px; }
+    .hud-music-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--gold-light); gap: 8px; }
+    .hud-music-box input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
+    .story-split { position: relative; z-index: 12; flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); align-items: stretch; gap: 20px; padding: 16px 20px 10px; min-height: 0; overflow-y: auto; }
+    .stage { position: relative; width: 100%; max-width: 340px; aspect-ratio: 4 / 5; max-height: calc(100dvh - 165px); align-self: center; border-radius: 18px; border: var(--border-gold); background: radial-gradient(circle at 50% 35%, rgba(212,175,55,0.16) 0%, rgba(9,12,18,0.85) 100%); box-shadow: var(--shadow-royal); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .story-right { min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; overflow-y: auto; }
+    .reaction-banner { display: none; padding: 8px 12px; border-radius: 10px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(243, 210, 122, 0.5); color: var(--gold-light); font-size: 12px; }
+    .reaction-banner.show { display: block; }
+
+    .dialog-panel { flex: 1 1 auto; min-height: 170px; display: flex; flex-direction: column; border-radius: 16px; background: var(--panel-bg); backdrop-filter: blur(14px); border: var(--border-gold); box-shadow: var(--shadow-royal); overflow: hidden; cursor: pointer; }
+    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 15px; background: linear-gradient(90deg, rgba(14,42,71,0.9), rgba(9,12,18,0.55)); border-bottom: 1px solid rgba(212,175,55,0.28); }
+    .speaker-name { font-size: 15px; font-weight: 700; color: var(--gold-light); }
+    .mood-pill { padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.38); color: var(--papyrus); font-size: 12px; }
+    .dialog-body { flex: 1; padding: 16px 18px; font-size: 14px; line-height: 1.75; color: var(--ivory); overflow-y: auto; }
+    .dialog-footer { display: flex; align-items: center; justify-content: space-between; padding: 7px 15px 10px; color: var(--papyrus); font-size: 10px; }
+
+    .choices-wrap { display: none; flex-direction: column; gap: 8px; }
+    .choice-btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; padding: 10px 12px; font-size: 13px; line-height: 1.48; }
+    .choice-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: rgba(212,175,55,0.18); border: 1px solid rgba(212,175,55,0.45); color: var(--gold-light); font-weight: 700; font-size: 12px; }
+
+    .controls-bar { position: relative; z-index: 20; width: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 20px 12px; }
+    .controls-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .ending-card { position: relative; z-index: 12; width: 100%; max-width: 640px; padding: 26px; border-radius: 18px; background: var(--glass-bg); border: var(--border-gold); box-shadow: var(--shadow-royal); text-align: center; display: flex; flex-direction: column; gap: 14px; }
+    .ending-title { font-size: 26px; color: var(--gold-light); }
+    .ending-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .stat-box { padding: 10px; border-radius: 10px; background: rgba(9,12,18,0.68); border: 1px solid rgba(212,175,55,0.28); font-size: 12px; }
+    .stat-box strong { display: block; margin-top: 4px; font-size: 15px; color: var(--gold-light); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; pointer-events: auto; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { position: relative; z-index: 101; width: 100%; max-width: 860px; max-height: 88dvh; display: flex; flex-direction: column; border-radius: 16px; background: linear-gradient(180deg, rgba(14, 42, 71, 0.96), rgba(9, 12, 18, 0.98)); border: var(--border-gold); box-shadow: var(--shadow-royal); overflow: hidden; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(212,175,55,0.28); }
+    .modal-title { font-size: 16px; color: var(--gold-light); }
+    .modal-close { width: 32px; height: 32px; border-radius: 8px; border: var(--border-gold); background: rgba(9,12,18,0.72); color: var(--ivory); cursor: pointer; font-size: 13px; }
+    .modal-body { padding: 14px 16px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .modal-footer-bar { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px; border-top: 1px solid rgba(212,175,55,0.24); background: rgba(9,12,18,0.92); }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .card { padding: 11px; border-radius: 10px; background: rgba(9,12,18,0.68); border: 1px solid rgba(212,175,55,0.28); display: flex; flex-direction: column; gap: 6px; }
+    .card-thumb { width: 100%; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: rgba(9,12,18,0.85); border: 1px solid rgba(212,175,55,0.25); display: flex; align-items: center; justify-content: center; }
+    .card-thumb img, .card-thumb svg { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .stat-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: rgba(9, 12, 18, 0.72); border: 1px solid rgba(212, 175, 55, 0.28); color: var(--ivory); font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .stat-pill strong { color: var(--gold-light); }
+
+    .cooldown-note { font-size: 11px; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+    .interact-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .mini-tag { font-size: 10px; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.32); background: rgba(14,42,71,0.55); color: var(--papyrus); }
+    .mini-tag.pos { border-color: rgba(120,224,168,0.55); color: #D7FFE8; background: rgba(16,56,44,0.55); }
+    .mini-tag.neg { border-color: rgba(255,130,124,0.55); color: #FFE0DE; background: rgba(78,22,26,0.55); }
+
+    .act-summary { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .act-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:700; }
+    .act-badge.ok { background:rgba(92,184,92,0.2); border:1px solid rgba(92,184,92,0.7); color:#c8f7c8; }
+    .act-badge.bad { background:rgba(217,83,79,0.22); border:1px solid rgba(217,83,79,0.75); color:#ffd2d0; }
+    .act-result-box { padding:12px; border-radius:10px; border:1px solid rgba(212,175,55,0.4); background:rgba(9,12,18,0.78); display:flex; flex-direction:column; gap:6px; }
+    .act-result-box.ok { border-color:rgba(92,184,92,0.75); }
+    .act-result-box.bad { border-color:rgba(217,83,79,0.75); }
+
+    .court-shell { display:flex; flex-direction:column; gap:12px; }
+    .court-char-bar { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+    .court-char-btn { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; border:1px solid rgba(212,175,55,0.34); background:rgba(9,12,18,0.72); color:var(--ivory); cursor:pointer; text-align:left; transition:border-color 0.18s ease, background 0.18s ease, transform 0.14s ease; }
+    .court-char-btn:hover { border-color:var(--gold-light); transform:translateY(-1px); }
+    .court-char-btn.active { border-color:var(--gold-light); background:rgba(212,175,55,0.22); box-shadow:0 0 14px rgba(243,210,122,0.2); }
+    .court-char-avatar { width:40px; height:48px; border-radius:8px; overflow:hidden; flex-shrink:0; border:1px solid rgba(212,175,55,0.45); background:rgba(9,12,18,0.9); }
+    .court-char-avatar img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
+    .court-char-meta { display:flex; flex-direction:column; min-width:0; }
+    .court-char-name { font-size:12px; font-weight:700; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .court-char-sub { font-size:10px; color:var(--papyrus); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .court-stage-banner { display:grid; grid-template-columns:92px minmax(0, 1fr); gap:12px; align-items:center; padding:12px; border-radius:12px; border:1px solid rgba(212,175,55,0.4); background:linear-gradient(120deg, rgba(14,42,71,0.72), rgba(9,12,18,0.86)); }
+    .court-stage-portrait { width:92px; aspect-ratio:4/5; border-radius:10px; overflow:hidden; border:1px solid rgba(212,175,55,0.5); background:#090C12; }
+    .court-stage-portrait img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
+    .court-quote { font-size:12px; font-style:italic; color:var(--ivory); padding:8px 10px; border-left:2px solid var(--gold); background:rgba(9,12,18,0.55); border-radius:0 8px 8px 0; margin-top:6px; }
+
+    .court-act-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    .court-act-card { padding:12px; border-radius:12px; border:1px solid rgba(212,175,55,0.35); background:rgba(9,12,18,0.78); display:flex; flex-direction:column; gap:7px; }
+    .court-act-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .court-status { font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; border:1px solid rgba(212,175,55,0.35); }
+    .court-status.todo { color:var(--papyrus); background:rgba(14,42,71,0.5); }
+    .court-status.done { color:#c8f7c8; border-color:rgba(92,184,92,0.75); background:rgba(92,184,92,0.18); }
+    .court-status.replay { color:var(--gold-light); border-color:rgba(243,210,122,0.7); background:rgba(212,175,55,0.18); }
+
+    .court-panel { padding:13px; border-radius:12px; border:1px solid rgba(212,175,55,0.45); background:rgba(9,12,18,0.85); display:flex; flex-direction:column; gap:10px; }
+    .court-tier-badge { font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; display:inline-block; }
+    .tier-common { background:rgba(156,196,228,0.18); color:#cfe6fa; border:1px solid rgba(156,196,228,0.45); }
+    .tier-rare { background:rgba(212,175,55,0.2); color:var(--gold-light); border:1px solid rgba(212,175,55,0.55); }
+    .tier-special { background:rgba(186,104,200,0.22); color:#f3c8ff; border:1px solid rgba(218,140,235,0.65); }
+
+    .court-cipher-box { padding:12px; border-radius:10px; border:1px dashed rgba(243,210,122,0.65); background:rgba(14,42,71,0.45); text-align:center; font-size:20px; letter-spacing:0.22em; color:var(--gold-light); }
+    .court-order-list { display:flex; flex-direction:column; gap:6px; }
+    .court-order-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:9px; border:1px solid rgba(212,175,55,0.3); background:rgba(14,42,71,0.42); }
+    .court-result-banner { padding:11px 13px; border-radius:10px; border:1px solid rgba(92,184,92,0.75); background:rgba(16,56,44,0.38); display:flex; flex-direction:column; gap:5px; animation: courtFadeIn 0.25s ease; }
+    .court-result-banner.warn { border-color:rgba(217,83,79,0.75); background:rgba(78,22,26,0.42); }
+    @keyframes courtFadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+    @media (max-width: 720px) {
+      .court-char-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .court-act-grid { grid-template-columns:1fr; }
+      .court-stage-banner { grid-template-columns:72px minmax(0, 1fr); }
+      .court-stage-portrait { width:72px; }
+    }
+
+    #stat-popups { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 90; width: min(560px, calc(100vw - 24px)); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; pointer-events: none !important; }
+    .stat-popup { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; animation: statPopupFloat 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stat-popup.pos { background: rgba(16, 56, 44, 0.92); border: 1px solid rgba(120, 224, 168, 0.72); color: #D7FFE8; }
+    .stat-popup.neg { background: rgba(78, 22, 26, 0.92); border: 1px solid rgba(255, 130, 124, 0.72); color: #FFE0DE; }
+    @keyframes statPopupFloat {
+      0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+      14% { opacity: 1; transform: translateY(0) scale(1); }
+      78% { opacity: 1; transform: translateY(-6px) scale(1); }
+      100% { opacity: 0; transform: translateY(-16px) scale(0.96); }
+    }
+
+    @media (max-width: 820px) {
+      #screen-story.active { height: 100%; min-height: 0; overflow: hidden; }
+      .menu-container { grid-template-columns: 1fr; max-height: none; overflow-y: auto; -webkit-overflow-scrolling: touch; gap: 14px; }
+      .menu-right { display: none; }
+      .hud-stats { display: none; }
+      .hud-top { flex-shrink: 0; padding: 6px 10px; gap: 6px; }
+      .hud-chapter { font-size: 13px; }
+      .hud-actions { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; pointer-events: auto; z-index: 25; }
+      .hud-actions .btn-sm { min-height: 36px; padding: 6px 8px; font-size: 11px; flex: 1 1 auto; }
+      #btn-hud-bgm { flex: 0 0 auto; width: auto; padding: 6px 10px; }
+      .hud-more-wrap { flex: 0 0 auto; }
+      .story-split { flex: 1 1 auto; grid-template-columns: 1fr; gap: 8px; padding: 8px 12px 6px; align-content: start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .stage { width: 100%; max-width: 210px; max-height: 28dvh; aspect-ratio: 4 / 5; flex-shrink: 0; justify-self: center; margin: 0 auto; }
+      .stage .portrait-img { object-fit: contain; object-position: center top; }
+      .story-right { overflow-y: visible; gap: 8px; }
+      .dialog-panel { flex: 0 0 auto; min-height: auto; max-height: none; }
+      .dialog-body { padding: 11px 13px; font-size: 13px; line-height: 1.62; overflow-y: visible; }
+      .controls-bar { flex-shrink: 0; justify-content: center; flex-direction: column; align-items: center; gap: 5px; padding: 5px 10px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: auto; z-index: 25; }
+      .controls-group { justify-content: center; width: 100%; gap: 5px; }
+      .controls-group .btn-sm { min-height: 38px; padding: 6px 10px; flex: 1 1 auto; }
+      #hud-music { display: inline-flex; font-size: 11px; padding: 3px 10px; color: var(--gold-light); }
+      .ending-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-backdrop { padding: 8px; }
+      .modal-card { max-height: 92dvh; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="bg-throne">
+    <canvas id="dust-canvas"></canvas>
+    <div class="egypt-border"></div>
+    <div id="stat-popups"></div>
+    <input type="file" id="char-file-input" accept="image/*" style="display:none;" />
+
+    <!-- MAIN MENU -->
+    <section id="screen-menu" class="screen active">
+      <div class="menu-container">
+        <div class="menu-left">
+          <div class="menu-badge">𓋹 Tiểu thuyết tương tác Ai Cập cổ đại</div>
+          <h1 class="menu-title font-royal">PHARAOH</h1>
+          <div class="menu-subtitle font-royal">THE CROWN OF ETERNITY</div>
+
+          <div class="menu-actions">
+            <div class="menu-row-2">
+              <button type="button" id="btn-new-game" class="btn btn-primary">BẮT ĐẦU MỚI</button>
+              <button type="button" id="btn-continue" class="btn">TIẾP TỤC</button>
+            </div>
+            <div class="menu-row-2">
+              <button type="button" id="btn-menu-profile" class="btn">NHÂN VẬT</button>
+              <button type="button" id="btn-menu-interact" class="btn">TƯƠNG TÁC</button>
+            </div>
+            <div class="menu-row-2">
+              <button type="button" id="btn-menu-activities" class="btn">HOẠT ĐỘNG</button>
+              <button type="button" id="btn-menu-img-mgr" class="btn">QUẢN LÝ ẢNH</button>
+            </div>
+            <div style="display:flex;justify-content:center;">
+              <button type="button" id="btn-menu-settings" class="btn" style="min-width:210px;">CÀI ĐẶT</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-right">
+          <div class="pharaoh-arch" id="menu-pharaoh-slot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY SCREEN -->
+    <section id="screen-story" class="screen">
+      <header class="hud-top">
+        <div class="hud-brand">
+          <span class="hud-chapter font-royal">CHƯƠNG 1: KẺ XÂM NHẬP</span>
+          <span class="hud-loc" id="hud-location">Đại Điện Hoàng Gia</span>
+        </div>
+        <div class="hud-stats">
+          <span class="stat-pill">Thiện cảm <strong id="hud-aff">30</strong></span>
+          <span class="stat-pill">Tin tưởng <strong id="hud-tru">25</strong></span>
+          <span class="stat-pill">Danh vọng <strong id="hud-pre">20</strong></span>
+          <span class="stat-pill">Nghi kỵ <strong id="hud-sus">40</strong></span>
+        </div>
+        <div class="hud-actions">
+          <button type="button" class="btn btn-sm" id="btn-hud-profile">👤 Nhân vật</button>
+          <button type="button" class="btn btn-sm" id="btn-hud-interact">💬 Tương tác</button>
+          <button type="button" class="btn btn-sm" id="btn-hud-activities">🏛 Hoạt động</button>
+          <button type="button" class="btn btn-sm" id="btn-hud-bag">🎒 Túi đồ</button>
+          <button type="button" class="btn btn-sm" id="btn-hud-bgm">♪ Bật</button>
+          <div class="hud-more-wrap">
+            <button type="button" class="btn btn-sm" id="btn-hud-more" aria-expanded="false" aria-label="Thêm tùy chọn">⋯</button>
+            <div class="hud-more-menu" id="hud-more-menu" role="dialog">
+              <div class="hud-more-title font-royal">TÙY CHỌN MỞ RỘNG</div>
+              <div class="hud-music-box" onclick="event.stopPropagation()">
+                <div class="hud-music-row">
+                  <span>♪ Nhạc Cung Hoàng Gia</span>
+                  <strong id="hud-bgm-vol-label">25%</strong>
+                </div>
+                <input type="range" id="hud-bgm-volume" min="0" max="100" value="25" aria-label="Âm lượng Nhạc Cung Hoàng Gia" />
+              </div>
+              <button type="button" class="btn btn-sm" id="btn-hud-img">🖼 Quản lý ảnh</button>
+              <button type="button" class="btn btn-sm" id="btn-hud-save">💾 Lưu / Tải</button>
+              <button type="button" class="btn btn-sm" id="btn-hud-settings">⚙ Cài đặt</button>
+              <button type="button" class="btn btn-sm" id="btn-hud-menu">⌂ Về Menu</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="story-split">
+        <div class="stage" id="story-stage"></div>
+        <div class="story-right">
+          <div class="reaction-banner" id="reaction-banner"></div>
+          <article class="dialog-panel" id="dialog-box">
+            <div class="dialog-header">
+              <span class="speaker-name" id="speaker-name">Pharaoh Amun-Ra</span>
+              <span class="mood-pill" id="mood-pill">Lạnh lùng</span>
+            </div>
+            <div class="dialog-body" id="dialog-text"></div>
+            <div class="dialog-footer">
+              <span id="continue-hint">Nhấn để tiếp tục ▸</span>
+              <span class="key-hint">Space / Enter • Phím 1–4</span>
+            </div>
+          </article>
+          <div class="choices-wrap" id="choices-wrap"></div>
+        </div>
+      </main>
+
+      <footer class="controls-bar">
+        <div class="controls-group">
+          <button type="button" class="btn btn-sm btn-primary" id="btn-next">TIẾP</button>
+          <button type="button" class="btn btn-sm" id="btn-auto">TỰ ĐỘNG</button>
+          <button type="button" class="btn btn-sm" id="btn-skip">BỎ QUA</button>
+          <button type="button" class="btn btn-sm" id="btn-log">NHẬT KÝ</button>
+        </div>
+        <div class="controls-group">
+          <span class="stat-pill" id="hud-music">♪ Nhạc Cung Hoàng Gia</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ENDING SCREEN -->
+    <section id="screen-ending" class="screen">
+      <div class="ending-card">
+        <div class="menu-badge" style="align-self:center;" id="ending-badge">KẾT THÚC CHƯƠNG 1</div>
+        <h2 class="ending-title font-royal" id="ending-title">TRUE PATH</h2>
+        <p id="ending-desc" style="font-size:12px; line-height:1.7;"></p>
+        <div class="ending-stats" id="ending-stats"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+          <button type="button" class="btn" id="btn-ending-load">TẢI LẠI BẢN LƯU</button>
+          <button type="button" class="btn btn-primary" id="btn-ending-replay">CHƠI LẠI</button>
+          <button type="button" class="btn" id="btn-ending-menu">VỀ MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title font-royal" id="modal-title">TIÊU ĐỀ</h3>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Đóng">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script id="game-script">
+    const KEYS = {
+      settings: "pharaoh_ce_settings_v1",
+      saves: "pharaoh_ce_saves_v1",
+      autosave: "pharaoh_ce_autosave_v1",
+      activityHistory: "pharaoh_ce_activity_history_v1",
+      charImages: "pharaoh_ce_char_images_v1",
+      cloudSync: "pharaoh_ce_cloud_sync_v1",
+      activityCooldowns: "pharaoh_ce_activity_cooldowns_v1",
+      courtSideStory: "pharaoh_ce_court_sidestory_v1",
+      interactCooldowns: "pharaoh_ce_interact_cooldowns_v1"
+    };
+
+    const ACTIVITY_COOLDOWN_MS = 30 * 1000;
+
+    const IMAGE_CONFIG = {
+      basePath: "./picture/",
+      manifestPath: "./assets/image-manifest.json",
+      characters: { pharaoh: "fharaoh", nefira: "nefira", layla: "layla", kael: "Kael" },
+      extensions: [".jpg", ".jpeg", ".png"]
+    };
+
+    const DEFAULT_PICTURE_MAP = {
+      pharaoh: {
+        default: "./picture/fharaoh/fharaoh_binh thuong_01.jpg",
+        cold: "./picture/fharaoh/fharaoh_lanh lung_ 01.jpg",
+        angry: "./picture/fharaoh/fharaoh_tuc gian_ 01.jpg",
+        smile: "./picture/fharaoh/fharaoh_mim cuoi_01.jpg",
+        jealous: "./picture/fharaoh/fharaoh_ghen tuong_01.jpg",
+        gentle: "./picture/fharaoh/fharaoh_diu dang_01.jpg",
+        tease: "./picture/fharaoh/fharaoh_treu choc_01.jpg",
+        childish: "./picture/fharaoh/fharaoh_tre con_01.jpg"
+      },
+      nefira: {
+        default: "./picture/nefira/nefira_binh thuong_01.jpg",
+        angry: "./picture/nefira/nefira_tuc gian_01.jpg",
+        arrogant: "./picture/nefira/nefira_kieu ngao_01.jpg",
+        suspicious: "./picture/nefira/nefira_nghi ngo_01.jpg",
+        friendly: "./picture/nefira/nefira_than thien_01.jpg"
+      },
+      kael: {
+        default: "./picture/Kael/Kael_binh thuong_01.jpg",
+        smile: "./picture/Kael/Kael_mim cuoi_01.jpg",
+        serious: "./picture/Kael/Kael_nghiem tuc_01.jpg",
+        mysterious: "./picture/Kael/Kael_bi an_01.jpg"
+      },
+      layla: {
+        default: "./picture/layla/layla_binh thuong_01.jpg",
+        worried: "./picture/layla/layla_lo lang_01.jpg",
+        scared: "./picture/layla/layla_so hai_01.jpg",
+        happy: "./picture/layla/layla_vui ve_01.jpg"
+      }
+    };
+
+    const EMBEDDED_ASSETS = DEFAULT_PICTURE_MAP;
+    let IMAGE_MANIFEST = Object.assign({}, DEFAULT_PICTURE_MAP);
+    let activityCooldownTimer = null;
+
+    const memoryStorage = {};
+    function safeGet(key, fallback) {
+      try { const v = window.localStorage.getItem(key); return v !== null ? v : fallback; }
+      catch (e) { return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : fallback; }
+    }
+    function safeSet(key, val) {
+      try { window.localStorage.setItem(key, val); }
+      catch (e) { memoryStorage[key] = val; }
+    }
+    const $ = (id) => document.getElementById(id);
+
+    function encodeAssetPath(path) {
+      if (!path || /^data:image\//i.test(path) || /^https?:\/\//i.test(path)) return path;
+      return path.split("/").map((seg, idx) => (idx === 0 && (seg === "." || seg === "..") ? seg : encodeURIComponent(seg))).join("/");
+    }
+
+    async function loadImageManifest() {
+      try {
+        const res = await fetch(IMAGE_CONFIG.manifestPath, { cache: "no-store" });
+        if (!res.ok) throw new Error("No manifest");
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          const merged = {};
+          Object.keys(DEFAULT_PICTURE_MAP).forEach((cid) => {
+            merged[cid] = Object.assign({}, DEFAULT_PICTURE_MAP[cid], data[cid] || {});
+          });
+          IMAGE_MANIFEST = merged;
+        }
+      } catch (e) {
+        IMAGE_MANIFEST = Object.assign({}, DEFAULT_PICTURE_MAP);
+      }
+      return IMAGE_MANIFEST;
+    }
+
+    const AudioEngine = {
+      ctx: null, bgmBus: null, sfxBus: null, limiter: null, dryGain: null, wetGain: null, convolver: null,
+      timer: null, activeVoices: 0, maxVoices: 6, currentTheme: null, themeToken: 0,
+      enabled: true, bgmVolume: 0.25, sfxVolume: 0.4,
+      labels: {
+        menu: "Nhạc Cung Hoàng Gia", throne: "Nhạc Cung Hoàng Gia", harem: "Nhạc Cung Hoàng Gia",
+        romance: "Nhạc Cung Hoàng Gia", intrigue: "Nhạc Cung Hoàng Gia", danger: "Nhạc Cung Hoàng Gia", gameover: "Nhạc Cung Hoàng Gia"
+      },
+      themes: {
+        menu: { tempo: 1280, harpRate: 0.78, lyreRate: 0.55, notes: [293.66, 329.63, 369.99, 440.00, 587.33] },
+        throne: { tempo: 1340, harpRate: 0.74, lyreRate: 0.52, notes: [261.63, 293.66, 329.63, 392.00, 523.25] },
+        harem: { tempo: 1220, harpRate: 0.80, lyreRate: 0.58, notes: [329.63, 369.99, 440.00, 493.88, 587.33] },
+        romance: { tempo: 1360, harpRate: 0.82, lyreRate: 0.60, notes: [293.66, 369.99, 440.00, 554.37, 587.33] },
+        intrigue: { tempo: 1300, harpRate: 0.68, lyreRate: 0.48, notes: [220.00, 277.18, 329.63, 440.00] },
+        danger: { tempo: 1160, harpRate: 0.72, lyreRate: 0.54, notes: [220.00, 261.63, 329.63, 440.00] },
+        gameover: { tempo: 1520, harpRate: 0.60, lyreRate: 0.35, notes: [196.00, 220.00, 196.00, 146.83] }
+      },
+      createSoftImpulse(ctx, seconds, decay) {
+        const sr = ctx.sampleRate || 44100;
+        const length = Math.max(1, Math.floor(sr * seconds));
+        const impulse = ctx.createBuffer(2, length, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < length; i++) {
+            const env = Math.pow(1 - i / length, decay);
+            lp = lp * 0.88 + (Math.random() * 2 - 1) * 0.03;
+            data[i] = lp * env;
+          }
+        }
+        return impulse;
+      },
+      init() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!this.ctx) {
+            this.ctx = new Ctx();
+            const masterGain = this.ctx.createGain(); masterGain.gain.setValueAtTime(0.75, this.ctx.currentTime);
+            this.limiter = this.ctx.createDynamicsCompressor();
+            this.dryGain = this.ctx.createGain(); this.dryGain.gain.setValueAtTime(0.82, this.ctx.currentTime);
+            this.wetGain = this.ctx.createGain(); this.wetGain.gain.setValueAtTime(0.22, this.ctx.currentTime);
+            this.convolver = this.ctx.createConvolver();
+            this.convolver.buffer = this.createSoftImpulse(this.ctx, 1.6, 3.2);
+            this.bgmBus = this.ctx.createGain(); this.sfxBus = this.ctx.createGain();
+            this.bgmBus.gain.setValueAtTime(this.enabled ? this.bgmVolume * 0.32 : 0, this.ctx.currentTime);
+            this.sfxBus.gain.setValueAtTime(this.enabled ? this.sfxVolume * 0.30 : 0, this.ctx.currentTime);
+            this.bgmBus.connect(this.dryGain); this.bgmBus.connect(this.convolver); this.sfxBus.connect(this.dryGain);
+            this.convolver.connect(this.wetGain); this.dryGain.connect(this.limiter); this.wetGain.connect(this.limiter);
+            this.limiter.connect(masterGain); masterGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        } catch (e) {}
+      },
+      setConfig(enabled, bgmVol, sfxVol) {
+        this.enabled = Boolean(enabled);
+        if (typeof bgmVol === "number") this.bgmVolume = Math.max(0, Math.min(1, bgmVol));
+        if (typeof sfxVol === "number") this.sfxVolume = Math.max(0, Math.min(1, sfxVol));
+        try {
+          if (this.bgmBus && this.ctx) this.bgmBus.gain.setTargetAtTime(this.enabled ? this.bgmVolume * 0.32 : 0, this.ctx.currentTime, 0.12);
+          if (this.sfxBus && this.ctx) this.sfxBus.gain.setTargetAtTime(this.enabled ? this.sfxVolume * 0.30 : 0, this.ctx.currentTime, 0.08);
+        } catch (e) {}
+        if (!this.enabled) this.stopBGM();
+        this.updateHUD();
+      },
+      updateHUD() {
+        const p = $("hud-music"), b = $("btn-hud-bgm");
+        if (p) p.textContent = "♪ " + (this.labels[this.currentTheme] || "Nhạc Cung Hoàng Gia");
+        if (b) b.textContent = this.enabled ? "♪ Bật" : "♪ Tắt";
+        const slider = $("hud-bgm-volume"), lbl = $("hud-bgm-vol-label");
+        const pct = Math.round((this.bgmVolume || 0) * 100);
+        if (slider) slider.value = String(pct);
+        if (lbl) lbl.textContent = pct + "%";
+      },
+      stopBGM() { this.themeToken++; if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+      playCleanTone(freq, startTime, duration, peakGain, bus, cutoffMult) {
+        if (!this.ctx || !bus || this.ctx.state !== "running" || this.activeVoices >= this.maxVoices) return;
+        const now = Math.max(this.ctx.currentTime + 0.025, startTime);
+        const osc = this.ctx.createOscillator(), filter = this.ctx.createBiquadFilter(), gain = this.ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, now);
+        filter.type = "lowpass"; filter.frequency.setValueAtTime(Math.min(1850, freq * (cutoffMult || 1.8)), now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(Math.min(0.06, peakGain), now + 0.075);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(filter); filter.connect(gain); gain.connect(bus);
+        this.activeVoices++;
+        osc.onended = () => { this.activeVoices = Math.max(0, this.activeVoices - 1); };
+        osc.start(now); osc.stop(now + duration + 0.1);
+      },
+      playTheme(name) {
+        const t = this.themes[name] ? name : "menu";
+        if (this.currentTheme === t && this.timer) return;
+        this.currentTheme = t; this.updateHUD(); this.stopBGM();
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx || !this.bgmBus) return;
+        const token = this.themeToken, cfg = this.themes[t];
+        let step = 0;
+        const tick = () => {
+          if (!this.enabled || this.themeToken !== token || !this.ctx || this.ctx.state !== "running") return;
+          const idx = step % cfg.notes.length;
+          if (Math.random() < cfg.harpRate) this.playCleanTone(cfg.notes[idx], this.ctx.currentTime + 0.03, 2.1, 0.05, this.bgmBus, 1.85);
+          if (step % 2 === 1 && Math.random() < cfg.lyreRate) this.playCleanTone(cfg.notes[(idx + 1) % cfg.notes.length] * 0.5, this.ctx.currentTime + 0.14, 2.4, 0.04, this.bgmBus, 1.6);
+          step++;
+        };
+        tick();
+        this.timer = setInterval(tick, cfg.tempo);
+      },
+      playClick() { if (this.enabled && this.ctx && this.sfxBus) this.playCleanTone(587.33, this.ctx.currentTime + 0.02, 0.25, 0.03, this.sfxBus, 1.6); },
+      playChime(pos) {
+        if (!this.enabled || !this.ctx || !this.sfxBus) return;
+        (pos ? [440, 587.33, 659.25] : [329.63, 293.66]).forEach((f, i) => this.playCleanTone(f, this.ctx.currentTime + 0.03 + i * 0.18, 0.65, 0.03, this.sfxBus, 1.7));
+      }
+    };
+
+    function initDustCanvas() {
+      const canvas = $("dust-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const dots = [];
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      resize(); window.addEventListener("resize", resize);
+      for (let i = 0; i < 36; i++) dots.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2, vx: (Math.random() - 0.5) * 0.25, vy: -0.14 - Math.random() * 0.3, a: 0.2 + Math.random() * 0.45 });
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        dots.forEach((p) => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -6) p.y = h + 6;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(243,210,122," + p.a.toFixed(2) + ")";
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    const MOOD_CLASS = {
+      "Lạnh lùng": "mood-cold", "Tức giận": "mood-angry", "Nghi ngờ": "mood-suspicious", "Mỉm cười": "mood-smile",
+      "Ghen tuông": "mood-jealous", "Dịu dàng": "mood-gentle", "Trêu chọc": "mood-tease", "Trẻ con": "mood-childish",
+      "Bình thường": "mood-cold", "Kiêu ngạo": "mood-tease", "Thân thiện": "mood-smile", "Vui vẻ": "mood-smile",
+      "Lo lắng": "mood-suspicious", "Sợ hãi": "mood-angry", "Nghiêm túc": "mood-cold", "Bí ẩn": "mood-jealous"
+    };
+    const MOOD_TO_EXPR = {
+      "Lạnh lùng": "cold", "Tức giận": "angry", "Nghi ngờ": "suspicious", "Mỉm cười": "smile",
+      "Ghen tuông": "jealous", "Dịu dàng": "gentle", "Trêu chọc": "tease", "Trẻ con": "childish",
+      "Bình thường": "default", "Kiêu ngạo": "arrogant", "Thân thiện": "friendly", "Vui vẻ": "happy",
+      "Lo lắng": "worried", "Sợ hãi": "scared", "Nghiêm túc": "serious", "Bí ẩn": "mysterious"
+    };
+    const ALLOWED_MOODS = {
+      pharaoh: ["Bình thường", "Lạnh lùng", "Tức giận", "Mỉm cười", "Ghen tuông", "Dịu dàng", "Trêu chọc", "Trẻ con"],
+      nefira: ["Bình thường", "Kiêu ngạo", "Tức giận", "Nghi ngờ", "Thân thiện"],
+      kael: ["Bình thường", "Mỉm cười", "Nghiêm túc", "Bí ẩn"],
+      layla: ["Bình thường", "Vui vẻ", "Lo lắng", "Sợ hãi"]
+    };
+    const CHARACTERS = {
+      pharaoh: { name: "Pharaoh Amun-Ra", age: "24 tuổi", role: "Vua Ai Cập", personality: "Lạnh lùng, quyền uy, thâm trầm trong từng ánh nhìn và dễ ghen ngầm trước kẻ dám chạm vào vương quyền.", color: "#D4AF37", expressions: ["default", "cold", "angry", "smile", "jealous", "gentle", "tease", "childish"], exprLabels: { default: "Bình thường", cold: "Lạnh lùng", angry: "Tức giận", smile: "Mỉm cười", jealous: "Ghen tuông", gentle: "Dịu dàng", tease: "Trêu chọc", childish: "Trẻ con" } },
+      nefira: { name: "Công chúa Nefira", age: "21 tuổi", role: "Hoàng muội", personality: "Kiêu ngạo, sắc sảo, am tường nghi lễ cổ và luôn đề phòng mọi kẻ ngoại lai bước vào hậu cung.", color: "#F3D27A", expressions: ["default", "arrogant", "angry", "suspicious", "friendly"], exprLabels: { default: "Bình thường", arrogant: "Kiêu ngạo", angry: "Tức giận", suspicious: "Nghi ngờ", friendly: "Thân thiện" } },
+      kael: { name: "Tể tướng Kael", age: "32 tuổi", role: "Quyền thần", personality: "Bí ẩn, mưu lược, cân đo mọi lời hứa bằng cán cân quyền lực khiến khó ai đoán được thật giả.", color: "#9CC4E4", expressions: ["default", "smile", "serious", "mysterious"], exprLabels: { default: "Bình thường", smile: "Mỉm cười", serious: "Nghiêm túc", mysterious: "Bí ẩn" } },
+      layla: { name: "Thị nữ Layla", age: "19 tuổi", role: "Thị nữ thân cận", personality: "Chân thành, tận tụy, am hiểu ngõ ngách cung đình nhưng thường lo âu trước những cơn bão ngầm.", color: "#98D8AA", expressions: ["default", "happy", "worried", "scared"], exprLabels: { default: "Bình thường", happy: "Vui vẻ", worried: "Lo lắng", scared: "Sợ hãi" } }
+    };
+    const LOCATIONS = { throne: "Đại Điện Hoàng Gia", corridor: "Hành Lang Hoàng Cung", garden: "Vườn Ngự Uyển", chamber: "Phòng Ngủ Hoàng Gia", desert: "Sa Mạc Hoàng Hôn" };
+
+    const PALACE_ACTIVITIES = [
+      {
+        id: "garden_walk",
+        title: "Dạo Vườn Ngự Uyển",
+        desc: "Quan sát hoa sen & giữ kín nhịp thở trước các mật báo trong cung.",
+        variants: [
+          {
+            question: "Khi đang tỉa sen bên hồ, một quan viên vô tình làm rơi thẻ bài lục giác có khắc dấu của đền Karnak. Bạn xử lý thế nào?",
+            options: [
+              { label: "Nhặt lên, lau sạch bụi cát và âm thầm gửi lại cho thị nữ thân cận kiểm tra.", correct: true, effects: { affection: 6, suspicion: -7, trust: 4 }, reply: "Bạn giữ được manh mối quan trọng mà không gây náo loạn khu vườn." },
+              { label: "Cầm thẻ bài chạy thẳng tới cổng Đại Điện để hô lớn tìm chủ nhân.", correct: false, effects: { affection: -4, suspicion: 8, prestige: -3 }, reply: "Sự ồn ào khiến cận vệ bao vây và đặt bạn vào diện tình nghi!" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "archive_study",
+        title: "Đọc Cuộn Giấy Cổ",
+        desc: "Đối chiếu ký tự cổ ngữ & dấu ấn niêm phong hoàng gia.",
+        variants: [
+          {
+            question: "Trong thư khố, một bản chép tay có hai vệt mực đỏ gạch chéo dưới tên triều thần. Ý nghĩa chuẩn xác nhất là gì?",
+            options: [
+              { label: "Bản ghi chép đang bị đình chỉ xét duyệt và chờ Pharaoh đối chất.", correct: true, effects: { trust: 8, prestige: 6, suspicion: -4 }, reply: "Nhận định sắc sảo của bạn giúp tránh được một cái bẫy văn thư." },
+              { label: "Đó là dấu hiệu khen thưởng đặc biệt dành cho người nộp thuế sớm.", correct: false, effects: { trust: -6, prestige: -4, suspicion: 5 }, reply: "Hiểu sai ký hiệu khiến bạn bị đánh giá là thiếu kinh nghiệm cung đình." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "court_etiquette",
+        title: "Luyện Lễ Nghi Triều Đình",
+        desc: "Rèn phong thái ứng đối khi triều thần dò xét lập trường.",
+        variants: [
+          {
+            question: "Trước mặt các đại thần, một vị quan hỏi khéo rằng bạn đến từ phương nào. Câu trả lời khôn ngoan nhất là gì?",
+            options: [
+              { label: "Khẳng định mọi bước chân hôm nay đều do ý chỉ và sự che chở của Vương triều.", correct: true, effects: { prestige: 9, trust: 5, suspicion: -6 }, reply: "Lời đáp khéo léo khép lại mọi suy đoán bất lợi ngay tại chỗ." },
+              { label: "Kể chi tiết chuyện xuyên không và chiếc nhẫn cổ để chứng minh mình vô hại.", correct: false, effects: { prestige: -7, trust: -4, suspicion: 9 }, reply: "Lời giải thích khó tin làm dấy lên làn sóng nghi kỵ mới." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORY = {
+      start: {
+        bg: "throne",
+        speaker: "Dẫn chuyện",
+        character: "pharaoh",
+        mood: "Bình thường",
+        text: "Ánh sáng cổ ngữ từ chiếc nhẫn hoàng kim vụt tắt trong tiếng vọng trầm mặc của thánh địa. Khi làn khói nhũ hương tan đi, bạn quỳ trên phiến đá cẩm thạch đen ánh sao giữa Đại Điện Thebes—nơi những cột đá khổng lồ chạm khắc vương quyền vươn tới vòm trời, và mọi ánh mắt trong triều đình đều đang cân đo sinh mệnh của một kẻ lạ mặt.",
+        addItem: { id: "ring", name: "Chiếc Nhẫn Cổ Đại", desc: "Kỷ vật đưa bạn xuyên không." },
+        next: "n1"
+      },
+      n1: {
+        bg: "throne",
+        speaker: "Pharaoh Amun-Ra",
+        character: "pharaoh",
+        mood: "Lạnh lùng",
+        text: "Pharaoh Amun-Ra ngả người trên ngai vàng bằng gỗ mun khảm vàng, đầu ngón tay khẽ gõ lên tay vịn hình nhân sư. Ánh nhìn sắc như mũi giáo xé toạc sự im lặng trang nghiêm: \"Một kẻ vô danh giẫm lên thềm đá của các vị thần mà không mang theo ấn tín. Nói đi, trước khi lưỡi rìu của Cận vệ Mặt Trời kịp cất tiếng—ngươi có tư cách gì để đứng trước mặt ta?\"",
+        choices: [
+          { label: "Cúi đầu giữ lễ nghi cung đình, xin được trình bày sự thật.", effects: { trust: 8, prestige: 4, suspicion: -8 }, mood: "Dịu dàng", next: "n2", reaction: "Amun-Ra gật đầu nhẹ, bớt vài phần đề phòng." },
+          { label: "Bình tĩnh đáp lại rằng mình không làm gì sai, chỉ bị cuốn vào đây.", effects: { affection: 8, trust: 6, prestige: 5, suspicion: -4 }, mood: "Lạnh lùng", next: "n2", reaction: "Ngài nhếch môi đầy hứng thú trước sự điềm tĩnh." },
+          { label: "Giơ chiếc nhẫn cổ đại như một lời mặc cả về nguồn gốc.", effects: { affection: 6, trust: -4, prestige: 12, suspicion: 10 }, mood: "Trêu chọc", next: "n2", reaction: "Ánh mắt Pharaoh khóa chặt vào món cổ vật trên tay bạn." },
+          { label: "Nhìn thẳng vào mắt ngài không né tránh: \"Tư cách do chính bệ hạ định đoạt.\"", effects: { affection: 14, prestige: 10, suspicion: 12 }, mood: "Tức giận", next: "n2", reaction: "Cả đại điện lặng phắc; ngài bật cười khẽ đầy nguy hiểm." }
+        ]
+      },
+      n2: {
+        bg: "corridor",
+        speaker: "Thị nữ Layla",
+        character: "layla",
+        mood: "Lo lắng",
+        text: "Dưới dãy hành lang dài hun hút nơi ngọn đèn dầu lay động theo nhịp gió sông Nile, Layla siết chặt vạt vải lanh rồi khẽ nghiêng người che khuất tầm nhìn của toán thị vệ. Giọng cô run run nhưng đầy cảnh giác: \"Tiểu thư hãy giữ nhịp thở thật đều... Ở cung điện này, nụ cười của quý tộc luôn đi kèm mật thư, và mỗi ánh mắt dò xét đều có thể hóa thành lưỡi dao.\"",
+        choices: [
+          { label: "Cảm ơn chân thành và nhờ Layla chỉ dẫn quy tắc sinh tồn.", effects: { affection: 5, trust: 12, prestige: 4, suspicion: -4 }, mood: "Vui vẻ", next: "n3", reaction: "Layla trở thành đồng minh đáng tin cậy." },
+          { label: "Tặng Layla lời trấn an rồi hỏi thăm tin đồn về triều đình.", effects: { affection: 4, trust: 8, prestige: 6 }, mood: "Bình thường", next: "n3", reaction: "Layla hạ giọng kể vài chi tiết hữu ích." },
+          { label: "Giữ khoảng cách lịch sự, dè chừng mọi lời khuyên.", effects: { trust: -4, prestige: 5, suspicion: 4 }, mood: "Lo lắng", next: "n3", reaction: "Layla gật đầu lặng lẽ rồi lui về sau." },
+          { label: "Thẳng thừng chất vấn xem ai đã cử cô tới dò xét.", effects: { trust: -10, prestige: 4, suspicion: 12 }, mood: "Sợ hãi", next: "n3", reaction: "Layla tái mặt, tin đồn về sự gai góc của bạn lan nhanh." }
+        ]
+      },
+      n3: {
+        bg: "garden",
+        speaker: "Công chúa Nefira",
+        character: "nefira",
+        mood: "Kiêu ngạo",
+        text: "Hương sen xanh quyện cùng tiếng lục lạc vàng báo hiệu sự xuất hiện của Công chúa Nefira giữa Vườn Ngự Uyển. Nàng khoan thai xoay chiếc quạt lông đà điểu, ánh mắt phượng lướt qua bạn từ đỉnh đầu đến gót chân với vẻ kiêu hãnh không che giấu: \"Ra đây là kẻ ngoại lai khiến huynh trưởng ta phá lệ giữ lại trong Đại Điện... Thật tò mò không biết thứ bùa chú nào đã ru ngủ được vương quyền.\"",
+        choices: [
+          { label: "Khiêm tốn hành lễ và khen ngợi khu vườn ngự uyển.", effects: { prestige: 10, trust: 5, suspicion: -8 }, mood: "Thân thiện", next: "n4", reaction: "Nefira hài lòng trước sự khéo léo của bạn." },
+          { label: "Đáp trả sắc sảo nhưng vẫn giữ khuôn phép hoàng tộc.", effects: { affection: 6, prestige: 14, suspicion: 6 }, mood: "Kiêu ngạo", next: "n4", reaction: "Nefira nheo mắt đánh giá bạn lại từ đầu." },
+          { label: "Chuyển hướng sang hỏi về lễ vật dâng lên Pharaoh.", effects: { prestige: 6, suspicion: 2 }, mood: "Bình thường", next: "n4", reaction: "Công chúa tỏ ra hứng thú với cách lái câu chuyện." },
+          { label: "Phản pháo thẳng thừng rằng ngai vàng không thuộc về kẻ đa nghi.", effects: { affection: 8, prestige: 8, suspicion: 16, survival: -1 }, mood: "Tức giận", next: "n4", reaction: "Nụ cười trên môi Nefira tắt hẳn!" }
+        ]
+      },
+      n4: {
+        bg: "corridor",
+        speaker: "Tể tướng Kael",
+        character: "kael",
+        mood: "Bí ẩn",
+        text: "Tể tướng Kael bước ra từ khoảng tối sau bức phù điêu thần Anubis, chiếc trượng ngọc khẽ chạm nền đá tạo nên âm thanh trầm đục. Khuôn mặt ông điềm tĩnh như mặt hồ đêm, nhưng lời đề nghị lại sắc lạnh như giao kèo với tử thần: \"Bão cát ngoài kia có thể nuốt chửng mọi kẻ lạc lối, còn ta có thể mở cho cô một lối thoát khỏi ván cờ này… đổi lại, hãy đặt bí mật của chiếc nhẫn lên bàn cân.\"",
+        choices: [
+          { label: "Từ chối dứt khoát và khẳng định lòng trung thành với Pharaoh.", effects: { affection: 14, trust: 14, suspicion: -8 }, mood: "Nghiêm túc", next: "n5", reaction: "Kael cúi đầu lịch thiệp, ghi nhận khí phách của bạn." },
+          { label: "Dùng lời lẽ nước đôi để câu giờ mà không hé lộ gì.", effects: { prestige: 10, trust: 4, suspicion: 4 }, mood: "Mỉm cười", next: "n5", reaction: "Kael mỉm cười ẩn ý, chưa vội ép thêm." },
+          { label: "Đổi một nửa tin đồn vô hại lấy lối thoát dự phòng.", effects: { trust: -6, prestige: 8, suspicion: 10 }, mood: "Bí ẩn", next: "n5", reaction: "Bạn có thêm đường lui nhưng hồ sơ bị đánh dấu." },
+          { label: "Cảnh cáo ngược lại rằng Pharaoh đã biết cuộc gặp này.", effects: { affection: 6, trust: 6, prestige: 14, suspicion: 14 }, mood: "Nghiêm túc", next: "n5", reaction: "Kael khựng lại một nhịp, ánh mắt trở nên dè chừng." }
+        ]
+      },
+      n5: {
+        bg: "throne",
+        speaker: "Pharaoh Amun-Ra",
+        character: "pharaoh",
+        mood: "Dịu dàng",
+        text: "Vầng thái dương đầu tiên rọi thẳng qua khe đá vào ngai vàng, nhuộm cả Đại Điện trong sắc vàng rực rỡ của thần Ra. Tiếng kèn đồng ngân dài khắp hoàng cung, các đại thần nín thở cúi rạp—thời khắc định đoạt danh phận, lòng trung thành và số phận của bạn trong Vương triều đã thực sự điểm.",
+        choices: [
+          { label: "Tuyên thệ ở lại bên Pharaoh, cùng gánh vác vương quyền.", effects: { affection: 16, trust: 14, prestige: 12, suspicion: -6 }, mood: "Dịu dàng", isEndingCheck: true, reaction: "Lời tuyên thệ vang vọng khắp đại điện!" },
+          { label: "Xin giữ chức cố vấn độc lập để bảo toàn danh dự.", effects: { affection: 6, trust: 12, prestige: 16, suspicion: -4 }, mood: "Mỉm cười", isEndingCheck: true, reaction: "Pharaoh chấp thuận vị thế đặc biệt của bạn." },
+          { label: "Đề nghị tìm cách trở về sau khi hoàn tất giao ước.", effects: { affection: 4, trust: 6, prestige: 4, suspicion: 4 }, mood: "Lạnh lùng", isEndingCheck: true, reaction: "Ngài im lặng hồi lâu trước khi ra quyết định." },
+          { label: "Thách thức Pharaoh trao cho bạn chiếc vương miện hoặc thả tự do.", effects: { affection: 12, prestige: 18, suspicion: 16 }, mood: "Trêu chọc", isEndingCheck: true, reaction: "Ván cược cuối cùng đã được đặt lên bàn cân." }
+        ]
+      }
+    };
+
+    const ENDINGS = {
+      true_queen: { badge: "TRUE PATH", title: "PHARAOH'S CHOSEN", desc: "Pharaoh nắm tay bạn trước triều đình, mở ra con đường trở thành Nữ hoàng Ai Cập." },
+      happy_side: { badge: "HAPPY ENDING", title: "DƯỚI BÓNG KIM TỰ THÁP", desc: "Bạn giữ vững mạng sống và tạo dựng mối liên kết bền chặt trong hoàng cung." },
+      exile: { badge: "EXILE", title: "BẾN BỜ SA MẠC", desc: "Bạn rời kinh thành trong im lặng, chiếc nhẫn vẫn ấm trên tay." },
+      game_over: { badge: "GAME OVER", title: "CÁT BỤI SA MẠC", desc: "Nghi kỵ quá cao khiến bạn không thể trụ lại Đại Điện." }
+    };
+
+    function pruneEmptyCharMaps(obj) {
+      const out = {};
+      if (!obj || typeof obj !== "object") return out;
+      Object.keys(obj).forEach((cid) => {
+        const map = obj[cid];
+        if (map && typeof map === "object") {
+          const inner = {};
+          Object.keys(map).forEach((ek) => {
+            const v = map[ek];
+            if (typeof v === "string" && (/^data:image\/(jpe?g|png|webp|gif);base64,/i.test(v.trim()) || /^https?:\/\//i.test(v.trim()) || /^\.\/picture\//i.test(v.trim()))) {
+              inner[ek] = v.trim();
+            }
+          });
+          if (Object.keys(inner).length) out[cid] = inner;
+        }
+      });
+      return out;
+    }
+
+    const state = {
+      screen: "menu", nodeId: "start", mood: "Bình thường", typing: false, typeTimer: null,
+      auto: false, autoTimer: null,
+      settings: JSON.parse(safeGet(KEYS.settings, '{"textSpeed":26,"audioEnabled":true,"bgmVolume":0.25,"sfxVolume":0.4}')),
+      saves: (() => { try { const a = JSON.parse(safeGet(KEYS.saves, "[]")); return Array.isArray(a) ? [a[0]||null,a[1]||null,a[2]||null] : [null,null,null]; } catch(e){ return [null,null,null]; } })(),
+      charImages: Object.assign({}, DEFAULT_PICTURE_MAP, pruneEmptyCharMaps(JSON.parse(safeGet(KEYS.charImages, "{}") || "{}"))),
+      imgLoadError: {},
+      stats: { affection: 30, trust: 25, prestige: 20, suspicion: 40, survival: 3 },
+      inventory: [], journal: [], secrets: {}, logs: [], flags: {},
+      activityScore: (() => { try { const auto = JSON.parse(safeGet(KEYS.autosave, "null") || "null"); return auto && typeof auto.activityScore === "number" ? auto.activityScore : 0; } catch (e) { return 0; } })(),
+      activityHistory: (() => { try { const h = JSON.parse(safeGet(KEYS.activityHistory, "{}") || "{}"); return h && typeof h === "object" ? h : {}; } catch (e) { return {}; } })(),
+      activityCooldowns: (() => { try { return JSON.parse(safeGet(KEYS.activityCooldowns, "{}") || "{}"); } catch(e) { return {}; } })(),
+      interactCooldowns: (() => { try { return JSON.parse(safeGet(KEYS.interactCooldowns, "{}") || "{}"); } catch(e) { return {}; } })()
+    };
+
+    const INTERACT_COOLDOWN_MS = 60 * 1000;
+    let interactCooldownTimer = null;
+
+    function getInteractCooldownKey(charId, actKey) { return `${charId}__${actKey}`; }
+    function getInteractRemainingMs(charId, actKey) {
+      const endAt = Number((state.interactCooldowns && state.interactCooldowns[getInteractCooldownKey(charId, actKey)]) || 0);
+      return Math.max(0, endAt - Date.now());
+    }
+    function setInteractCooldown(charId, actKey) {
+      if (!state.interactCooldowns || typeof state.interactCooldowns !== "object") state.interactCooldowns = {};
+      state.interactCooldowns[getInteractCooldownKey(charId, actKey)] = Date.now() + INTERACT_COOLDOWN_MS;
+      safeSet(KEYS.interactCooldowns, JSON.stringify(state.interactCooldowns));
+    }
+    function stopInteractTimer() {
+      if (interactCooldownTimer) { clearInterval(interactCooldownTimer); interactCooldownTimer = null; }
+    }
+
+    function formatEffectsTags(effects) {
+      const labels = { affection: "Thiện cảm", trust: "Tin tưởng", prestige: "Danh vọng", suspicion: "Nghi kỵ", survival: "Sinh mạng" };
+      return Object.keys(effects || {}).map((k) => {
+        const v = effects[k];
+        if (!v) return "";
+        const pos = k === "suspicion" ? v < 0 : v > 0;
+        return `<span class="mini-tag ${pos ? "pos" : "neg"}">${labels[k] || k} ${v > 0 ? "+" : ""}${v}</span>`;
+      }).join("");
+    }
+
+    function getActivityVariant(act) {
+      const variants = (act && act.variants) || [];
+      if (!variants.length) return { question: act.question || "", options: act.options || [] };
+      const hist = (state.activityHistory && state.activityHistory[act.id]) || {};
+      const idx = Number(hist.variantIndex || 0) % variants.length;
+      return Object.assign({ _index: idx }, variants[idx]);
+    }
+    function advanceActivityVariant(act) {
+      const variants = (act && act.variants) || [];
+      if (!variants.length) return 0;
+      const hist = (state.activityHistory && state.activityHistory[act.id]) || {};
+      const cur = Number(hist.variantIndex || 0);
+      return (cur + 1) % variants.length;
+    }
+
+    function getActivityRemainingMs(actId) {
+      const endAt = Number(state.activityCooldowns[actId] || 0);
+      return Math.max(0, endAt - Date.now());
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.ceil(ms / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function setActivityCooldown(actId) {
+      state.activityCooldowns[actId] = Date.now() + ACTIVITY_COOLDOWN_MS;
+      safeSet(KEYS.activityCooldowns, JSON.stringify(state.activityCooldowns));
+    }
+
+    function hasAutosave() {
+      try { const raw = safeGet(KEYS.autosave, ""); if (!raw) return false; const d = JSON.parse(raw); return Boolean(d && d.nodeId && d.stats); }
+      catch (e) { return false; }
+    }
+    function syncContinueButton() {
+      const btn = $("btn-continue");
+      if (!btn) return;
+      btn.disabled = !(hasAutosave() || state.saves.some(Boolean));
+    }
+    function saveAutosave(screenOverride) {
+      const snapshot = {
+        savedAt: Date.now(),
+        screen: screenOverride || (state.screen === "menu" ? "story" : state.screen),
+        nodeId: state.nodeId || "start",
+        mood: state.mood || "Bình thường",
+        stats: Object.assign({}, state.stats),
+        inventory: (state.inventory || []).slice(),
+        logs: (state.logs || []).slice(),
+        flags: Object.assign({}, state.flags || {}),
+        activityScore: Number(state.activityScore || 0),
+        activityHistory: Object.assign({}, state.activityHistory || {}),
+        activityCooldowns: Object.assign({}, state.activityCooldowns || {}),
+        interactCooldowns: Object.assign({}, state.interactCooldowns || {})
+      };
+      safeSet(KEYS.autosave, JSON.stringify(snapshot));
+      safeSet(KEYS.activityHistory, JSON.stringify(snapshot.activityHistory));
+      safeSet(KEYS.activityCooldowns, JSON.stringify(snapshot.activityCooldowns));
+      safeSet(KEYS.interactCooldowns, JSON.stringify(snapshot.interactCooldowns));
+      syncContinueButton();
+    }
+    function loadAutosave() {
+      try { const raw = safeGet(KEYS.autosave, ""); if (!raw) return null; const d = JSON.parse(raw); return (d && d.nodeId && d.stats) ? d : null; }
+      catch (e) { return null; }
+    }
+    function resumeGame() {
+      AudioEngine.playClick();
+      const auto = loadAutosave();
+      if (auto) {
+        state.stats = Object.assign({ affection: 30, trust: 25, prestige: 20, suspicion: 40, survival: 3 }, auto.stats);
+        state.inventory = (auto.inventory || []).slice();
+        state.logs = (auto.logs || []).slice();
+        state.flags = Object.assign({}, auto.flags || {});
+        state.mood = auto.mood || "Bình thường";
+        state.activityScore = Number(auto.activityScore || 0);
+        state.activityHistory = Object.assign({}, auto.activityHistory || {});
+        state.activityCooldowns = Object.assign({}, auto.activityCooldowns || {});
+        state.interactCooldowns = Object.assign({}, auto.interactCooldowns || {});
+        switchScreen("story");
+        showNode(auto.nodeId || "start", { preserveMood: true, skipLogDup: true });
+        return;
+      }
+      const sv = state.saves.find(Boolean);
+      if (sv) {
+        state.stats = Object.assign({}, sv.stats);
+        state.inventory = (sv.inventory || []).slice();
+        state.logs = (sv.logs || []).slice();
+        switchScreen("story");
+        showNode(sv.nodeId || "start");
+      } else {
+        openSaveModal();
+      }
+    }
+
+    function getCharImgSrc(charId, mood) {
+      const expr = MOOD_TO_EXPR[mood] || "default";
+      const custom = state.charImages[charId] || {};
+      const manifest = IMAGE_MANIFEST[charId] || {};
+      const embedded = EMBEDDED_ASSETS[charId] || {};
+      const keyErr = charId + "_" + expr;
+      if (custom[expr] && !state.imgLoadError[keyErr]) return encodeAssetPath(custom[expr]);
+      if (manifest[expr] && !state.imgLoadError[keyErr]) return encodeAssetPath(manifest[expr]);
+      if (embedded[expr] && !state.imgLoadError[keyErr]) return encodeAssetPath(embedded[expr]);
+      if (custom.default && !state.imgLoadError[charId]) return encodeAssetPath(custom.default);
+      if (manifest.default && !state.imgLoadError[charId]) return encodeAssetPath(manifest.default);
+      return encodeAssetPath(DEFAULT_PICTURE_MAP.pharaoh.default);
+    }
+
+    function buildBuiltInPortraitSVG(charId) {
+      const c = CHARACTERS[charId] || CHARACTERS.pharaoh;
+      return `<svg viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" class="portrait-svg"><rect width="320" height="400" fill="#090C12"/><circle cx="160" cy="150" r="56" fill="rgba(212,175,55,0.2)" stroke="${c.color}" stroke-width="2"/><text x="160" y="166" text-anchor="middle" fill="#FAF3E0" font-size="48" font-weight="700">${c.name[0]}</text><text x="160" y="365" text-anchor="middle" fill="${c.color}" font-size="16">${c.name}</text></svg>`;
+    }
+
+    function renderMenuPharaoh() {
+      const slot = $("menu-pharaoh-slot");
+      if (!slot) return;
+      slot.innerHTML = '<div class="pharaoh-halo"></div>';
+      const img = document.createElement("img");
+      img.src = getCharImgSrc("pharaoh", "Bình thường");
+      img.alt = "Pharaoh Amun-Ra";
+      img.className = "portrait-img";
+      img.onerror = () => { slot.innerHTML = buildBuiltInPortraitSVG("pharaoh"); };
+      slot.appendChild(img);
+    }
+
+    function renderStoryStage() {
+      const node = STORY[state.nodeId] || STORY.start;
+      const charId = node.character || "pharaoh";
+      const stage = $("story-stage");
+      stage.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = getCharImgSrc(charId, state.mood);
+      img.alt = CHARACTERS[charId].name;
+      img.className = "portrait-img " + (MOOD_CLASS[state.mood] || "mood-cold");
+      img.onerror = () => {
+        const expr = MOOD_TO_EXPR[state.mood] || "default";
+        if (!state.imgLoadError[charId + "_" + expr]) {
+          state.imgLoadError[charId + "_" + expr] = true;
+          renderStoryStage();
+        } else if (!state.imgLoadError[charId]) {
+          state.imgLoadError[charId] = true;
+          renderStoryStage();
+        } else {
+          stage.innerHTML = buildBuiltInPortraitSVG(charId);
+        }
+      };
+      stage.appendChild(img);
+    }
+
+    function renderHUD() {
+      const node = STORY[state.nodeId] || STORY.start;
+      $("app").className = "bg-" + (node.bg || "throne");
+      $("hud-location").textContent = LOCATIONS[node.bg] || "Hoàng Cung";
+      $("hud-aff").textContent = state.stats.affection;
+      $("hud-tru").textContent = state.stats.trust;
+      $("hud-pre").textContent = state.stats.prestige;
+      $("hud-sus").textContent = state.stats.suspicion;
+      const heartsEl = $("hud-hearts");
+      if (heartsEl) {
+        let h = "";
+        for (let i = 0; i < 3; i++) h += i < state.stats.survival ? '<span class="heart-on">♥</span>' : '<span class="heart-off">♥</span>';
+        heartsEl.innerHTML = h;
+      }
+    }
+
+    function applyEffects(effects) {
+      Object.keys(effects || {}).forEach((k) => {
+        if (k === "survival") state.stats.survival = Math.max(0, Math.min(3, state.stats.survival + effects[k]));
+        else state.stats[k] = Math.max(0, Math.min(100, (state.stats[k] || 0) + effects[k]));
+      });
+      spawnStatPopups(effects);
+    }
+
+    function spawnStatPopups(effects) {
+      const labels = { affection: "Thiện cảm", trust: "Tin tưởng", prestige: "Danh vọng", suspicion: "Nghi kỵ", survival: "Sinh mạng" };
+      const box = $("stat-popups");
+      box.innerHTML = "";
+      let anyPos = false;
+      Object.keys(effects || {}).forEach((k) => {
+        const v = effects[k];
+        if (!v) return;
+        const pos = k === "suspicion" ? v < 0 : v > 0;
+        if (pos) anyPos = true;
+        const el = document.createElement("div");
+        el.className = "stat-popup " + (pos ? "pos" : "neg");
+        el.textContent = `${pos ? "▲" : "▼"} ${labels[k] || k} ${v > 0 ? "+" : ""}${v}`;
+        box.appendChild(el);
+      });
+      AudioEngine.playChime(anyPos);
+      renderHUD();
+    }
+
+    function switchScreen(name) {
+      state.screen = name;
+      ["menu", "story", "ending"].forEach((s) => $("screen-" + s).classList.toggle("active", s === name));
+      AudioEngine.playTheme(name === "menu" ? "menu" : "throne");
+    }
+
+    function showNode(id, opts) {
+      const options = opts || {};
+      state.nodeId = id;
+      const node = STORY[id] || STORY.start;
+      const charId = node.character || "pharaoh";
+      const list = ALLOWED_MOODS[charId] || ["Bình thường"];
+      if (!options.preserveMood) state.mood = list.includes(node.mood) ? node.mood : list[0];
+      else if (!list.includes(state.mood)) state.mood = list[0];
+      if (node.addItem && !state.inventory.some((i) => i.id === node.addItem.id)) state.inventory.push(node.addItem);
+      if (!options.skipLogDup) {
+        const last = state.logs[state.logs.length - 1];
+        if (!last || last.speaker !== node.speaker || last.text !== node.text) state.logs.push({ speaker: node.speaker, text: node.text });
+      }
+      renderHUD(); renderStoryStage(); saveAutosave("story");
+      $("speaker-name").textContent = node.speaker;
+      $("mood-pill").textContent = state.mood;
+      $("choices-wrap").style.display = "none"; $("choices-wrap").innerHTML = "";
+      $("dialog-text").textContent = node.text;
+      if (node.choices && node.choices.length) {
+        const wrap = $("choices-wrap");
+        node.choices.forEach((ch, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "btn choice-btn";
+          btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${ch.label}</span>`;
+          btn.addEventListener("click", () => handleChoice(ch));
+          wrap.appendChild(btn);
+        });
+        wrap.style.display = "flex";
+      }
+    }
+
+    function handleChoice(ch) {
+      AudioEngine.playClick();
+      if (ch.effects) applyEffects(ch.effects);
+      if (ch.mood) state.mood = ch.mood;
+      if (ch.reaction) { const b = $("reaction-banner"); b.textContent = "✦ " + ch.reaction; b.classList.add("show"); }
+      const triggerEnding = (key) => {
+        const e = ENDINGS[key] || ENDINGS.happy_side;
+        $("ending-badge").textContent = e.badge; $("ending-title").textContent = e.title; $("ending-desc").textContent = e.desc;
+        $("ending-stats").innerHTML = `<div class="stat-box">Thiện cảm<strong>${state.stats.affection}%</strong></div><div class="stat-box">Tin tưởng<strong>${state.stats.trust}%</strong></div><div class="stat-box">Danh vọng<strong>${state.stats.prestige}%</strong></div><div class="stat-box">Nghi kỵ<strong>${state.stats.suspicion}%</strong></div>`;
+        switchScreen("ending");
+      };
+      if (state.stats.survival <= 0 || state.stats.suspicion >= 95) { triggerEnding("game_over"); return; }
+      if (ch.isEndingCheck) {
+        const key = state.stats.suspicion >= 80 ? "game_over"
+          : state.stats.affection >= 60 ? "true_queen"
+          : (state.stats.trust >= 50 || state.stats.prestige >= 55) ? "happy_side" : "exile";
+        triggerEnding(key);
+        return;
+      }
+      if (ch.next) showNode(ch.next);
+    }
+
+    function startNewGame() {
+      AudioEngine.playClick();
+      state.stats = { affection: 30, trust: 25, prestige: 20, suspicion: 40, survival: 3 };
+      state.inventory = []; state.logs = []; state.flags = {};
+      state.activityScore = 0; state.activityHistory = {}; state.activityCooldowns = {}; state.interactCooldowns = {};
+      safeSet(KEYS.activityHistory, "{}"); safeSet(KEYS.activityCooldowns, "{}"); safeSet(KEYS.interactCooldowns, "{}");
+      $("reaction-banner").classList.remove("show");
+      switchScreen("story"); showNode("start"); saveAutosave("story");
+    }
+
+    function stopActivityTimer() {
+      if (activityCooldownTimer) { clearInterval(activityCooldownTimer); activityCooldownTimer = null; }
+      stopInteractTimer();
+    }
+
+    function openModal(title, el) {
+      stopActivityTimer();
+      $("modal-title").textContent = title;
+      const body = $("modal-body"); body.innerHTML = ""; body.appendChild(el);
+      const card = body.parentElement;
+      if (card) {
+        let footer = card.querySelector(".modal-footer-bar");
+        if (!footer) {
+          footer = document.createElement("div");
+          footer.className = "modal-footer-bar";
+          const okBtn = document.createElement("button");
+          okBtn.type = "button"; okBtn.className = "btn btn-sm btn-primary";
+          okBtn.textContent = "Đóng / Xác nhận";
+          okBtn.addEventListener("click", closeModal);
+          footer.appendChild(okBtn);
+          card.appendChild(footer);
+        }
+      }
+      $("modal-backdrop").classList.add("open");
+    }
+    function closeModal() { stopActivityTimer(); $("modal-backdrop").classList.remove("open"); }
+
+    function openImageManagerModal(activeId) {
+      const charId = activeId || "pharaoh";
+      const c = CHARACTERS[charId];
+      const wrap = document.createElement("div");
+      wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px";
+      const tabs = document.createElement("div"); tabs.className = "tab-bar";
+      Object.keys(CHARACTERS).forEach((id) => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "btn btn-sm" + (id === charId ? " btn-active" : "");
+        b.textContent = CHARACTERS[id].name;
+        b.addEventListener("click", () => openImageManagerModal(id));
+        tabs.appendChild(b);
+      });
+      wrap.appendChild(tabs);
+      const grid = document.createElement("div"); grid.className = "grid-cards";
+      (c.expressions || ["default"]).forEach((expr) => {
+        const card = document.createElement("div"); card.className = "card";
+        const src = encodeAssetPath((state.charImages[charId] && state.charImages[charId][expr]) || (IMAGE_MANIFEST[charId] && IMAGE_MANIFEST[charId][expr]) || "");
+        card.innerHTML = `<div class="card-thumb"><img src="${src}" alt="${c.name} - ${expr}" onerror="this.outerHTML=buildBuiltInPortraitSVG('${charId}')" /></div><strong style="color:var(--gold-light);">${(c.exprLabels && c.exprLabels[expr]) || expr}</strong><span style="font-size:10px;color:var(--papyrus);word-break:break-all;">${decodeURIComponent(src)}</span>`;
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      openModal("QUẢN LÝ ẢNH NHÂN VẬT (./picture/)", wrap);
+    }
+
+    function openProfileModal(activeId) {
+      const charId = activeId || "pharaoh";
+      const c = CHARACTERS[charId];
+      const wrap = document.createElement("div");
+      wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px";
+      const tabs = document.createElement("div"); tabs.className = "tab-bar";
+      Object.keys(CHARACTERS).forEach((id) => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "btn btn-sm" + (id === charId ? " btn-active" : "");
+        b.textContent = CHARACTERS[id].name;
+        b.addEventListener("click", () => openProfileModal(id));
+        tabs.appendChild(b);
+      });
+      wrap.appendChild(tabs);
+      const card = document.createElement("div"); card.className = "card";
+      card.style.flexDirection = "row"; card.style.gap = "14px"; card.style.alignItems = "center";
+      const thumb = document.createElement("div"); thumb.className = "card-thumb"; thumb.style.width = "140px"; thumb.style.flexShrink = "0";
+      const img = document.createElement("img"); img.src = getCharImgSrc(charId, "Bình thường"); img.alt = c.name;
+      img.onerror = () => { thumb.innerHTML = buildBuiltInPortraitSVG(charId); };
+      thumb.appendChild(img);
+      const info = document.createElement("div"); info.style.display = "flex"; info.style.flexDirection = "column"; info.style.gap = "6px";
+      info.innerHTML = `<h4 style="color:var(--gold-light);font-size:16px;">${c.name}</h4><div><strong>Vai trò:</strong> ${c.role} • <strong>Tuổi:</strong> ${c.age}</div><div><strong>Tính cách:</strong> ${c.personality}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;"><span class="stat-pill">Thiện cảm <strong>${state.stats.affection}</strong></span><span class="stat-pill">Tin tưởng <strong>${state.stats.trust}</strong></span><span class="stat-pill">Danh vọng <strong>${state.stats.prestige}</strong></span><span class="stat-pill">Nghi kỵ <strong>${state.stats.suspicion}</strong></span></div>`;
+      card.appendChild(thumb); card.appendChild(info);
+      wrap.appendChild(card);
+      openModal("HỒ SƠ NHÂN VẬT", wrap);
+    }
+
+    const COURT_SIDE_CONFIG = {
+      maxPlaysPerTask: 2,
+      characters: {
+        pharaoh: {
+          greeting: "Ngươi bước vào điện riêng giữa lúc triều chính chất chồng. Hãy xem ngươi có đủ tầm nhìn để hầu hạ ta không.",
+          activities: ["offering", "sorting"],
+          gifts: [
+            { id: "gift_papyrus_scroll", name: "Cuộn Giấy Lúa Nếp", tier: "common", tierLabel: "Thông thường", desc: "Bản chép tay lễ nghi cổ.", score: 5, effects: { affection: 3, trust: 2 }, rewardItem: null },
+            { id: "gift_lapis_scarab", name: "Bọ Hung Ngọc Lưu Ly", tier: "rare", tierLabel: "Quý hiếm", desc: "Bùa hộ mệnh xanh thẳm biểu tượng tái sinh.", score: 12, effects: { affection: 8, trust: 5, prestige: 4 }, rewardItem: { id: "relic_lapis_scarab", name: "Bọ Hung Ngọc Lưu Ly", desc: "Lễ vật quý hiếm dâng lên Pharaoh Amun-Ra." } },
+            { id: "gift_sun_amulet", name: "Ấn Mặt Trời Ra-Horakhty", tier: "special", tierLabel: "Đặc biệt", desc: "Kỷ vật vàng ròng khắc vầng hào quang vương quyền.", score: 20, effects: { affection: 14, trust: 8, prestige: 8, suspicion: -5 }, rewardItem: { id: "relic_sun_amulet", name: "Ấn Mặt Trời Ra-Horakhty", desc: "Vật phẩm đặc biệt được Pharaoh ban thưởng." } }
+          ],
+          sortingTask: {
+            id: "pharaoh_sorting", title: "Sắp Xếp Triều Chính", desc: "Phân định thứ tự ưu tiên 3 tấu chương khẩn cấp trước buổi thiết triều.",
+            items: [
+              { id: "s_flood", label: "Cấp cứu đê điều sông Nile mùa nước nổi", priority: 1 },
+              { id: "s_border", label: "Triển khai đồn trú biên giới phía Nam", priority: 2 },
+              { id: "s_banquet", label: "Chọn thực đơn yến tiệc mừng thu hoạch", priority: 3 }
+            ],
+            rewardScore: 15, effects: { trust: 8, prestige: 9, suspicion: -4 },
+            rewardItem: { id: "edict_nile_seal", name: "Chiếu Chỉ Dòng Nile", desc: "Chứng nhận năng lực điều hành triều chính của Pharaoh." },
+            secretLine: "Pharaoh hạ giọng: 'Nếu một ngày ngai vàng lung lay, ta sẽ để ngươi đứng bên cạnh.'"
+          }
+        },
+        nefira: {
+          greeting: "Đừng tưởng một vài lời nịnh nọt có thể làm mờ mắt ta. Chứng minh giá trị của ngươi đi.",
+          activities: ["cipher", "offering"],
+          gifts: [
+            { id: "gift_lotus_ribbon", name: "Ruy Băng Sen Trắng", tier: "common", tierLabel: "Thông thường", desc: "Dải lụa thơm dịu từ hồ ngự uyển.", score: 5, effects: { prestige: 3, trust: 2 }, rewardItem: null },
+            { id: "gift_turquoise_comb", name: "Trâm Ngọc Lam", tier: "rare", tierLabel: "Quý hiếm", desc: "Trâm cài tóc chạm khắc chim ưng.", score: 12, effects: { prestige: 8, affection: 5, suspicion: -3 }, rewardItem: { id: "relic_turquoise_comb", name: "Trâm Ngọc Lam", desc: "Lễ vật quý hiếm hợp gu Công chúa Nefira." } },
+            { id: "gift_moon_mirror", name: "Gương Bạc Hathor", tier: "special", tierLabel: "Đặc biệt", desc: "Chiếc gương cổ phản chiếu ánh trăng không tì vết.", score: 20, effects: { prestige: 13, affection: 9, trust: 6, suspicion: -6 }, rewardItem: { id: "relic_moon_mirror", name: "Gương Bạc Hathor", desc: "Vật phẩm đặc biệt từ Công chúa Nefira." } }
+          ],
+          cipherTask: {
+            id: "nefira_cipher", title: "Giải Mật Thư", desc: "Giải mã thông điệp hoàng tộc giấu trong thư viện phía Tây.", glyphs: "𓂀  +  𓇳  =  ?",
+            clue: "Mắt Horus (bảo hộ) kết hợp Mặt Trời (vĩnh cửu) tượng trưng cho triều đại bất diệt.",
+            options: [
+              { id: "a", label: "Vương quyền vĩnh cửu", correct: true },
+              { id: "b", label: "Mùa hạn hán phương Nam", correct: false },
+              { id: "c", label: "Lời nguyền lăng mộ", correct: false }
+            ],
+            rewardScore: 14, effects: { prestige: 8, trust: 6, suspicion: -4 },
+            rewardItem: { id: "clue_royal_cartouche", name: "Thẻ Tên Hoàng Tộc", desc: "Manh mối mật thư do Công chúa Nefira xác nhận." },
+            secretLine: "Nefira khẽ cười: 'Có lẽ... ta đã đánh giá ngươi quá thấp rồi.'"
+          }
+        },
+        kael: {
+          greeting: "Mỗi tờ tấu chương đều ẩn chứa một cái bẫy. Ngươi đọc được bao nhiêu dòng giữa các con chữ?",
+          activities: ["sorting", "investigation"],
+          sortingTask: {
+            id: "kael_sorting", title: "Sắp Xếp Triều Chính", desc: "Sắp xếp 3 hồ sơ mật theo mức độ rủi ro chính trị từ cao đến thấp.",
+            items: [
+              { id: "k_treason", label: "Danh sách sứ thần tiếp xúc bí mật", priority: 1 },
+              { id: "k_tax", label: "Báo cáo thất thu thuế hạt ngũ cốc", priority: 2 },
+              { id: "k_repair", label: "Đơn xin tu sửa cổng đền phụ", priority: 3 }
+            ],
+            rewardScore: 15, effects: { trust: 9, prestige: 6, suspicion: -3 },
+            rewardItem: { id: "dossier_vizier_key", name: "Chìa Khóa Lưu Trữ", desc: "Tín vật của Tể tướng Kael." },
+            secretLine: "Kael thì thầm: 'Đừng tin bất kỳ ai ký tên bằng mực đỏ.'"
+          },
+          investigationTask: {
+            id: "kael_investigation", title: "Điều Tra Tin Tức", desc: "Đối chiếu lời đồn về kho lương thực hoàng gia trước khi lập báo cáo.",
+            rumors: [
+              { id: "r1", text: "Kho ngũ cốc phía Đông bị rút bớt 30% vào ban đêm.", verdict: "true", label: "Tin thật" },
+              { id: "r2", text: "Pharaoh đã bí mật rời kinh thành trong đêm.", verdict: "false", label: "Tin giả" },
+              { id: "r3", text: "Một thương nhân ngoại quốc đang mua chuộc quan coi đê.", verdict: "unverified", label: "Chưa xác thực" }
+            ],
+            rewardScore: 16, effects: { trust: 10, prestige: 7, suspicion: -5 },
+            rewardItem: { id: "clue_granary_ledger", name: "Sổ Cái Kho Lương", desc: "Bằng chứng điều tra được Tể tướng Kael ghi nhận." },
+            secretLine: "Kael gật đầu: 'Ngươi có đôi mắt của một nhà chiến lược.'"
+          }
+        },
+        layla: {
+          greeting: "Suỵt... em vừa nhặt được vài mảnh giấy ký hiệu ở hành lang, chị giúp em kiểm tra nhé!",
+          activities: ["investigation", "cipher"],
+          investigationTask: {
+            id: "layla_investigation", title: "Điều Tra Tin Tức", desc: "Phân loại 3 lời xì xào trong khu nhà bếp hậu cung.",
+            rumors: [
+              { id: "l1", text: "Bình hương trầm dâng lên đại điện có mùi thảo dược lạ.", verdict: "unverified", label: "Chưa xác thực" },
+              { id: "l2", text: "Nước giếng sân trong bị cạn do rò rỉ ống dẫn.", verdict: "true", label: "Tin thật" },
+              { id: "l3", text: "Bức tượng Anubis tự di chuyển lúc nửa đêm.", verdict: "false", label: "Tin giả" }
+            ],
+            rewardScore: 13, effects: { affection: 8, trust: 7, suspicion: -4 },
+            rewardItem: { id: "clue_servant_note", name: "Mảnh Vải Thêu Mật Mã", desc: "Manh mối nhỏ nhưng cứu nguy cho Layla." },
+            secretLine: "Layla nắm tay bạn: 'Nhờ có chị, em không còn sợ những bóng đen trong cung nữa.'"
+          },
+          cipherTask: {
+            id: "layla_cipher", title: "Giải Mật Thư", desc: "Dịch dòng chữ tượng hình khắc trên chiếc hộp gỗ của các thị nữ.", glyphs: "𓆣  →  𓇋  →  𓏠",
+            clue: "Bọ hung (khởi đầu) dẫn tới sậy (bình an) và bến nước (nơi gặp mặt).",
+            options: [
+              { id: "a", label: "Hẹn gặp tại bến sông bình yên", correct: true },
+              { id: "b", label: "Lệnh phong tỏa cổng thành", correct: false },
+              { id: "c", label: "Thu hồi toàn bộ lễ vật", correct: false }
+            ],
+            rewardScore: 12, effects: { affection: 7, trust: 8, suspicion: -3 },
+            rewardItem: { id: "charm_reed_token", name: "Thẻ Sậy Hậu Cung", desc: "Kỷ vật bí mật của Thị nữ Layla." },
+            secretLine: "Layla cười rạng rỡ: 'Bí mật này chỉ có hai chị em mình biết thôi nhé!'"
+          }
+        }
+      }
+    };
+
+    const ACTIVITY_META = {
+      offering: { key: "offering", title: "Dâng lễ vật", icon: "🏺" },
+      cipher: { key: "cipher", title: "Giải mật thư", icon: "𓂀" },
+      investigation: { key: "investigation", title: "Điều tra tin tức", icon: "🕵️" },
+      sorting: { key: "sorting", title: "Sắp xếp triều chính", icon: "📜" }
+    };
+
+    function loadCourtSideState() {
+      try {
+        const raw = safeGet(KEYS.courtSideStory, "");
+        if (!raw) return { tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null };
+        const d = JSON.parse(raw);
+        return Object.assign({ tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null }, d || {});
+      } catch (e) {
+        return { tasks: {}, unlockedSecrets: [], totalBonusScore: 0, selectedChar: "pharaoh", selectedActivity: null, lastFeedback: null };
+      }
+    }
+    state.courtSide = loadCourtSideState();
+
+    function saveCourtSideState() {
+      safeSet(KEYS.courtSideStory, JSON.stringify(state.courtSide));
+      saveAutosave(state.screen === "menu" ? "story" : state.screen);
+    }
+    function getTaskKey(charId, actKey) { return charId + "__" + actKey; }
+    function getCourtTaskStatus(charId, actKey) {
+      const rec = (state.courtSide.tasks || {})[getTaskKey(charId, actKey)];
+      if (!rec || !rec.completedCount) return { code: "todo", label: "Chưa thực hiện", count: 0 };
+      if (rec.completedCount >= COURT_SIDE_CONFIG.maxPlaysPerTask) return { code: "done", label: "Đã hoàn thành", count: rec.completedCount };
+      return { code: "replay", label: "Có thể thực hiện lại", count: rec.completedCount };
+    }
+    function addInventoryUnique(item) {
+      if (!item || !item.id || state.inventory.some((x) => x.id === item.id)) return false;
+      state.inventory.push(Object.assign({}, item));
+      return true;
+    }
+
+    function commitCourtReward(charId, actKey, taskId, isSuccess, baseScore, effects, rewardItem, secretLine, summaryText) {
+      const tk = getTaskKey(charId, actKey);
+      const prev = state.courtSide.tasks[tk] || { completedCount: 0, rewardedOnce: false, lastScore: 0 };
+      const status = getCourtTaskStatus(charId, actKey);
+      if (status.code === "done") {
+        state.courtSide.lastFeedback = { ok: false, title: "Đã đạt giới hạn lượt", text: "Nhiệm vụ này đã hoàn thành tối đa lượt cho phép.", rewardsText: "Không cộng thêm điểm/vật phẩm." };
+        saveCourtSideState(); return;
+      }
+      const nextCount = prev.completedCount + 1;
+      const firstTimeReward = !prev.rewardedOnce && isSuccess;
+      const earnedScore = isSuccess ? (firstTimeReward ? baseScore : Math.max(3, Math.round(baseScore * 0.35))) : 0;
+      if (firstTimeReward && effects) applyEffects(effects);
+      else if (isSuccess && effects) applyEffects({ affection: 1, trust: 1 });
+      let itemMsg = "";
+      if (firstTimeReward && rewardItem) {
+        const added = addInventoryUnique(rewardItem);
+        itemMsg = added ? ` • Nhận vật phẩm: ${rewardItem.name}` : ` • Đã có ${rewardItem.name} trong kho`;
+      }
+      if (firstTimeReward && secretLine && !state.courtSide.unlockedSecrets.includes(taskId)) {
+        state.courtSide.unlockedSecrets.push(taskId);
+        state.logs.push({ speaker: CHARACTERS[charId].name + " (Mật thoại)", text: secretLine });
+      }
+      state.courtSide.totalBonusScore = Number(state.courtSide.totalBonusScore || 0) + earnedScore;
+      state.courtSide.tasks[tk] = { completedCount: nextCount, rewardedOnce: prev.rewardedOnce || isSuccess, lastScore: earnedScore, lastSuccess: isSuccess, updatedAt: Date.now() };
+      state.courtSide.lastFeedback = { ok: isSuccess, title: isSuccess ? "Hoàn thành hoạt động" : "Chưa đạt yêu cầu", text: summaryText + (secretLine && isSuccess ? ` — "${secretLine}"` : ""), rewardsText: `+${earnedScore} điểm ngoại truyện${itemMsg}` };
+      if (state.screen === "story") {
+        const b = $("reaction-banner");
+        b.textContent = `✦ [${CHARACTERS[charId].name}] ${summaryText} (${state.courtSide.lastFeedback.rewardsText})`;
+        b.classList.add("show");
+      }
+      saveCourtSideState();
+    }
+
+    function openCourtSideModal(charIdOverride, actOverride) {
+      const charId = charIdOverride || state.courtSide.selectedChar || (STORY[state.nodeId] && STORY[state.nodeId].character) || "pharaoh";
+      state.courtSide.selectedChar = charId;
+      const cfg = COURT_SIDE_CONFIG.characters[charId] || COURT_SIDE_CONFIG.characters.pharaoh;
+      const c = CHARACTERS[charId];
+      const activeAct = actOverride !== undefined ? actOverride : state.courtSide.selectedActivity;
+      state.courtSide.selectedActivity = activeAct;
+
+      const shell = document.createElement("div"); shell.className = "court-shell";
+      const charBar = document.createElement("div"); charBar.className = "court-char-bar";
+      Object.keys(COURT_SIDE_CONFIG.characters).forEach((id) => {
+        const chInfo = CHARACTERS[id];
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "court-char-btn" + (id === charId ? " active" : "");
+        btn.innerHTML = `<div class="court-char-avatar"><img src="${getCharImgSrc(id, "Bình thường")}" alt="${chInfo.name}" onerror="this.outerHTML=buildBuiltInPortraitSVG('${id}')" /></div><div class="court-char-meta"><span class="court-char-name">${chInfo.name.replace(/^(Pharaoh|Công chúa|Tể tướng|Thị nữ)\s+/i, "")}</span><span class="court-char-sub">${chInfo.role}</span></div>`;
+        btn.addEventListener("click", () => { AudioEngine.playClick(); state.courtSide.lastFeedback = null; openCourtSideModal(id, null); });
+        charBar.appendChild(btn);
+      });
+      shell.appendChild(charBar);
+
+      const banner = document.createElement("div"); banner.className = "court-stage-banner";
+      banner.innerHTML = `<div class="court-stage-portrait"><img src="${getCharImgSrc(charId, "Bình thường")}" alt="${c.name}" onerror="this.outerHTML=buildBuiltInPortraitSVG('${charId}')" /></div><div><div class="act-summary" style="justify-content:space-between;"><strong style="color:var(--gold-light);font-size:14px;">${c.name}</strong><span class="stat-pill">Điểm ngoại truyện: <strong>${state.courtSide.totalBonusScore || 0}</strong></span></div><div class="court-quote">"${cfg.greeting}"</div></div>`;
+      shell.appendChild(banner);
+
+      if (state.courtSide.lastFeedback) {
+        const fb = state.courtSide.lastFeedback;
+        const rb = document.createElement("div"); rb.className = "court-result-banner" + (fb.ok ? "" : " warn");
+        rb.innerHTML = `<strong style="color:${fb.ok ? "#c8f7c8" : "#ffd2d0"};">${fb.ok ? "✓ " : "✕ "}${fb.title}</strong><span style="font-size:12px;">${fb.text}</span><span class="mini-tag ${fb.ok ? "pos" : "neg"}">${fb.rewardsText}</span>`;
+        shell.appendChild(rb);
+      }
+
+      const grid = document.createElement("div"); grid.className = "court-act-grid";
+      cfg.activities.forEach((actKey) => {
+        const meta = ACTIVITY_META[actKey];
+        const st = getCourtTaskStatus(charId, actKey);
+        const card = document.createElement("div"); card.className = "court-act-card";
+        card.innerHTML = `<div class="court-act-top"><strong style="color:var(--gold-light);font-size:13px;">${meta.icon} ${meta.title}</strong><span class="court-status ${st.code}">${st.label}</span></div><span style="color:var(--papyrus);font-size:11px;">Lượt đã làm: ${st.count}/${COURT_SIDE_CONFIG.maxPlaysPerTask}</span><span class="cooldown-note" data-cd-act="${actKey}">${getInteractRemainingMs(charId, actKey) > 0 ? "⏳ Hồi: " + formatCountdown(getInteractRemainingMs(charId, actKey)) : "⏱ Hồi: 60s"}</span>`;
+        const openBtn = document.createElement("button"); openBtn.type = "button"; openBtn.className = "btn btn-sm" + (activeAct === actKey ? " btn-active" : " btn-primary");
+        openBtn.textContent = activeAct === actKey ? "Đang mở" : "Mở hoạt động";
+        openBtn.addEventListener("click", () => { AudioEngine.playClick(); openCourtSideModal(charId, actKey); });
+        card.appendChild(openBtn); grid.appendChild(card);
+      });
+      shell.appendChild(grid);
+
+      const interactSyncList = [];
+      if (activeAct && cfg.activities.includes(activeAct)) {
+        const panel = document.createElement("div"); panel.className = "court-panel";
+        const topRow = document.createElement("div"); topRow.className = "act-summary"; topRow.style.justifyContent = "space-between";
+        topRow.innerHTML = `<strong style="color:var(--gold-light);">${ACTIVITY_META[activeAct].icon} ${ACTIVITY_META[activeAct].title} — ${c.name}</strong>`;
+        const backBtn = document.createElement("button"); backBtn.type = "button"; backBtn.className = "btn btn-sm"; backBtn.textContent = "← Danh sách hoạt động";
+        backBtn.addEventListener("click", () => openCourtSideModal(charId, null));
+        topRow.appendChild(backBtn); panel.appendChild(topRow);
+
+        if (activeAct === "offering") {
+          const cdBanner = document.createElement("div"); cdBanner.className = "cooldown-note";
+          const syncOfferingBanner = () => {
+            const rem = getInteractRemainingMs(charId, "offering");
+            cdBanner.textContent = rem > 0 ? `⏳ Dâng lễ vật đang hồi: ${formatCountdown(rem)} / 01:00` : "✦ Thời gian hồi sau khi dâng lễ vật: 60s (01:00)";
+          };
+          syncOfferingBanner(); interactSyncList.push(syncOfferingBanner); panel.appendChild(cdBanner);
+          const gGrid = document.createElement("div"); gGrid.className = "grid-cards";
+          (cfg.gifts || []).forEach((g) => {
+            const gCard = document.createElement("div"); gCard.className = "card";
+            gCard.innerHTML = `<span class="court-tier-badge tier-${g.tier}">${g.tierLabel}</span><strong style="color:var(--gold-light);">${g.name}</strong><span style="color:var(--papyrus);font-size:11px;">${g.desc}</span>`;
+            const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-sm btn-primary"; btn.textContent = "Dâng lễ vật";
+            const giftCdSpan = document.createElement("span"); giftCdSpan.className = "cooldown-note";
+            const syncGiftBtn = () => {
+              const rem = getInteractRemainingMs(charId, "offering");
+              const stOffer = getCourtTaskStatus(charId, "offering");
+              if (rem > 0) { btn.disabled = true; btn.textContent = `Hồi ${formatCountdown(rem)}`; giftCdSpan.textContent = `Đã dâng ${stOffer.count}/2 • Hồi: ${formatCountdown(rem)}`; }
+              else {
+                if (stOffer.code === "done" && state.courtSide.tasks[getTaskKey(charId, "offering")]) {
+                  state.courtSide.tasks[getTaskKey(charId, "offering")].completedCount = 0;
+                  state.courtSide.tasks[getTaskKey(charId, "offering")].rewardedOnce = false;
+                  saveCourtSideState();
+                }
+                btn.disabled = false; btn.textContent = "Dâng lễ vật"; giftCdSpan.textContent = `Đã dâng ${getCourtTaskStatus(charId, "offering").count}/2 • Hồi 60s sau 2 lễ`;
+              }
+            };
+            syncGiftBtn(); interactSyncList.push(syncGiftBtn);
+            btn.addEventListener("click", () => {
+              if (getInteractRemainingMs(charId, "offering") > 0) return;
+              AudioEngine.playClick();
+              commitCourtReward(charId, "offering", g.id, true, g.score, g.effects, g.rewardItem, g.tier === "special" ? `${c.name} đón nhận ${g.name} với ánh mắt trân trọng hiếm thấy.` : "", `Dâng "${g.name}" (${g.tierLabel}) thành công.`);
+              if (getCourtTaskStatus(charId, "offering").code === "done") {
+                setInteractCooldown(charId, "offering");
+                state.courtSide.lastFeedback.rewardsText += " • Đã đạt giới hạn 2 lễ vật, bắt đầu hồi 60s.";
+                saveCourtSideState();
+              }
+              openCourtSideModal(charId, "offering");
+            });
+            gCard.appendChild(giftCdSpan); gCard.appendChild(btn); gGrid.appendChild(gCard);
+          });
+          panel.appendChild(gGrid);
+        } else if (activeAct === "cipher") {
+          const t = cfg.cipherTask;
+          panel.innerHTML += `<p style="font-size:12px;">${t.desc}</p><div class="court-cipher-box">${t.glyphs}</div>`;
+          const hintBox = document.createElement("div"); hintBox.style.display = "none"; hintBox.className = "mini-tag"; hintBox.textContent = "Gợi ý: " + t.clue;
+          const hintBtn = document.createElement("button"); hintBtn.type = "button"; hintBtn.className = "btn btn-sm"; hintBtn.style.alignSelf = "flex-start"; hintBtn.textContent = "💡 Xem gợi ý";
+          hintBtn.addEventListener("click", () => { hintBox.style.display = "inline-flex"; });
+          panel.appendChild(hintBtn); panel.appendChild(hintBox);
+          t.options.forEach((opt) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "btn choice-btn";
+            const syncCipher = () => {
+              const rem = getInteractRemainingMs(charId, "cipher");
+              const done = getCourtTaskStatus(charId, "cipher").code === "done";
+              b.disabled = done || rem > 0; b.textContent = rem > 0 ? `${opt.label} • Hồi ${formatCountdown(rem)}` : opt.label;
+            };
+            syncCipher(); interactSyncList.push(syncCipher);
+            b.addEventListener("click", () => {
+              if (getInteractRemainingMs(charId, "cipher") > 0) return;
+              AudioEngine.playClick(); setInteractCooldown(charId, "cipher");
+              commitCourtReward(charId, "cipher", t.id, opt.correct, t.rewardScore, t.effects, t.rewardItem, t.secretLine, opt.correct ? `Giải mã chính xác: "${opt.label}".` : `Đáp án "${opt.label}" chưa khớp ký hiệu cổ.`);
+              openCourtSideModal(charId, "cipher");
+            });
+            panel.appendChild(b);
+          });
+        } else if (activeAct === "investigation") {
+          const t = cfg.investigationTask;
+          panel.innerHTML += `<p style="font-size:12px;">${t.desc}</p>`;
+          const picks = {};
+          t.rumors.forEach((r) => {
+            const row = document.createElement("div"); row.className = "court-order-row";
+            const sel = document.createElement("select");
+            sel.style.cssText = "background:#090C12;color:#FAF3E0;border:1px solid rgba(212,175,55,0.45);border-radius:6px;padding:4px 8px;font-size:11px;";
+            sel.innerHTML = `<option value="">-- Phân loại --</option><option value="true">Tin thật</option><option value="false">Tin giả</option><option value="unverified">Chưa xác thực</option>`;
+            sel.addEventListener("change", () => { picks[r.id] = sel.value; });
+            row.innerHTML = `<span style="font-size:11px;flex:1;">${r.text}</span>`; row.appendChild(sel); panel.appendChild(row);
+          });
+          const sub = document.createElement("button"); sub.type = "button"; sub.className = "btn btn-sm btn-primary"; sub.style.alignSelf = "flex-start";
+          const syncInv = () => { const rem = getInteractRemainingMs(charId, "investigation"); const done = getCourtTaskStatus(charId, "investigation").code === "done"; sub.disabled = done || rem > 0; sub.textContent = rem > 0 ? `Chờ hồi ${formatCountdown(rem)}` : "Nộp kết quả điều tra"; };
+          syncInv(); interactSyncList.push(syncInv);
+          sub.addEventListener("click", () => {
+            if (getInteractRemainingMs(charId, "investigation") > 0) return;
+            AudioEngine.playClick(); setInteractCooldown(charId, "investigation");
+            const ok = t.rumors.every((r) => picks[r.id] === r.verdict);
+            commitCourtReward(charId, "investigation", t.id, ok, t.rewardScore, t.effects, t.rewardItem, t.secretLine, ok ? "Phân loại chính xác toàn bộ tin tức trong cung." : "Vẫn còn tin đồn phân loại sai, hãy đối chiếu lại.");
+            openCourtSideModal(charId, "investigation");
+          });
+          panel.appendChild(sub);
+        } else if (activeAct === "sorting") {
+          const t = cfg.sortingTask;
+          panel.innerHTML += `<p style="font-size:12px;">${t.desc}</p>`;
+          let order = t.items.slice();
+          const listEl = document.createElement("div"); listEl.className = "court-order-list";
+          const renderList = () => {
+            listEl.innerHTML = "";
+            order.forEach((it, idx) => {
+              const row = document.createElement("div"); row.className = "court-order-row";
+              row.innerHTML = `<span style="font-size:11px;"><strong>#${idx + 1}</strong> ${it.label}</span>`;
+              const ctrl = document.createElement("div"); ctrl.style.display = "flex"; ctrl.style.gap = "4px";
+              const up = document.createElement("button"); up.type = "button"; up.className = "btn btn-sm"; up.textContent = "▲"; up.disabled = idx === 0;
+              up.addEventListener("click", () => { [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]]; renderList(); });
+              const dn = document.createElement("button"); dn.type = "button"; dn.className = "btn btn-sm"; dn.textContent = "▼"; dn.disabled = idx === order.length - 1;
+              dn.addEventListener("click", () => { [order[idx + 1], order[idx]] = [order[idx], order[idx + 1]]; renderList(); });
+              ctrl.appendChild(up); ctrl.appendChild(dn); row.appendChild(ctrl); listEl.appendChild(row);
+            });
+          };
+          renderList(); panel.appendChild(listEl);
+          const sub = document.createElement("button"); sub.type = "button"; sub.className = "btn btn-sm btn-primary"; sub.style.alignSelf = "flex-start";
+          const syncSort = () => { const rem = getInteractRemainingMs(charId, "sorting"); const done = getCourtTaskStatus(charId, "sorting").code === "done"; sub.disabled = done || rem > 0; sub.textContent = rem > 0 ? `Chờ hồi ${formatCountdown(rem)}` : "Xác nhận thứ tự tấu chương"; };
+          syncSort(); interactSyncList.push(syncSort);
+          sub.addEventListener("click", () => {
+            if (getInteractRemainingMs(charId, "sorting") > 0) return;
+            AudioEngine.playClick(); setInteractCooldown(charId, "sorting");
+            const ok = order.every((it, idx) => it.priority === idx + 1);
+            commitCourtReward(charId, "sorting", t.id, ok, t.rewardScore, t.effects, t.rewardItem, t.secretLine, ok ? "Thứ tự xử lý triều chính chuẩn xác." : "Thứ tự ưu tiên chưa tối ưu, thử đổi lại.");
+            openCourtSideModal(charId, "sorting");
+          });
+          panel.appendChild(sub);
+        }
+        shell.appendChild(panel);
+      }
+
+      openModal("TƯƠNG TÁC CUNG ĐÌNH (NGOẠI TRUYỆN)", shell);
+      if (interactSyncList.length) {
+        interactCooldownTimer = setInterval(() => {
+          shell.querySelectorAll("[data-cd-act]").forEach((el) => {
+            const k = el.getAttribute("data-cd-act");
+            const rem = getInteractRemainingMs(charId, k);
+            el.textContent = rem > 0 ? `⏳ Hồi: ${formatCountdown(rem)}` : "⏱ Hồi: 60s";
+          });
+          interactSyncList.forEach((fn) => fn());
+        }, 1000);
+      }
+    }
+
+    function openInteractModal(activeId) { openCourtSideModal(activeId, null); }
+    function calcActivityPoints(opt) { return typeof opt.points === "number" ? opt.points : (opt.correct ? 10 : -5); }
+
+    function openActivityQuestionModal(act, lastResult) {
+      const variant = getActivityVariant(act);
+      const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px";
+      const qCard = document.createElement("div"); qCard.className = "card";
+      qCard.innerHTML = `<strong style="color:var(--gold-light);font-size:14px;">${act.title} <span class="mini-tag">Câu #${(variant._index || 0) + 1}</span></strong><span style="font-size:13px;line-height:1.6;">${variant.question}</span>`;
+      wrap.appendChild(qCard);
+      const activeResult = lastResult || (state.activityHistory && state.activityHistory[act.id]) || null;
+      if (activeResult) {
+        const resBox = document.createElement("div"); resBox.className = "act-result-box " + (activeResult.correct ? "ok" : "bad");
+        const ptsText = (activeResult.points >= 0 ? "+" : "") + activeResult.points + " điểm";
+        resBox.innerHTML = `<div class="act-summary"><span class="act-badge ${activeResult.correct ? "ok" : "bad"}">${activeResult.correct ? "✓ CHỌN ĐÚNG" : "✕ CHỌN SAI"}</span><span class="stat-pill">Điểm lượt này: <strong>${ptsText}</strong></span><span class="stat-pill">Tổng điểm hoạt động: <strong>${state.activityScore || 0}</strong></span></div><div style="font-size:12px;">${activeResult.reply}</div><div class="interact-meta">${formatEffectsTags(activeResult.effects)}</div>`;
+        wrap.appendChild(resBox);
+      }
+      const optsWrap = document.createElement("div"); optsWrap.style.display = "flex"; optsWrap.style.flexDirection = "column"; optsWrap.style.gap = "8px";
+      const locked = getActivityRemainingMs(act.id) > 0;
+      variant.options.forEach((opt, idx) => {
+        const pts = calcActivityPoints(opt);
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn choice-btn"; btn.disabled = locked;
+        btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${opt.label} <em style="opacity:0.75;font-style:normal;">(${pts >= 0 ? "+" : ""}${pts}đ)</em></span>`;
+        btn.addEventListener("click", () => {
+          if (getActivityRemainingMs(act.id) > 0) return;
+          AudioEngine.playClick(); setActivityCooldown(act.id); applyEffects(opt.effects);
+          const nextVariantIdx = advanceActivityVariant(act);
+          const result = { correct: Boolean(opt.correct), points: pts, reply: opt.reply, effects: opt.effects, variantIndex: nextVariantIdx, answeredAt: Date.now() };
+          state.activityScore = Number(state.activityScore || 0) + pts;
+          state.activityHistory[act.id] = result;
+          saveAutosave(state.screen === "menu" ? "story" : state.screen);
+          if (state.screen === "story") { const b = $("reaction-banner"); b.textContent = `${opt.correct ? "✓ ĐÚNG" : "✕ SAI"} (${pts >= 0 ? "+" : ""}${pts}đ) • ${act.title}: ${opt.reply}`; b.classList.add("show"); }
+          openActivityQuestionModal(act, result);
+        });
+        optsWrap.appendChild(btn);
+      });
+      wrap.appendChild(optsWrap);
+      const backBtn = document.createElement("button"); backBtn.type = "button"; backBtn.className = "btn btn-sm"; backBtn.style.alignSelf = "flex-start"; backBtn.textContent = "← Quay lại danh sách hoạt động";
+      backBtn.addEventListener("click", () => openActivitiesModal());
+      wrap.appendChild(backBtn);
+      openModal("TÌNH HUỐNG: " + act.title.toUpperCase(), wrap);
+    }
+
+    function openActivitiesModal() {
+      const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "10px";
+      const histVals = Object.values(state.activityHistory || {});
+      const okCount = histVals.filter((x) => x && x.correct).length;
+      const summary = document.createElement("div"); summary.className = "act-summary";
+      summary.innerHTML = `<span class="stat-pill">Tổng điểm hoạt động: <strong>${state.activityScore || 0}</strong></span><span class="stat-pill">Đúng: <strong>${okCount}/${histVals.length}</strong></span>`;
+      wrap.appendChild(summary);
+      const grid = document.createElement("div"); grid.className = "grid-cards";
+      const btnRefs = [];
+      PALACE_ACTIVITIES.forEach((act) => {
+        const card = document.createElement("div"); card.className = "card";
+        const last = state.activityHistory && state.activityHistory[act.id];
+        const badgeHtml = last ? `<div class="act-summary"><span class="act-badge ${last.correct ? "ok" : "bad"}">${last.correct ? "✓ Đúng" : "✕ Sai"}</span><span class="mini-tag ${last.points >= 0 ? "pos" : "neg"}">${last.points >= 0 ? "+" : ""}${last.points}đ</span></div>` : `<div class="act-summary"><span class="mini-tag">Chưa làm</span></div>`;
+        card.innerHTML = `<strong style="color:var(--gold-light);">${act.title}</strong><span style="color:var(--papyrus);">${act.desc}</span>${badgeHtml}`;
+        const b = document.createElement("button"); b.type = "button";
+        const cdSpan = document.createElement("span"); cdSpan.className = "cooldown-note";
+        const syncBtn = () => {
+          const remain = getActivityRemainingMs(act.id);
+          if (remain > 0) { b.disabled = true; b.className = "btn btn-sm"; b.textContent = `Chờ reset (${formatCountdown(remain)})`; cdSpan.textContent = "Đang hồi lại..."; }
+          else { b.disabled = false; b.className = "btn btn-sm btn-primary"; b.textContent = "Tham gia"; cdSpan.textContent = "Sẵn sàng"; }
+        };
+        syncBtn(); btnRefs.push(syncBtn);
+        b.addEventListener("click", () => { if (getActivityRemainingMs(act.id) > 0) return; AudioEngine.playClick(); openActivityQuestionModal(act, last || null); });
+        card.appendChild(cdSpan); card.appendChild(b); grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      openModal("HOẠT ĐỘNG HOÀNG CUNG", wrap);
+      activityCooldownTimer = setInterval(() => { btnRefs.forEach((fn) => fn()); }, 1000);
+    }
+
+    function openBagModal() {
+      const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "10px";
+      const grid = document.createElement("div"); grid.className = "grid-cards";
+      const items = state.inventory.length ? state.inventory : [{ id: "empty", name: "Túi đồ trống", desc: "Bắt đầu cốt truyện để nhận kỷ vật." }];
+      items.forEach((it) => {
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `<strong style="color:var(--gold-light);">${it.name}</strong><span style="color:var(--papyrus);">${it.desc}</span>`;
+        if (it.id !== "empty") {
+          const useBtn = document.createElement("button"); useBtn.type = "button"; useBtn.className = "btn btn-sm btn-primary";
+          const used = Boolean(state.flags && state.flags["used_" + it.id]);
+          useBtn.textContent = used ? "Đã cảm ứng" : "Sử dụng kỷ vật"; useBtn.disabled = used;
+          useBtn.addEventListener("click", () => {
+            AudioEngine.playClick();
+            state.flags = Object.assign({}, state.flags, { ["used_" + it.id]: true });
+            applyEffects({ trust: 3, suspicion: -3 });
+            saveAutosave(state.screen === "menu" ? "story" : state.screen);
+            if (state.screen === "story") { const b = $("reaction-banner"); b.textContent = `✦ Bạn khẽ kích hoạt "${it.name}", luồng linh khí cổ đại trấn an lòng nghi kỵ trong cung.`; b.classList.add("show"); }
+            openBagModal();
+          });
+          card.appendChild(useBtn);
+        }
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      openModal("TÚI ĐỒ KỶ VẬT", wrap);
+    }
+
+    function openLogModal() {
+      const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "8px";
+      if (!state.logs.length) wrap.innerHTML = `<div class="card">Chưa có nhật ký hội thoại.</div>`;
+      else state.logs.forEach((l) => { const card = document.createElement("div"); card.className = "card"; card.innerHTML = `<strong style="color:var(--gold-light);">${l.speaker}</strong><span>${l.text}</span>`; wrap.appendChild(card); });
+      openModal("NHẬT KÝ HỘI THOẠI", wrap);
+    }
+
+    function openSaveModal() {
+      const wrap = document.createElement("div"); wrap.className = "grid-cards";
+      for (let i = 0; i < 3; i++) {
+        const sv = state.saves[i];
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `<strong style="color:var(--gold-light);">Ô lưu #${i + 1}</strong><span style="color:var(--papyrus);">${sv ? `Chặng: ${sv.nodeId} • Thiện cảm ${sv.stats.affection}%` : "Trống"}</span>`;
+        const row = document.createElement("div"); row.style.display = "flex"; row.style.gap = "6px";
+        const bSave = document.createElement("button"); bSave.type = "button"; bSave.className = "btn btn-sm btn-primary"; bSave.textContent = "Lưu";
+        bSave.addEventListener("click", () => {
+          state.saves[i] = { nodeId: state.nodeId, stats: Object.assign({}, state.stats), inventory: state.inventory.slice(), logs: state.logs.slice() };
+          safeSet(KEYS.saves, JSON.stringify(state.saves)); $("btn-continue").disabled = false; openSaveModal();
+        });
+        const bLoad = document.createElement("button"); bLoad.type = "button"; bLoad.className = "btn btn-sm"; bLoad.textContent = "Tải"; bLoad.disabled = !sv;
+        bLoad.addEventListener("click", () => { if (!sv) return; state.stats = Object.assign({}, sv.stats); state.inventory = (sv.inventory || []).slice(); state.logs = (sv.logs || []).slice(); closeModal(); switchScreen("story"); showNode(sv.nodeId || "start"); });
+        row.appendChild(bSave); row.appendChild(bLoad); card.appendChild(row); wrap.appendChild(card);
+      }
+      openModal("LƯU / TẢI TIẾN TRÌNH", wrap);
+    }
+
+    function openSettingsModal() {
+      const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "12px";
+      wrap.innerHTML = `
+        <div class="card"><label style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><span>Âm thanh nền &amp; hiệu ứng (Nhạc Cung Hoàng Gia)</span><input type="checkbox" id="cfg-audio" ${state.settings.audioEnabled ? "checked" : ""} /></label></div>
+        <div class="card"><label style="display:flex;flex-direction:column;gap:6px;"><span>Âm lượng Nhạc Cung Hoàng Gia: <strong id="cfg-bgm-val">${Math.round((state.settings.bgmVolume || 0.25) * 100)}%</strong></span><input type="range" id="cfg-bgm" min="0" max="100" value="${Math.round((state.settings.bgmVolume || 0.25) * 100)}" /></label></div>
+        <div class="card"><label style="display:flex;flex-direction:column;gap:6px;"><span>Âm lượng hiệu ứng: <strong id="cfg-sfx-val">${Math.round((state.settings.sfxVolume || 0.4) * 100)}%</strong></span><input type="range" id="cfg-sfx" min="0" max="100" value="${Math.round((state.settings.sfxVolume || 0.4) * 100)}" /></label></div>
+      `;
+      const bSave = document.createElement("button"); bSave.type = "button"; bSave.className = "btn btn-primary"; bSave.textContent = "Lưu cài đặt";
+      bSave.addEventListener("click", () => {
+        const en = wrap.querySelector("#cfg-audio").checked;
+        const bgm = Number(wrap.querySelector("#cfg-bgm").value) / 100;
+        const sfx = Number(wrap.querySelector("#cfg-sfx").value) / 100;
+        state.settings = Object.assign({}, state.settings, { audioEnabled: en, bgmVolume: bgm, sfxVolume: sfx });
+        safeSet(KEYS.settings, JSON.stringify(state.settings));
+        AudioEngine.setConfig(en, bgm, sfx);
+        if (en) AudioEngine.playTheme(state.screen === "menu" ? "menu" : "throne");
+        closeModal();
+      });
+      wrap.appendChild(bSave);
+      openModal("CÀI ĐẶT HỆ THỐNG", wrap);
+      wrap.querySelector("#cfg-bgm").addEventListener("input", (e) => { wrap.querySelector("#cfg-bgm-val").textContent = e.target.value + "%"; });
+      wrap.querySelector("#cfg-sfx").addEventListener("input", (e) => { wrap.querySelector("#cfg-sfx-val").textContent = e.target.value + "%"; });
+    }
+
+    $("btn-new-game").addEventListener("click", startNewGame);
+    syncContinueButton();
+    $("btn-continue").addEventListener("click", resumeGame);
+    $("btn-menu-profile").addEventListener("click", () => openProfileModal("pharaoh"));
+    $("btn-menu-interact").addEventListener("click", () => openInteractModal("pharaoh"));
+    $("btn-menu-activities").addEventListener("click", openActivitiesModal);
+    $("btn-menu-img-mgr").addEventListener("click", () => openImageManagerModal("pharaoh"));
+    $("btn-menu-settings").addEventListener("click", openSettingsModal);
+
+    $("btn-hud-profile").addEventListener("click", () => openProfileModal((STORY[state.nodeId] && STORY[state.nodeId].character) || "pharaoh"));
+    $("btn-hud-interact").addEventListener("click", () => openInteractModal((STORY[state.nodeId] && STORY[state.nodeId].character) || "pharaoh"));
+    $("btn-hud-activities").addEventListener("click", openActivitiesModal);
+    $("btn-hud-bag").addEventListener("click", openBagModal);
+    $("btn-hud-img").addEventListener("click", () => { $("hud-more-menu").classList.remove("open"); openImageManagerModal("pharaoh"); });
+    $("btn-hud-save").addEventListener("click", () => { $("hud-more-menu").classList.remove("open"); openSaveModal(); });
+    $("btn-hud-settings").addEventListener("click", () => { $("hud-more-menu").classList.remove("open"); openSettingsModal(); });
+    $("btn-hud-menu").addEventListener("click", () => { $("hud-more-menu").classList.remove("open"); saveAutosave("story"); switchScreen("menu"); });
+    $("btn-hud-more").addEventListener("click", (e) => { e.stopPropagation(); const open = $("hud-more-menu").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(open)); });
+    document.addEventListener("click", () => { $("hud-more-menu").classList.remove("open"); const m = $("btn-hud-more"); if (m) m.setAttribute("aria-expanded", "false"); });
+
+    const bgmSlider = $("hud-bgm-volume");
+    const bgmVolLabel = $("hud-bgm-vol-label");
+    if (bgmSlider && bgmVolLabel) {
+      const initVol = Math.round((state.settings.bgmVolume ?? 0.25) * 100);
+      bgmSlider.value = String(initVol); bgmVolLabel.textContent = initVol + "%";
+      bgmSlider.addEventListener("input", (e) => {
+        const v = Number(e.target.value) / 100;
+        state.settings.bgmVolume = v; bgmVolLabel.textContent = e.target.value + "%";
+        safeSet(KEYS.settings, JSON.stringify(state.settings));
+        AudioEngine.setConfig(state.settings.audioEnabled, v, state.settings.sfxVolume);
+      });
+    }
+
+    $("btn-hud-bgm").addEventListener("click", () => {
+      state.settings.audioEnabled = !state.settings.audioEnabled;
+      safeSet(KEYS.settings, JSON.stringify(state.settings));
+      AudioEngine.setConfig(state.settings.audioEnabled, state.settings.bgmVolume, state.settings.sfxVolume);
+      if (state.settings.audioEnabled) AudioEngine.playTheme(state.screen === "menu" ? "menu" : "throne");
+    });
+
+    $("btn-next").addEventListener("click", () => { const n = STORY[state.nodeId]; if (n && n.next && !n.choices) showNode(n.next); });
+    $("btn-log").addEventListener("click", openLogModal);
+    $("btn-auto").addEventListener("click", () => {
+      state.auto = !state.auto; $("btn-auto").classList.toggle("btn-active", state.auto);
+      if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
+      if (state.auto) state.autoTimer = setInterval(() => { const n = STORY[state.nodeId]; if (state.screen === "story" && n && n.next && !n.choices) showNode(n.next); }, 2600);
+    });
+    $("btn-skip").addEventListener("click", () => { const n = STORY[state.nodeId]; if (n && n.choices && n.choices.length) handleChoice(n.choices[0]); else if (n && n.next) showNode(n.next); });
+    $("dialog-box").addEventListener("click", () => { const n = STORY[state.nodeId]; if (n && n.next && !n.choices) showNode(n.next); });
+    $("btn-ending-load").addEventListener("click", openSaveModal);
+    $("btn-ending-replay").addEventListener("click", startNewGame);
+    $("btn-ending-menu").addEventListener("click", () => switchScreen("menu"));
+    $("modal-close").addEventListener("click", closeModal);
+    $("modal-backdrop").addEventListener("click", (e) => { if (e.target === $("modal-backdrop")) closeModal(); });
+
+    async function bootGame() {
+      initDustCanvas();
+      await loadImageManifest();
+      renderMenuPharaoh();
+      renderHUD();
+      syncContinueButton();
+      AudioEngine.setConfig(state.settings.audioEnabled, state.settings.bgmVolume, state.settings.sfxVolume);
+      document.addEventListener("visibilitychange", () => { if (document.hidden && state.screen === "story") saveAutosave("story"); });
+      window.addEventListener("beforeunload", () => { if (state.screen === "story") saveAutosave("story"); });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        $("hud-more-menu").classList.remove("open");
+        if ($("modal-backdrop").classList.contains("open")) { closeModal(); return; }
+      }
+      if (state.screen !== "story" || $("modal-backdrop").classList.contains("open")) return;
+      const node = STORY[state.nodeId];
+      if (node && Array.isArray(node.choices) && node.choices.length) {
+        const idx = Number(e.key) - 1;
+        if (idx >= 0 && idx < node.choices.length) { e.preventDefault(); handleChoice(node.choices[idx]); return; }
+      }
+      if (e.key === " " || e.key === "Enter") {
+        if (node && node.next && !node.choices) { e.preventDefault(); showNode(node.next); }
+      }
+    });
+    bootGame();
+  </script>
+</body>
+</html>
