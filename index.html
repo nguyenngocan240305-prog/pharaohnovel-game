@@ -237,13 +237,14 @@
       .hud-chapter { font-size: 13px; }
       .hud-actions { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: wrap; pointer-events: auto; z-index: 25; }
       .hud-actions .btn-sm { min-height: 36px; padding: 6px 8px; font-size: 11px; flex: 1 1 auto; }
+      #btn-hud-bgm { flex: 0 0 auto; width: auto; padding: 6px 10px; }
       .hud-more-wrap { flex: 0 0 auto; }
       .story-split { flex: 1 1 auto; grid-template-columns: 1fr; gap: 8px; padding: 8px 12px 6px; align-content: start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-      .stage { width: 100%; max-width: 210px; max-height: 28dvh; aspect-ratio: 4 / 5; flex-shrink: 0; }
+      .stage { width: 100%; max-width: 210px; max-height: 28dvh; aspect-ratio: 4 / 5; flex-shrink: 0; justify-self: center; margin: 0 auto; }
       .stage .portrait-img { object-fit: contain; object-position: center top; }
       .story-right { overflow-y: visible; gap: 8px; }
-      .dialog-panel { min-height: 130px; max-height: 34dvh; }
-      .dialog-body { padding: 11px 13px; font-size: 13px; line-height: 1.62; }
+      .dialog-panel { flex: 0 0 auto; min-height: auto; max-height: none; }
+      .dialog-body { padding: 11px 13px; font-size: 13px; line-height: 1.62; overflow-y: visible; }
       .controls-bar { flex-shrink: 0; justify-content: center; flex-direction: column; align-items: center; gap: 5px; padding: 5px 10px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: auto; z-index: 25; }
       .controls-group { justify-content: center; width: 100%; gap: 5px; }
       .controls-group .btn-sm { min-height: 38px; padding: 6px 10px; flex: 1 1 auto; }
